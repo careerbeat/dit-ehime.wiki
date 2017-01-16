@@ -59,14 +59,16 @@
  コマンド： mkdir SocVagrant
 
  4. 作成したフォルダ (SocVagrant) に移動する<br>
- コマンド： cd SocVagrant ([C:\Users\\\[ユーザ名]\SocVagrant\])
+ コマンド: cd SocVagrant<br> 
+移動後のパス: <C:\Users\\\[ユーザ名]\SocVagrant\]><br>
 ※[ユーザ名]: 使用する端末のユーザ名に変更してください
 
  5. 仮想マシンを作るフォルダを作る<br>
- コマンド： mkdir SocCentOS
+ コマンド: mkdir SocCentOS
 
  6. 作成したフォルダ (SocCentOS) に移動する<br>
- コマンド： cd SocCentOS  ([C:\Users\[ユーザ名]\SocVagrant\SocCentOS])
+ コマンド: cd SocCentOS  
+移動後のパス:<C:\Users\\\[ユーザ名]\SocVagrant\SocCentOS>
 
  7. 仮想マシン設定用のVagrantfileを作る<br>
  コマンド： vagrant init bento/centos-6.8<br>
@@ -83,7 +85,7 @@
 
  11. 仮想マシンを起動する（少し時間かかります）<br>
  コマンド： vagrant up<br>
- 「default: /vagrant => [C:\Users\[ユーザ名]\SocVagrant\SocCentOS\]」が表示されたらOK
+ 「default: /vagrant => [C:\Users\\\[ユーザ名]\SocVagrant\SocCentOS\]」が表示されたらOK
 
  12. 仮想マシンの状態を確認する<br>
  コマンド： vagrant status<br>
