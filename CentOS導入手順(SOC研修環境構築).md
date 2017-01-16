@@ -70,11 +70,11 @@
  コマンド: cd SocCentOS  
 移動後のパス:C:\Users\\\[ユーザ名]\SocVagrant\SocCentOS
 
- 7. 仮想マシン設定用のVagrantfileをGitからpullする<br>
- 手順については下記URLを参照<br>
+ 7. 仮想マシン設定用のVagrantfileをGitから入手する<br>
+ 手順は下記URLの「1-1」と「2-1」を行う<br>
  https://github.com/careerbeat/dit-ehime/wiki/%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E6%93%8D%E4%BD%9C
 
- 8. pullしたVagrantfileを下記パスの直下に配置する<br>
+ 8. 入手したVagrantfileを下記パスの直下に配置する<br>
  C:\Users\\\[ユーザ名]\SocVagrant\SocCentOS\
 
  9. 仮想マシンを起動する（少し時間かかります）<br>
