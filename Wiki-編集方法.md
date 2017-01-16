@@ -32,3 +32,6 @@
 <br>
 
 ![cloneしたFolder](images/Clone_folder.png)
+
+pull request してマージする必要はないようです。<br>
+push が完了した時点でWikiへのアップロードが可能になりました。
