@@ -52,15 +52,15 @@
  1. コマンドプロンプトを起動する
   
  2. vagrantのプラグイン導入<br>
- コマンド： vagrant plugin install vagrant-vbguest<br>
+ コマンド: vagrant plugin install vagrant-vbguest<br>
  「installed the plugin 'vagrant-vbguest （0.13.0）'!」が表示されたらOK
 
  3. 今後複数の仮想マシンを作ることを想定して、それらをまとめるフォルダ（SocVagrant）を作る<br>
- コマンド： mkdir SocVagrant
+ コマンド: mkdir SocVagrant
 
  4. 作成したフォルダ (SocVagrant) に移動する<br>
  コマンド: cd SocVagrant<br> 
-移動後のパス: C:\Users\\\[ユーザ名]\SocVagrant\<br>
+移動後のパス: C:\Users\\\[ユーザ名]\SocVagrant\ <br>
 ※[ユーザ名]: 使用する端末のユーザ名に変更してください
 
  5. 仮想マシンを作るフォルダを作る<br>
@@ -71,7 +71,7 @@
 移動後のパス:C:\Users\\\[ユーザ名]\SocVagrant\SocCentOS
 
  7. 仮想マシン設定用のVagrantfileを作る<br>
- コマンド： vagrant init bento/centos-6.8<br>
+ コマンド: vagrant init bento/centos-6.8<br>
  「\`vagrantup.com\` for more information on using Vagrant.」が表示されたらOK
 
  8. [Vagrantfile]を右クリックし、任意のテキストエディタで開く （例:サクラエディタ）<br>
@@ -84,11 +84,11 @@
  10. 保存し閉じる<br>
 
  11. 仮想マシンを起動する（少し時間かかります）<br>
- コマンド： vagrant up<br>
+ コマンド: vagrant up<br>
  「default: /vagrant => [C:\Users\\\[ユーザ名]\SocVagrant\SocCentOS\]」が表示されたらOK
 
  12. 仮想マシンの状態を確認する<br>
- コマンド： vagrant status<br>
+ コマンド: vagrant status<br>
  「simply run `vagrant up`.」が表示されたらOK
 
 # 5. PuTTYで仮想マシンにログインする
