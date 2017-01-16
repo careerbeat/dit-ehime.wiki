@@ -93,9 +93,9 @@
 
  2 「Host Name (or IP address)」の入力欄に「192.168.33.10」を入力し、「開く」を押す
 
- 3 画面が立ち上がり、「login as:」 が表示されるので「vagrant」を入力しEnterを押す
+ 3 画面が立ち上がり、「login as:」 が表示されるので「vagrant」を入力し、Enterを押す
 
- 4 「vagrant@192.168.33.10's password:」 が表示されるので「vagrant」を入力しEnterを押す<br>
+ 4 「vagrant@192.168.33.10's password:」 が表示されるので「vagrant」を入力し、Enterを押す<br>
       ※このとき入力している文字は表示されないので注意する事<br>
       「[vagrant@localhost ~]$」が表示されたらOK
 
