@@ -60,7 +60,7 @@
 
  4. 作成したフォルダ (SocVagrant) に移動する<br>
  コマンド: cd SocVagrant<br> 
-移動後のパス: <C:\Users\\\[ユーザ名]\SocVagrant\><br>
+移動後のパス: C:\Users\\\[ユーザ名]\SocVagrant\<br>
 ※[ユーザ名]: 使用する端末のユーザ名に変更してください
 
  5. 仮想マシンを作るフォルダを作る<br>
@@ -68,7 +68,7 @@
 
  6. 作成したフォルダ (SocCentOS) に移動する<br>
  コマンド: cd SocCentOS  
-移動後のパス:<C:\Users\\\[ユーザ名]\SocVagrant\SocCentOS>
+移動後のパス:C:\Users\\\[ユーザ名]\SocVagrant\SocCentOS
 
  7. 仮想マシン設定用のVagrantfileを作る<br>
  コマンド： vagrant init bento/centos-6.8<br>
