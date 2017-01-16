@@ -18,4 +18,5 @@
 
 # 画像を追加する
 ![cloneのURL](images/clone_URL.PNG)
-
+![clone方法](images/Git_Clone_command.png)
+![cloneしたFolder](images/Clone_folder.png)
