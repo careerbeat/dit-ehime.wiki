@@ -1,5 +1,6 @@
 # 1. VirutualBox (5.1.12) のインストール
- 1 https://www.virtualbox.org/からWindows版のexeファイルをダウンロードする
+ 1 https://www.virtualbox.org/
+からWindows版のexeファイルをダウンロードする
  
  2 ダウンロードしたexeファイルを実行し、SetUp画面を起動する
  
