@@ -71,7 +71,7 @@
 移動後のパス:C:\Users\\\[ユーザ名]\SocVagrant\SocCentOS
 
  7. 仮想マシン設定用のVagrantfileをGitからpullする<br>
- 下記URL参照<br>
+ 手順については下記URLを参照<br>
  https://github.com/careerbeat/dit-ehime/wiki/%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E6%93%8D%E4%BD%9C
 
  8. pullしたVagrantfileを下記パスの直下に配置する<br>
