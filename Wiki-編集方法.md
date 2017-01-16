@@ -16,3 +16,6 @@
 1. 編集画面で下記のように記述<br>
 `* [ページ名](https://github.com/ユーザー名/リポジトリ名/wiki/ページ名)`
 
+# 画像を追加する
+![cloneのURL](images/clone_URL.PNG)
+
