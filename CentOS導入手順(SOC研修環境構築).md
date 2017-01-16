@@ -59,7 +59,7 @@
  コマンド： mkdir SocVagrant
 
  4. 作成したフォルダ (SocVagrant) に移動する<br>
- コマンド： cd SocVagrant ([C:\Users\[ユーザ名]\SocVagrant\])
+ コマンド： cd SocVagrant ([C:\Users\\\[ユーザ名]\SocVagrant\])
 ※[ユーザ名]: 使用する端末のユーザ名に変更してください
 
  5. 仮想マシンを作るフォルダを作る<br>
