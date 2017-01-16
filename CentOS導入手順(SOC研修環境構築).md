@@ -1,5 +1,5 @@
 # 1. VirutualBoxのインストール
- 1 \\dojo011\share<br>
+ 1 \\dojo011\share
 からexeファイル(VirtualBox-5.1.12-112440-Win.exe)を入手する
  
  2 入手したexeファイルを実行し、SetUp画面を起動する
@@ -17,7 +17,7 @@
  8 インストール完了後、「Finish」を押す
  
 # 2. Vagrantのインストール
- 1 \\dojo011\share<br>
+ 1 \\dojo011\share
 からmsiファイル(vagrant_1.9.1.msi)を入手する
  
  2 入手したmsiファイルを実行し、SetUp画面を起動する
@@ -35,7 +35,7 @@
  8 ダイアログが出てくるので、[Yes]を押してPCを再起動する
  
 # 3. PuTTYのインストール
- 1 \\dojo011\share<br>
+ 1 \\dojo011\share
 からmsiファイル(putty-0.67-installer.msi)を入手する
  
  2 入手したmsiファイルを実行し、SetUp画面を起動する
