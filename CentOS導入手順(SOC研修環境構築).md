@@ -1,6 +1,6 @@
 # 1. VirutualBoxのインストール
  1. 以下からexeファイルを入手する
-<\\dojo011\share\VirtualBox-5.1.12-112440-Win.exe>
+\\dojo011\share\VirtualBox-5.1.12-112440-Win.exe
  
  2. 入手したexeファイルを実行し、SetUp画面を起動する
  
