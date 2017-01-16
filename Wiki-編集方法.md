@@ -29,6 +29,7 @@
 <br>
 詳しいコミット方法は下記ページを参照してください。<br>
 * [リポジトリ操作](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E6%93%8D%E4%BD%9C)
+<br>
 ![cloneしたFolder](images/Clone_folder.png)
 
 ![](images/画像添付方法1.png)
