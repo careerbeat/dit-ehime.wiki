@@ -19,7 +19,8 @@
 *******************************************************************
  
 # 2. Vagrant (1.9.1) のインストール
- 1 https://www.vagrantup.com/からWindows版のmsiファイルをダウンロードする
+ 1 https://www.vagrantup.com/
+からWindows版のmsiファイルをダウンロードする
  
  2 ダウンロードしたmsiファイルを実行し、SetUp画面を起動する
  
@@ -38,7 +39,8 @@
 *******************************************************************
  
 # 3. PuTTYのインストール
- 1 http://www.chiark.greenend.org.uk/~sgtatham/putty/download.htmlからWindows版のmsiファイルをダウンロードする
+ 1 http://www.chiark.greenend.org.uk/~sgtatham/putty/download.html
+からWindows版のmsiファイルをダウンロードする
  
  2 ダウンロードしたmsiファイルを実行し、SetUp画面を起動する
  
