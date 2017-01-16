@@ -33,5 +33,5 @@
 
 ![cloneしたFolder](images/Clone_folder.png)
 
-![画像アップロード方法1](images/image_upload1.png)
+![](images/image_upload1.png)
 ![画像アップロード方法2](images/image_upload2.png)
