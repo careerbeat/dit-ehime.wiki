@@ -17,5 +17,21 @@
 `* [ページ名](https://github.com/ユーザー名/リポジトリ名/wiki/ページ名)`
 
 # 画像を追加する
-![cloneのURL](images/clone_URL.PNG)
+画像の赤い四角のところを押下してURLをコピー<br>
+![cloneのURL](images/clone_URL.PNG)<br>
 
+コピーしたURLをクローン<br>
+![clone方法](images/Git_Clone_command.png)<br>
+
+クローンしたフォルダーは以下の通り<br>
+例としてimagesフォルダを作成し、そこに画像を入れています。<br>
+後はコミットしてプッシュしてください<br>
+<br>
+詳しいコミット方法は下記ページを参照してください。<br>
+* [リポジトリ操作](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E6%93%8D%E4%BD%9C)
+<br>
+
+![cloneしたFolder](images/Clone_folder.png)
+
+![](images/image_upload1.png)
+![](images/image_upload2.png)
