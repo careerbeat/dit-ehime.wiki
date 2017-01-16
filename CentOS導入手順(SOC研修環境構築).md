@@ -74,7 +74,7 @@
  手順は下記URLの「1-1」と「2-1」を行う<br>
  https://github.com/careerbeat/dit-ehime/wiki/%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E6%93%8D%E4%BD%9C<br>
  Gitから入手したVagrantfileは下記パス直下に配置されている<br>
- [指定したフォルダ]\Week1\sample-vm\<br>
+ [指定したフォルダ]\Week1\sample-vm\ <br>
  ※[指定したフォルダ]:「1-1」の手順を行ったフォルダ
 
  8. 入手したVagrantfileを下記パスの直下に配置する<br>
