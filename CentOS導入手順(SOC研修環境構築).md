@@ -60,6 +60,7 @@
 
  4. 作成したフォルダ (SocVagrant) に移動する<br>
  コマンド： cd SocVagrant ([C:\Users\[ユーザ名]\SocVagrant\])
+※[ユーザ名]: 使用する端末のユーザ名に変更してください
 
  5. 仮想マシンを作るフォルダを作る<br>
  コマンド： mkdir SocCentOS
@@ -73,7 +74,7 @@
 
  8. [Vagrantfile]を右クリックし、任意のテキストエディタで開く （例:サクラエディタ）<br>
       下記パスの直下に[Vagrantfile]が配置されている<br>
-      [C:\Users\[ユーザ名]\SocVagrant\SocCentOS\]
+      <C:\Users\[ユーザ名]\SocVagrant\SocCentOS\>
 
  9. 29行目辺りに[# config.vm.network "private_network", ip: "192.168.33.10"]<br>
       という記述があるので、[#]を削除 （コメントアウト解除）
