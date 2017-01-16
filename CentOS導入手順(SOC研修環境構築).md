@@ -58,40 +58,40 @@
  1 コマンドプロンプトを起動する
   
  2 vagrantのプラグイン導入<br>
- コマンド： vagrant plugin install vagrant-vbguest
+ コマンド： vagrant plugin install vagrant-vbguest<br>
  「installed the plugin 'vagrant-vbguest （0.13.0）'!」が表示されたらOK
 
- 3 今後複数の仮想マシンを作ることを想定して、それらをまとめるフォルダ（SocVagrant）を作る
+ 3 今後複数の仮想マシンを作ることを想定して、それらをまとめるフォルダ（SocVagrant）を作る<br>
  コマンド： mkdir SocVagrant
 
- 4 作成したフォルダ (SocVagrant) に移動する
+ 4 作成したフォルダ (SocVagrant) に移動する<br>
  コマンド： cd SocVagrant ([C:\Users\[ユーザ名]\SocVagrant\])
 
- 5 仮想マシンを作るフォルダを作る
+ 5 仮想マシンを作るフォルダを作る<br>
  コマンド： mkdir SocCentOS
 
- 6 作成したフォルダ (SocCentOS) に移動する
+ 6 作成したフォルダ (SocCentOS) に移動する<br>
  コマンド： cd SocCentOS  ([C:\Users\[ユーザ名]\SocVagrant\SocCentOS])
 
- 7 仮想マシン設定用のVagrantfileを作る
- コマンド： vagrant init bento/centos-6.8
+ 7 仮想マシン設定用のVagrantfileを作る<br>
+ コマンド： vagrant init bento/centos-6.8<br>
  「`vagrantup.com` for more information on using Vagrant.」が表示されたらOK
 
- 8 [Vagrantfile]を右クリックし、任意のテキストエディタで開く （例:サクラエディタ）
-      下記パスの直下に[Vagrantfile]が配置されている
+ 8 [Vagrantfile]を右クリックし、任意のテキストエディタで開く （例:サクラエディタ）<br>
+      下記パスの直下に[Vagrantfile]が配置されている<br>
       [C:\Users\[ユーザ名]\SocVagrant\SocCentOS\]
 
- 9 29行目辺りに[# config.vm.network "private_network", ip: "192.168.33.10"]
+ 9 29行目辺りに[# config.vm.network "private_network", ip: "192.168.33.10"]<br>
       という記述があるので、[#]を削除 （コメントアウト解除）
 
- 10 保存し閉じる
+ 10 保存し閉じる<br>
 
- 11 仮想マシンを起動する（少し時間かかります）
- コマンド： vagrant up
+ 11 仮想マシンを起動する（少し時間かかります）<br>
+ コマンド： vagrant up<br>
  「default: /vagrant => [C:\Users\[ユーザ名]\SocVagrant\SocCentOS\]」が表示されたらOK
 
- 12 仮想マシンの状態を確認する
- コマンド： vagrant status
+ 12 仮想マシンの状態を確認する<br>
+ コマンド： vagrant status<br>
  「simply run `vagrant up`.」が表示されたらOK
 
 *******************************************************************
@@ -103,8 +103,8 @@
 
  3 画面が立ち上がり、「login as:」 が表示されるので「vagrant」を入力しEnterを押す
 
- 4 「vagrant@192.168.33.10's password:」 が表示されるので「vagrant」を入力しEnterを押す
-      ※このとき入力している文字は表示されないので注意する事
+ 4 「vagrant@192.168.33.10's password:」 が表示されるので「vagrant」を入力しEnterを押す<br>
+      ※このとき入力している文字は表示されないので注意する事<br>
       「[vagrant@localhost ~]$」が表示されたらOK
 
  5 画面を閉じる
