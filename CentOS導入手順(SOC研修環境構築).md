@@ -1,4 +1,4 @@
-# 1. VirutualBox (5.1.12) のインストール
+# 1. VirutualBoxのインストール
  1 https://www.virtualbox.org/
 からWindows版のexeファイルをダウンロードする
  
@@ -16,7 +16,7 @@
  
  8 インストール完了後、「Finish」を押す
  
-# 2. Vagrant (1.9.1) のインストール
+# 2. Vagrantのインストール
  1 https://www.vagrantup.com/
 からWindows版のmsiファイルをダウンロードする
  
