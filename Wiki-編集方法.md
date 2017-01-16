@@ -17,6 +17,15 @@
 `* [ページ名](https://github.com/ユーザー名/リポジトリ名/wiki/ページ名)`
 
 # 画像を追加する
-![cloneのURL](images/clone_URL.PNG)
-![clone方法](images/Git_Clone_command.png)
+* 画像の赤い四角のところを押下してURLをコピー<br>
+![cloneのURL](images/clone_URL.PNG)<br>
+
+* コピーしたURLをクローン<br>
+![clone方法](images/Git_Clone_command.png)<br>
+
+* クローンしたフォルダーは以下の通り
+* 例としてimagesフォルダを作成し、そこに画像を入れています。
+* 後はコミットしてプッシュしてください
 ![cloneしたFolder](images/Clone_folder.png)
+
+![](images/画像添付方法1.png)
