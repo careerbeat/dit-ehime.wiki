@@ -69,7 +69,7 @@
 
  7 仮想マシン設定用のVagrantfileを作る<br>
  コマンド： vagrant init bento/centos-6.8<br>
- 「`vagrantup.com` for more information on using Vagrant.」が表示されたらOK
+ 「\`vagrantup.com\` for more information on using Vagrant.」が表示されたらOK
 
  8 [Vagrantfile]を右クリックし、任意のテキストエディタで開く （例:サクラエディタ）<br>
       下記パスの直下に[Vagrantfile]が配置されている<br>
