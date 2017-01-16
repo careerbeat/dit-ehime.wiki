@@ -55,21 +55,16 @@
  1 コマンドプロンプトを起動する
   
  2 vagrantのプラグイン導入
-
  コマンド： vagrant plugin install vagrant-vbguest
-
  「installed the plugin 'vagrant-vbguest （0.13.0）'!」が表示されたらOK
 
  3 今後複数の仮想マシンを作ることを想定して、それらをまとめるフォルダ（SocVagrant）を作る
-
  コマンド： mkdir SocVagrant
 
  4 作成したフォルダ (SocVagrant) に移動する
-
  コマンド： cd SocVagrant ([C:\Users\[ユーザ名]\SocVagrant\])
 
  5 仮想マシンを作るフォルダを作る
-
  コマンド： mkdir SocCentOS
 
  6 作成したフォルダ (SocCentOS) に移動する
