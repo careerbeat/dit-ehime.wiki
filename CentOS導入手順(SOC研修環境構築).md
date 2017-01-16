@@ -1,4 +1,4 @@
-# 1. VirutualBoxのインストール
+# 1. VirtualBoxのインストール
  1. 以下からexeファイルを入手する<br>
 <\\dojo011\share\VirtualBox-5.1.12-112440-Win.exe>
  
@@ -70,26 +70,20 @@
  コマンド: cd SocCentOS  
 移動後のパス:C:\Users\\\[ユーザ名]\SocVagrant\SocCentOS
 
- 7. 仮想マシン設定用のVagrantfileを作る<br>
- コマンド: vagrant init bento/centos-6.8<br>
- 「\`vagrantup.com\` for more information on using Vagrant.」が表示されたらOK
+ 7. 仮想マシン設定用のVagrantfileをGitからpullする<br>
+ 下記URL参照<br>
+ https://github.com/careerbeat/dit-ehime/wiki/%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E6%93%8D%E4%BD%9C
 
- 8. [Vagrantfile]を右クリックし、任意のテキストエディタで開く （例:サクラエディタ）<br>
-      下記パスの直下に[Vagrantfile]が配置されている<br>
-      <C:\Users\[ユーザ名]\SocVagrant\SocCentOS\>
+ 8. pullしたVagrantfileを下記パスの直下に配置する<br>
+ C:\Users\\\[ユーザ名]\SocVagrant\SocCentOS\
 
- 9. 29行目辺りに[# config.vm.network "private_network", ip: "192.168.33.10"]<br>
-      という記述があるので、[#]を削除 （コメントアウト解除）
-
- 10. 保存し閉じる<br>
-
- 11. 仮想マシンを起動する（少し時間かかります）<br>
+ 9. 仮想マシンを起動する（少し時間かかります）<br>
  コマンド: vagrant up<br>
  「default: /vagrant => [C:\Users\\\[ユーザ名]\SocVagrant\SocCentOS\]」が表示されたらOK
 
- 12. 仮想マシンの状態を確認する<br>
+ 10. 仮想マシンの状態を確認する<br>
  コマンド: vagrant status<br>
- 「simply run `vagrant up`.」が表示されたらOK
+ 「simply run \`vagrant up\`.」が表示されたらOK
 
 # 5. PuTTYで仮想マシンにログインする
  1. PuTTYを起動する （[PuTTY 設定]画面が立ち上がる）
