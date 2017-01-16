@@ -57,7 +57,7 @@
 # 4. 仮想マシンの構築
  1 コマンドプロンプトを起動する
   
- 2 vagrantのプラグイン導入
+ 2 vagrantのプラグイン導入<br>
  コマンド： vagrant plugin install vagrant-vbguest
  「installed the plugin 'vagrant-vbguest （0.13.0）'!」が表示されたらOK
 
