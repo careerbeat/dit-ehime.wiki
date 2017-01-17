@@ -63,6 +63,7 @@ https://www.amazon.co.jp/Microsoft-Windows10-Premium-%E7%B4%99%E3%83%91%E3%83%83
 2. Intel Core i5 6500は、DDR4メモリを搭載することでIntel Core i5 4590と同等以上の性能を発揮できる
 
 【CPU周波数】<br>
+
 |周波数|i5-4590|i5-6500|
 |---|---|---|
 |定格|3.3GHz|3.2GHz|
