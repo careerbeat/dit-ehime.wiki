@@ -12,3 +12,4 @@
 ![ｄ](http://www.asahi.com/digital/gallery/110915_tgs2011b/images/tgs1_84.jpg)
 ###（注意）これはあくまでもイメージでっす
 
+* [次のページ](https://github.com/careerbeat/dit-ehime/wiki)
