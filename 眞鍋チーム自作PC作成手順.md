@@ -59,6 +59,7 @@ OSとは、コンピューターを動かすためのソフトウェアのこと
 1. パーツを用意する<br>
 [用意するパーツ](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%91%E3%83%BC%E3%83%84%E9%81%B8%E3%81%B3%EF%BC%88%E4%BB%AE%EF%BC%89)
 2. CPUとCPUファンをマザーボードに取り付ける<br>
+ ![](https://www.pc-koubou.jp/upload/save_image/07151546_578886bbd3ba9.jpg)
  マザーボードは箱の上に置きましょう<br>
  マザーボード上の銀色のカバーの部分にCPUを取り付けます<br>
  銀色のカバーについているフックを外して上に持ち上げましょう<br>
