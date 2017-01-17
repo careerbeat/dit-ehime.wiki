@@ -35,9 +35,9 @@ CPUは「勉強している人」、<br>
 1. パーツを用意する<br>
 [用意するパーツ](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%91%E3%83%BC%E3%83%84%E9%81%B8%E3%81%B3%EF%BC%88%E4%BB%AE%EF%BC%89)
 2. CPUとCPUファンをマザーボードに取り付ける<br>
-　2-1. マザーボードの用意
-　　マザーボードは下図のように箱の上に置きましょう
-　　![](http://jisaku-pc.net/make/image2/_DSC0427.JPG)
+ 2-1. マザーボードの用意<br>
+  マザーボードは下図のように箱の上に置きましょう
+  ![](http://jisaku-pc.net/make/image2/_DSC0427.JPG)
 　　マザーボードに下図のようなカバーがついている場合は外しましょう
 　　下図のした方のつめに指をかけて上に持ち上げると外せます
 　　![](http://jisaku-pc.net/make/image2/_DSC0444.JPG)
