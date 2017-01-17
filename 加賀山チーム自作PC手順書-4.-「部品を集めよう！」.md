@@ -46,7 +46,6 @@ Microsoft Windows10 Home Premium 64bit 日本語 DSP版 <br>
 
 【CPU周波数】
 |周波数|i5-4590|i5-6500|<br>
-|---|---|---|<br>
 |定格|3.3GHz|3.2GHz|<br>
 |最大|3.7GHz|3.6GHz|<br>
 
