@@ -10,5 +10,5 @@
 ***
 #■ 完成イメージ
 ![ｄ](http://www.asahi.com/digital/gallery/110915_tgs2011b/images/tgs1_84.jpg)
-※これはあくまでイメージでっす
+###（注意）これはあくまでもイメージでっす
 
