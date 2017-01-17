@@ -36,7 +36,13 @@ CPUは「勉強している人」、<br>
 [用意するパーツ](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%91%E3%83%BC%E3%83%84%E9%81%B8%E3%81%B3%EF%BC%88%E4%BB%AE%EF%BC%89)
 2. CPUとCPUファンをマザーボードに取り付ける<br>
 　2-1. マザーボードの用意
-　　　　
+　　マザーボードは下図のように箱の上に置きましょう
+　　![](http://jisaku-pc.net/make/image2/_DSC0427.JPG)
+　　マザーボードに下図のようなカバーがついている場合は外しましょう
+　　下図のした方のつめに指をかけて上に持ち上げると外せます
+　　![](http://jisaku-pc.net/make/image2/_DSC0444.JPG)
+　　カバーが無い状態になったら下図のようにフックを外して上に持ち上げましょう
+　　![](http://jisaku-pc.net/make/image2/_DSC0455.JPG)
 3. メモリをマザーボードに取り付ける
 4. マザーボードをケースに取り付ける
 5. ハードディスク、CD/DVDドライブを取り付ける
