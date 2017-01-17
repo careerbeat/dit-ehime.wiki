@@ -8,6 +8,6 @@
 
 
 ***
-#■ 完成イメージ
+#■ 完成イメージ（これはあくまでイメージだよ）
 ![ｄ](http://www.asahi.com/digital/gallery/110915_tgs2011b/images/tgs1_84.jpg)
 
