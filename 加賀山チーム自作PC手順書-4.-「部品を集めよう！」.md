@@ -29,9 +29,9 @@ DRW-24D5MT<br>
 値段 6,971
 
 #PCケース
-ミドルタワーATXケース CM 690 III
+ミドルタワーATXケース CM 690 III<br>
 値段 11,880円
 
 #OS
-Microsoft Windows10 Home Premium 64bit 日本語 DSP版 
+Microsoft Windows10 Home Premium 64bit 日本語 DSP版 <br>
 値段 12,877円
