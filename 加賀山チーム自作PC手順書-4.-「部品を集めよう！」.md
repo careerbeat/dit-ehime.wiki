@@ -26,8 +26,9 @@ https://www.amazon.co.jp/3-5inch-7200rpm-500GB-SATA3-0-WD5000AAKX/dp/B004918N4G
 
 #1-5.光学ドライブ
 DRW-24D5MT<br>
-値段 2,073円
 https://www.amazon.co.jp/ASUSTek-Windows10%E5%AF%BE%E5%BF%9C-M-DISC%E5%AF%BE%E5%BF%9C-CD%E3%83%A9%E3%82%A4%E3%83%86%E3%82%A3%E3%83%B3%E3%82%B0%E3%82%BD%E3%83%95%E3%83%88%E4%BB%98%E3%81%8D-DRW-24D5MT/dp/B01914M2OM/ref=sr_1_1?ie=UTF8&qid=1484625374&sr=8-1&keywords=DRW-24D5MT
+
+値段 2,073円
 
 #1-6.グラフィックボード
 玄人志向 グラフィックボード NVIDIA GeForce GTX750Ti PCI-Ex16<br>
@@ -39,7 +40,7 @@ https://www.amazon.co.jp/%E7%8E%84%E4%BA%BA%E5%BF%97%E5%90%91-%E3%82%B0%E3%83%A9
 80PLUS SILVER取得 HASWELL対応 ATX電源ユニット  650W RA-650S<br>
 https://www.amazon.co.jp/%E3%82%AA%E3%82%A6%E3%83%AB%E3%83%86%E3%83%83%E3%82%AF-HASWELL%E5%AF%BE%E5%BF%9C-ATX%E9%9B%BB%E6%BA%90%E3%83%A6%E3%83%8B%E3%83%83%E3%83%88-RAIDER%E3%82%B7%E3%83%AA%E3%83%BC%E3%82%BA-RA-650S/dp/B00R72OOJC/ref=sr_1_5?s=computers&ie=UTF8&qid=1484624887&sr=1-5&keywords=%E9%9B%BB%E6%BA%90
 
-値段 6,971
+値段 6,971円
 
 #1-8.PCケース
 ミドルタワーATXケース CM 690 III<br>
