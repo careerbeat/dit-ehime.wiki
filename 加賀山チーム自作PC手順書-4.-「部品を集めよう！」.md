@@ -43,6 +43,11 @@ Microsoft Windows10 Home Premium 64bit 日本語 DSP版 <br>
 ##2-1.CPU/メモリがスゴイ
 1. Intel Core i5 6500は、前世代であるIntel Core i5 4590よりも性能が劣るが、省電力でIntel Core i5 4590に近い性能を発揮する
 2. Intel Core i5 6500は、DDR4メモリを搭載することでIntel Core i5 4590と同等以上の性能を発揮できる
+【CPU周波数】
+|周波数|i5-4590|i5-6500|
+|---|---|---|
+|定格|3.3GHz|3.2GHz|
+|最大|3.7GHz|3.6GHz|
 
 ##2-2.電源がスゴイ
 1. 後からパーツの変更ができるように余裕のあるワット数
