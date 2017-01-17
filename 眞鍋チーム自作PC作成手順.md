@@ -66,30 +66,22 @@ OSとは、コンピューターを動かすためのソフトウェアのこと
  フックを下げて元のようにひっかけましょう<br>
  2-2. CPUファンの取り付け<br>
  CPUを冷やすためのCPUファンを取り付けます<br>
- CPUを設置した周りの4隅に穴が開いているので、そこにCPUファンの足を差し込んで固定します<br>
- 参考：http://jisaku-pc.net/make/1.html
+ CPUを設置した周りの四隅に穴が開いているので、そこにCPUファンの足を差し込んで固定します<br>
 3. メモリをマザーボードに取り付ける<br>
  マザーボードの黄色部分の長い方にメモリを取り付けます<br>
  メモリの下に切れ込みが入っているので、それに合わせてメモリを強く押し込みます<br>
  「カチッ」と音がしてメモリの左右の切れ込みにマザーボードのつめがはまったら取り付け完了です<br>
- 参考：http://jisaku-pc.net/make/2.html
 4. マザーボードをケースに取り付ける<br>
  ケースの後ろのパネルにマザーボードの端子部分がしっかりはめてネジで固定します<br>
- 参考：http://jisaku-pc.net/make/3.html
 5. ハードディスク、CD/DVDドライブを取り付ける
  ![](http://apac.coolermaster.com/jp/uploadfile/fileproduct_list/jp1310070515172f/PRDPIC/20f3c528e8878f1a909e3c07e9d3e33b_1361409166.jpg)<br>
  ケース左横から見て右上にCD/DVDドライブ、右下にハードディスクを差し込んでネジで固定します<br>
- 参考：http://jisaku-pc.net/make/4.html
 6. 電源を取り付ける<br>
  ケース左横から見て左上に電源を設置してネジで固定します<br>
- 参考：http://jisaku-pc.net/make/5.html
 7. ケーブルをつなぐ<br>
- 差込口のかたちが合うこと、<br>
- 参考：http://jisaku-pc.net/make/7.html
+ 差込口のかたちが合うように[ここ](http://jisaku-pc.net/make/7.html)を参考にして差し込む、<br>
 8. グラフィックボードを取り付ける<br>
  グラフィックボードをマザーボードの黄色部分の短い方に差し込んでケースにネジで固定します
- 参考：http://jisaku-pc.net/make/8.html
 9. OSをインストールする<br>
  電源を入れてWindows 10のDVDを挿入します
  あとは画面の指示にしたがってください
- 参考：http://jisaku-pc.net/make/9.html
