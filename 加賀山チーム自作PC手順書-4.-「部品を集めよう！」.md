@@ -35,3 +35,6 @@ DRW-24D5MT<br>
 #OS
 Microsoft Windows10 Home Premium 64bit 日本語 DSP版 <br>
 値段 12,877円
+
+#合計価格
+93,839円
