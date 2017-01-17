@@ -12,4 +12,4 @@
 ![ｄ](http://www.asahi.com/digital/gallery/110915_tgs2011b/images/tgs1_84.jpg)
 ###（注意）これはあくまでもイメージでっす
 
-* [次のページ](https://github.com/careerbeat/dit-ehime/wiki)
+* [次のページ](https://github.com/careerbeat/dit-ehime/wiki/%E5%8A%A0%E8%B3%80%E5%B1%B1%E3%83%81%E3%83%BC%E3%83%A0%E8%87%AA%E4%BD%9CPC%E6%89%8B%E9%A0%86%E6%9B%B8-2.-%E3%80%8C%E5%BF%85%E8%A6%81%E3%81%AA%E9%83%A8%E5%93%81%E3%81%A8%E3%81%9D%E3%81%AE%E3%81%AF%E3%81%9F%E3%82%89%E3%81%8D%E3%82%92%E7%9F%A5%E3%82%8D%E3%81%86%EF%BC%81%E3%80%8D)
