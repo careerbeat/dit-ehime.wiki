@@ -38,3 +38,8 @@ Microsoft Windows10 Home Premium 64bit 日本語 DSP版 <br>
 
 #合計価格
 93,839円
+
+#ココがスゴイ
+##CPUがスゴイ
+
+##メモリがスゴイ
