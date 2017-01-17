@@ -2,6 +2,6 @@
 * [CentOS導入手順(SOC研修環境構築)](https://github.com/careerbeat/dit-ehime/wiki/CentOS%E5%B0%8E%E5%85%A5%E6%89%8B%E9%A0%86(SOC%E7%A0%94%E4%BF%AE%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89))
 * [Wiki 編集方法](https://github.com/careerbeat/dit-ehime/wiki/Wiki-%E7%B7%A8%E9%9B%86%E6%96%B9%E6%B3%95)
 * [リポジトリ操作](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E6%93%8D%E4%BD%9C)
-* [加賀山チーム自作PC作成手順](https://github.com/careerbeat/dit-ehime/wiki/%E5%8A%A0%E8%B3%80%E5%B1%B1%E3%83%81%E3%83%BC%E3%83%A0%E8%87%AA%E4%BD%9CPC%E6%89%8B%E9%A0%86%E6%9B%B8-0.%E3%80%8C%E7%9B%AE%E6%AC%A1%E3%80%8D)
 * [眞鍋チーム自作PC作成手順](https://github.com/careerbeat/dit-ehime/wiki/%E7%9C%9E%E9%8D%8B%E3%83%81%E3%83%BC%E3%83%A0%E8%87%AA%E4%BD%9CPC%E4%BD%9C%E6%88%90%E6%89%8B%E9%A0%86)
+* [加賀山チーム自作PC作成手順](https://github.com/careerbeat/dit-ehime/wiki/%E5%8A%A0%E8%B3%80%E5%B1%B1%E3%83%81%E3%83%BC%E3%83%A0%E8%87%AA%E4%BD%9CPC%E6%89%8B%E9%A0%86%E6%9B%B8-0.%E3%80%8C%E7%9B%AE%E6%AC%A1%E3%80%8D)
 * [サイドバーを編集](https://github.com/careerbeat/dit-ehime/wiki/_Sidebar/_edit)
