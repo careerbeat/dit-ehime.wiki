@@ -3,4 +3,4 @@
 * [Wiki 編集方法](https://github.com/careerbeat/dit-ehime/wiki/Wiki-%E7%B7%A8%E9%9B%86%E6%96%B9%E6%B3%95)
 * [リポジトリ操作](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E6%93%8D%E4%BD%9C)
 * [サイドバーを編集](https://github.com/careerbeat/dit-ehime/wiki/_Sidebar/_edit)
-* [眞鍋チーム自作PC手順](https://github.com/careerbeat/dit-ehime/wiki/%E7%9C%9E%E9%8D%8B%E3%83%81%E3%83%BC%E3%83%A0%E8%87%AA%E4%BD%9CPC%E6%89%8B%E9%A0%86)
+* [眞鍋チーム自作PC作成手順](https://github.com/careerbeat/dit-ehime/wiki/%E7%9C%9E%E9%8D%8B%E3%83%81%E3%83%BC%E3%83%A0%E8%87%AA%E4%BD%9CPC%E4%BD%9C%E6%88%90%E6%89%8B%E9%A0%86)
