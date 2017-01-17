@@ -1,0 +1,67 @@
+## HDD
+- 基本用語
+  - 不揮発性メモリ☆
+  - 面密度☆
+  - リダンダンシー☆
+  - データビット☆
+- 歴史
+  - 350 RAMAC
+  - ウィンチェスターテクノロジー
+- 技術
+  - SSD電磁記録
+    - 磁化
+    - 強磁性☆
+    - RPM
+    - 読み書きヘッド
+    - 超常磁性☆
+    - 垂直磁気記録☆
+    - Exchange Coupled Composite媒体☆
+  - 構成要素
+    - スイングアーム
+    - 磁気ヘッド
+    - プラッタ
+    - インターフェイスコネクタ
+    - 電源コネクタ
+    - スピンドル
+    - シーク
+    - スピンドルモーター
+  - 誤り検出訂正　（エラーコレクション）☆
+    - 前方誤り訂正（FEC）☆
+    - リード・ソロモン符号☆
+    - 低密度パリティ検査符号（LDPC）☆
+    - リザーブプール
+    - SMART☆
+    - Silent Data Corruption
+  - 新しい技術
+    - Shingled magnetic recording (SMR)
+    - Heat-assisted magnetic recording (HAMR)
+    - Microwave-assisted magnetic recording (MAMR)
+    - Two-dimensional magnetic recording (TDMR)
+    - "Current perpendicular to plane" giant magnetoresistance (CPP/GMR) 
+- キャパシティー☆
+  - SI基本単位☆
+  - 2進接頭辞☆
+  - 計算
+    - シリンダ・ヘッド・セクタ（CHS）☆
+    - ロジカルブロックアドレッシング（LBA）☆
+    - RAID☆
+  - システム使用
+    - ディスクコントローラー    
+    - アドバンスドフォーマット
+    - パーティション☆
+    - ファイルシステム☆
+    - FAT☆
+- パフォーマンス
+  - Access Time
+  - Seek Time
+  - レイテンシー☆
+  - デフラグメンテーション☆
+  - スループット☆
+  - データ転送レート☆
+- インターフェイス☆
+  - SCSI
+  - IDE
+  - EIDE
+  - PATA
+  - SATA☆
+  - SAS☆
