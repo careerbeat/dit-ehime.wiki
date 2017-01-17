@@ -75,3 +75,5 @@ https://www.amazon.co.jp/Microsoft-Windows10-Premium-%E7%B4%99%E3%83%91%E3%83%83
 ##2-3.PCケースがスゴイ
 1. ケース自体が大きいため楽にパーツを設置できる
 2. 全体がメッシュでできており、クーラーが3つも付属しているため、すぐにPCを冷やせる
+
+[次のページ](https://github.com/careerbeat/dit-ehime/wiki/%E5%8A%A0%E8%B3%80%E5%B1%B1%E3%83%81%E3%83%BC%E3%83%A0%E8%87%AA%E4%BD%9CPC%E6%89%8B%E9%A0%86%E6%9B%B8-4.-%E3%80%8C%E9%9B%86%E3%82%81%E3%81%9F%E9%83%A8%E5%93%81%E3%82%92%E9%96%8B%E3%81%91%E3%81%A6%E3%81%BF%E3%82%88%E3%81%86%EF%BC%81%E3%80%8D)
