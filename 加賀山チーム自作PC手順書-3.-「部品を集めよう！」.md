@@ -44,6 +44,7 @@ https://www.amazon.co.jp/%E3%82%AA%E3%82%A6%E3%83%AB%E3%83%86%E3%83%83%E3%82%AF-
 
 #1-8.PCケース
 ミドルタワーATXケース CM 690 III<br>
+![ｄ](http://www.gdm.or.jp/review/2013/1019/44356/attachment/690iii_01_1024x768)
 https://www.amazon.co.jp/CoolerMaster-%E3%83%9F%E3%83%89%E3%83%AB%E3%82%BF%E3%83%AF%E3%83%BCATX%E3%82%B1%E3%83%BC%E3%82%B9-690-III-CMS-693-KKN1-JP/dp/B00EZGBUL8/ref=sr_1_1?ie=UTF8&qid=1484625341&sr=8-1&keywords=CM+690+III
 
 値段 11,880円
