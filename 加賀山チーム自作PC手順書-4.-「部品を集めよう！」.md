@@ -2,10 +2,12 @@
 
 #1-1.CPU
 Core i5 Intel CPU Core i5-6500 BOX<br>
+https://www.amazon.co.jp/i5-6500-3-2GHz-6M%E3%82%AD%E3%83%A3%E3%83%83%E3%82%B7%E3%83%A5-LGA1151-BX80662I56500/dp/B010T6CWI2
 値段 25,145円
 
 #1-2.マザーボード
 H170-PRO<br>
+https://www.amazon.co.jp/ASUSTeK-H170%E6%90%AD%E8%BC%89-%E3%83%9E%E3%82%B6%E3%83%BC%E3%83%9C%E3%83%BC%E3%83%89-LGA1151%E5%AF%BE%E5%BF%9C-H170-PRO/dp/B013HIDM3I/ref=sr_1_1?ie=UTF8&qid=1484625398&sr=8-1&keywords=H170-PRO
 値段 11,320円
 
 #1-3.メモリ
