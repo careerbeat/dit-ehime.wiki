@@ -23,7 +23,6 @@ https://www.amazon.co.jp/%E3%82%B5%E3%83%B3%E3%83%AF%E3%82%B5%E3%83%97%E3%83%A9%
 * ０１.マザーボードについてるCPU固定レバーを下に押し、外側にずらしてフックを外しましょう。
 * ０２.CPUをマザーボードのソケットにそっと乗せましょう。
 * ０３.CPU固定レバーを外した時とは逆の手順でフックに引っかけて固定します。
-[sdf](https://docs.google.com/drawings/d/10KYq9Pt0zuwe1ywEyWSbTKjfwVmlM4nZW-H4A6JS0hY/edit?usp=sharing)
 ***
 
 #**０２.`CPUクーラー`を取り付ける**
