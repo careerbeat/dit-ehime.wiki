@@ -25,7 +25,7 @@ DRW-24D5MT<br>
 値段 11,328円
 
 #電源
-80PLUS SILVER取得 HASWELL対応 ATX電源ユニット 3年間交換保証 FSP RAIDERシリーズ 650W RA-650S<br>
+80PLUS SILVER取得 HASWELL対応 ATX電源ユニット  650W RA-650S<br>
 値段 6,971
 
 #PCケース
