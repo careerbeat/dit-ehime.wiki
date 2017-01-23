@@ -51,34 +51,34 @@
 # 4. 仮想マシンの構築
  1. コマンドプロンプトを起動する
   
- 2. vagrantのプラグイン導入<br>
+ 2. 仮想マシン設定用のVagrantfileをGitから入手する<br>
+ 手順は下記URLの「1.初期セットアップ」を行う<br>
+ https://github.com/careerbeat/dit-ehime/wiki/%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E6%93%8D%E4%BD%9C<br>
+ Gitから入手したVagrantfileは下記パス直下に配置されている<br>
+ [指定したフォルダ]\Week1\sample-vm\ <br>
+ ※[指定したフォルダ]: 「1-1」の手順を行ったフォルダ
+
+ 3. vagrantのプラグイン導入<br>
  コマンド: vagrant plugin install vagrant-vbguest<br>
  「installed the plugin 'vagrant-vbguest （0.13.0）'!」が表示されたらOK
 
   ※「セキュリティの警告」が出た場合は「プライベートネットワーク」にチェックを入れ、<br>
 　「パブリックネットーク」のチェックが外れている状態にして「アクセスを許可する」を押す
 
- 3. 今後複数の仮想マシンを作ることを想定して、それらをまとめるフォルダ（SocVagrant）を作る<br>
+ 4. 今後複数の仮想マシンを作ることを想定して、それらをまとめるフォルダ（SocVagrant）を作る<br>
  コマンド: mkdir SocVagrant
 
- 4. 作成したフォルダ (SocVagrant) に移動する<br>
+ 5. 作成したフォルダ (SocVagrant) に移動する<br>
  コマンド: cd SocVagrant<br> 
 移動後のパス: C:\Users\\\[ユーザ名]\SocVagrant\ <br>
 ※[ユーザ名]: 使用する端末のユーザ名(以下同)
 
- 5. 仮想マシンを作るフォルダを作る<br>
+ 6. 仮想マシンを作るフォルダを作る<br>
  コマンド: mkdir SocCentOS
 
- 6. 作成したフォルダ (SocCentOS) に移動する<br>
+ 7. 作成したフォルダ (SocCentOS) に移動する<br>
  コマンド: cd SocCentOS  
 移動後のパス: C:\Users\\\[ユーザ名]\SocVagrant\SocCentOS
-
- 7. 仮想マシン設定用のVagrantfileをGitから入手する<br>
- 手順は下記URLの「1.初期セットアップ」を行う<br>
- https://github.com/careerbeat/dit-ehime/wiki/%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E6%93%8D%E4%BD%9C<br>
- Gitから入手したVagrantfileは下記パス直下に配置されている<br>
- [指定したフォルダ]\Week1\sample-vm\ <br>
- ※[指定したフォルダ]: 「1-1」の手順を行ったフォルダ
 
  8. 入手したVagrantfileを下記パスの直下に配置する<br>
  C:\Users\\\[ユーザ名]\SocVagrant\SocCentOS\
