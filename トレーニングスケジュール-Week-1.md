@@ -55,7 +55,7 @@
 
 ## Day 7.5 (1/24)
 
-#### PCコンポーネント熟知（延長戦）
+### PCコンポーネント熟知（延長戦）
 
 - 復習・自習
 - [クイズ（RAM, SSD, HDD）](https://docs.google.com/forms/d/15BGWnGCoYL-XGelygNa_Mm3_jP2W8kNytC32Okn09xw/edit?usp=sharing)
