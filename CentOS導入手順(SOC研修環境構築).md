@@ -55,6 +55,9 @@
  コマンド: vagrant plugin install vagrant-vbguest<br>
  「installed the plugin 'vagrant-vbguest （0.13.0）'!」が表示されたらOK
 
+  ※「セキュリティの警告」が出た場合は「プライベートネットワーク」にチェックを入れ、<br>
+    「パブリックネットーク」のチェックが外れている状態にして「アクセスを許可する」を押す
+
  3. 今後複数の仮想マシンを作ることを想定して、それらをまとめるフォルダ（SocVagrant）を作る<br>
  コマンド: mkdir SocVagrant
 
