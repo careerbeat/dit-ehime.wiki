@@ -4,4 +4,5 @@
 * [リポジトリ操作](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E6%93%8D%E4%BD%9C)
 * [眞鍋チーム自作PC作成手順](https://github.com/careerbeat/dit-ehime/wiki/%E7%9C%9E%E9%8D%8B%E3%83%81%E3%83%BC%E3%83%A0%E8%87%AA%E4%BD%9CPC%E4%BD%9C%E6%88%90%E6%89%8B%E9%A0%86)
 * [加賀山チーム自作PC作成手順](https://github.com/careerbeat/dit-ehime/wiki/%E5%8A%A0%E8%B3%80%E5%B1%B1%E3%83%81%E3%83%BC%E3%83%A0%E8%87%AA%E4%BD%9CPC%E6%89%8B%E9%A0%86%E6%9B%B8-0.%E3%80%8C%E7%9B%AE%E6%AC%A1%E3%80%8D)
+* [](https://github.com/careerbeat/dit-ehime/wiki/vim-%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%99%82%E3%81%AB-PYCURL-ERROR-6-%E3%81%8C%E5%87%BA%E3%82%8B%E5%A0%B4%E5%90%88%E3%81%AE%E5%AF%BE%E5%87%A6%E6%96%B9%E6%B3%95)
 * [サイドバーを編集](https://github.com/careerbeat/dit-ehime/wiki/_Sidebar/_edit)
