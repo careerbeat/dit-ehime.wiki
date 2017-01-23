@@ -24,6 +24,6 @@
 
 ### Linux Chapter 1
 
-- 自習
+- 自習（[コマンド集](https://github.com/careerbeat/dit-ehime/wiki/Linux-Basics---Chapter1---CLI)）
 - クイズ作成
 - レビュークイズ
