@@ -3,6 +3,7 @@ ref: http://www.usupi.org/sysad/backno.html
 ## 牧
 
 rsync, ssh, sshd
+
 > Vol.009 - 別のマシンにあるディレクトリと同期をとる
 > Vol.010 - SSH で遠隔ログインした時にメールで通知する
 > Vol.101 - SSH でファイアウォールを越える
@@ -18,6 +19,7 @@ rsync, ssh, sshd
 ## 加賀山
 
 tcp_wrapper, syslog, logrotate, rsyslog, mysql
+
 > Vol.013 - tcp_wrapper でログをとる
 > Vol.014 - tcp_wrapper でアクセス制御
 > Vol.015 - tcp_wrapper 完結編
