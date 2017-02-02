@@ -1,7 +1,8 @@
 ref: http://www.usupi.org/sysad/backno.html
 
+## 牧
+
 rsync, ssh, sshd
-牧
 > Vol.009 - 別のマシンにあるディレクトリと同期をとる
 > Vol.010 - SSH で遠隔ログインした時にメールで通知する
 > Vol.101 - SSH でファイアウォールを越える
@@ -14,8 +15,9 @@ rsync, ssh, sshd
 > Vol.250 - アラートの通知手段をいくつか試す
 > Vol.251 - DHCPでアドレスを割り当てたら通知する
 
+## 加賀山
+
 tcp_wrapper, syslog, logrotate, rsyslog, mysql
-加賀山
 > Vol.013 - tcp_wrapper でログをとる
 > Vol.014 - tcp_wrapper でアクセス制御
 > Vol.015 - tcp_wrapper 完結編
@@ -29,8 +31,10 @@ tcp_wrapper, syslog, logrotate, rsyslog, mysql
 > Vol.208 - rsyslog ならではの機能を使用する
 > Vol.209 - rsyslog でDBに記録する
 
+## 鍋田
+
 expect, telnet, dnotify, inotify, monit, sysstat, cron
-鍋田
+
 > Vol.091 - 対話型アプリケーションを自動実行する
 > Vol.092 - サービスを遠隔監視する
 > Vol.093 - あちこちのサービスを集中監視する
@@ -41,8 +45,10 @@ expect, telnet, dnotify, inotify, monit, sysstat, cron
 > Vol.177 - sysstat でシステムの状態を監視する
 > Vol.178 - sysstat でシステムの状態を定期的に監視する
 
+## 眞鍋
+
 securetty, nologin, snmp, mrtg, namespace, nmap
-眞鍋
+
 > Vol.167 - ログインをあれこれ制御する
 > Vol.232 - SNMP を動かしたり使ってみたりする
 > Vol.233 - MRTG でネットワークを監視する
@@ -52,8 +58,10 @@ securetty, nologin, snmp, mrtg, namespace, nmap
 > Vol.257 - Nmap でセキュリティをチェックする
 > Vol.258 - Nmap をもう少し使いこなす
 
+# 窪田
+
 tcpdump, ip masquerade, proxy ARP, bonding
-窪田
+
 > Vol.059 - tcpdump でネットワークを盗み見る
 > Vol.060 - tcpdump でネットワークを確認する
 > Vol.065 - お試しネットワーク環境を作る
