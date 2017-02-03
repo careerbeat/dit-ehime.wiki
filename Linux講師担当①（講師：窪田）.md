@@ -11,6 +11,8 @@
 [コマンド]
 brctl
 
+【仮想ブリッジ「vbr0」を作り、「eth1」「eth2」を「vbr0」に割り当てる】
+
 1. 「which brctl」brctlがなかった場合、「yum install bridge-utils」でbridge-utils パッケージをインストール
 2. 「brctl addbr vbr0」で仮想ブリッジを追加
 3. 「brctl stp vbr0 off」でSTPを無効化する
@@ -20,9 +22,8 @@ brctl
 7. 「ifconfig eth2 0.0.0.0」 でeth2のipv4を削除
 8. 「ifconfig vbr0 192.168.1.4」 でLinuxマシン自身が他と通信できるよう、vbr0 自身にIPアドレスを設定します
 9. 「brctl show」で確認
-もともと eth1 だけがあり、 そこに eth2,eth3 を追加して HUB にする
 
-新たにeth3 を追加
+【新たにeth3 を割り当てる】
 
 10. 「ifconfig eth3 0.0.0.0」 でeth3のipv4を削除
 11. 「brctl addif vbr0 eth3」 でeth3をvbr0に追加する
@@ -59,8 +60,7 @@ STP=off<br>
 【Netcat】
 ・TCP や UDP で通信を行うためのコマンド
 ・Linux などのUNIX系OSだけでなく、Windows で動作するものもある
-[コマンド]
-nc
+コマンド:nc
 
 1. eth1立ち上げのスナップショットにする
 2. 「CentOS」をrootで起動 (Server役)
@@ -83,7 +83,7 @@ nc
 16. 「printf "HEAD / HTTP/1.0\n\n" | nc -w 2 wwwserver 80 || echo NG」　で指定した秒数（２秒）でタイムアウトになる
 18. 「nc -v -z server 22」で指定したサーバーの指定したポートが開いているどうか確認できる（ポートスキャン）
 19. 「nc -v -z server 20-30」でポートスキャンを範囲指定できる
-20. windowsのみ「nc -l -p 8023 -e \windows\system32\cmd.exe」でバックドアができる
+20. windowsのみ「nc -l -p 8023 -e \windows\system32\cmd.exe」でバックドアができる<br>
 ＞$ nc windows 8023<br>
 ＞Ubuntu や Fedora では、「-e」オプションを使用できない。<br>
 （他のマシンから接続すると、入出力が cmd.exe にリダイレクトされますので、 Windows のコマンドが実行できてしまいます。）
