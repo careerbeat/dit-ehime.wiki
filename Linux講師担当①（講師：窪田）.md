@@ -30,6 +30,7 @@ brctl
 
 ------------------------------------------------------------------------------
 起動時に自動設定する設定
+
 /etc/sysconfig/network-scripts/ifcfg-eth1, ifcfg-eth2, ifcfg-eth3
 
 DEVICE=eth1 (もしくは eth2 もしくは eth3)
