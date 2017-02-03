@@ -21,9 +21,9 @@
 ### Day 16 (2/2)
 
 - 準備（環境構築）
-- [Linux講師担当①（講師：窪田）](https://github.com/careerbeat/dit-ehime/wiki/Linux%E8%AC%9B%E5%B8%AB%E6%8B%85%E5%BD%93%E2%91%A0%EF%BC%88%E8%AC%9B%E5%B8%AB%EF%BC%9A%E7%AA%AA%E7%94%B0%EF%BC%89)
+- [Linux講師担当①（講師：窪田）]()
 - [Linux講師担当②（講師：眞鍋）]()
-- [Linux講師担当③（講師：牧）]()
+- [Linux講師担当③（講師：牧）](https://github.com/careerbeat/dit-ehime/wiki/rsync,-ssh,-sshd-%E5%AD%A6%E7%BF%92%E3%82%B5%E3%82%A4%E3%83%88%E3%83%AA%E3%83%B3%E3%82%AF)
 
 ### Day 17 (2/3)
 
