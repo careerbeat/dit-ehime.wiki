@@ -1,4 +1,91 @@
+============ Vol.065 - お試しネットワーク環境を作る ============
 
+簡易的にホストOSの配下にネットワークを構築する<br>
+IPマスカレードについて、設定方法<br>
+
+1. 一番最初のスナップショットを反映
+2. 「CentOS」設定　＞　ネットワーク　＞　アダプター１　＞　割り当て　プリッジアダプター
+3. 「CentOS」設定　＞　ネットワーク　＞　アダプター２　＞　「ネットワークアダプタを有効化」チェック　割り当て 内部ネットワーク （MACアドレスをメモ）
+4. 「CentOS2」設定　＞　ネットワーク　＞　アダプター１　＞　割り当て　内部ネットワーク (一応MACアドレスメモ)
+5. 「CentOS」をrootで起動
+6. 「CentOS2」をrootで起動
+7. (2) 「ifconfig」でIPアドレスがない事を確認
+8. (2) 「vi /etc/sysconfig/network-scripts/ifcfg-eth0」で以下を設定
+＞BOOTPROTO=none
+＞IPADDR="10.0.3.XX"（例：10.0.3.46）
+＞NETMASK="255.255.255.0"
+9. (2) 「/etc/init.d/network restart」で再起動
+10. (2) 「ifconfig」でIPアドレスとサブネットマスクを確認
+11. (C) 「cd /etc/sysconfig/network-scripts/」
+12. (C) 「vi ifcfg-eth0」 でONBOOTをyesに修正
+13. (C) 「cp ifcfg-eth0 ifcfg-eth1」
+14. (C) 「vi ifcfg-eth1」 で下記項目を修正<br>
+＞DEVICE=eth1<br>
+＞HWADDR=｛メモしたMACアドレス｝<br>
+＞IPADDR="10.0.3.XX"（例：10.0.3.15）<br>
+＞NETMASK="255.255.255.0"<br>
+15. (C) 「/etc/init.d/network restart」で再起動
+16. (C) 「ifconfig」でeth1があり、上記で設定した内容になっていることを確認
+17. (C) 「ping 10.0.3.46」で応答を確認する
+18. (2) 「ping 10.0.3.15」で応答を確認する
+19. (2) 「ping 192.168.1.XXX」で「ネットワークに届きません」を確認
+20. (2) 「vi /etc/sysconfig/network-scripts/ifcfg-eth0」で以下を設定<br>
+＞GATEWAY="10.0.3.15"<br>
+21. (2) 「/etc/init.d/network restart」で再起動
+22. (2) 「route」でGATEWAYが追加されていることを確認
+23. (2) 「ping 192.168.1.XXX」で応答がないことを確認
+24. (C) 「sysctl -w net.ipv4.ip_forward=1」でルータとしての機能を付加（パケット転送）
+25. (C) 「/etc/sysctl.conf」に net.ipv4.ip_forward = 1 追記することで保存できることを説明
+26. (C) 「iptables -t nat -A POSTROUTING -s 10.0.3.0/24 -j MASQUERADE」
+27. (2) 「ping 192.168.1.XXX」で応答があることを確認
+28. (C) 「iptables -t nat -D POSTROUTING -s 10.0.3.0/24 -j MASQUERADE」
+29. (2) 「ping 192.168.1.XXX」で応答がなくなっていることを確認
+30. (C) 「/etc/init.d/iptables save」で恒久的に保存できることを説明
+
+------------------------------ メモ ------------------------------
+「sysctl -w net.ipv4.ip_forward=1」<br>
+・Linuxをルータとして機能させるため、IPパケットをフォワード（転送）を有効にする設定<br>
+＞「-w」はsysctl の設定を変更する場合に指定するオプション<br>
+
+[iptables]<br>
+・-t 「操作するテーブルTABLEを指定する（デフォルトはfilter） 例 -t nat (natテーブルを指定)」<br>
+・-A 「チェインにルールを追加する」　POSTROUTING<br>
+・-s 「送信元のアドレスADDR（およびネットマスクMASK）を指定する」 指定されたIPアドレスからの実行とする（Source Addressを指定する）<br>
+・-j ルールにマッチした場合の移動先をターゲットとする -j MASQUERADE<br>
+・-o 出力ネットワークインターフェースINTを指定する（NAME+とするとワイルドカードとなる）<br>
+・-p プロトコルを指定<br>
+・PREROUTING 受信時を変換するチェイン<br>
+・POSTROUTING 送信時に変換するチェイン送信時に変換するチェイン<br>
+----------------------------------------------------------------
+
+============ Vol.066 - お試しネットワーク環境を作る ～ Proxy ARP 編 ============
+
+Proxy ARPを使って外から配下のネットワークに見えるようにする<br>
+【Proxy ARPについて】<br>
+http://www.infraexpert.com/study/gateway.htm
+31. (C) 「vi /etc/sysconfig/network-scripts/ifcfg-eth1」で以下を設定<br>
+＞IPADDR="192.168.1.XXX"（例：192.168.1.225）<br>
+＞NETMASK="255.255.255.224"<br>
+32. (C) 「iptables -t nat -D POSTROUTING -s 10.0.3.0/24 -j MASQUERADE」
+33. (C) 「iptables -t nat -A POSTROUTING -s 192.168.1.224/28 -j MASQUERADE」<br>
+
+＞ 後ほど (C) 「iptables -t nat -A POSTROUTING -s 192.168.1.XXX(例：226) -j MASQUERADE」に<変更<br>
+34. (C) 「/etc/init.d/network restart」で再起動
+35. (2) 「vi /etc/sysconfig/network-scripts/ifcfg-eth0」で以下を設定<br>
+＞IPADDR="192.168.1.XXX"（例：192.168.1.226）<br>
+＞NETMASK="255.255.255.224"<br>
+＞GATEWAY="192.168.1.225"<br>
+36. (2) 「/etc/init.d/network restart」で再起動
+37. (C) 「ifconfig」で確認
+38. (2) 「ifconfig」で確認
+39. (C) 「ping 192.168.1.226」で応答があることを確認
+40. (2) 「ping 192.168.1.225」で応答があることを確認
+41. (W) 「ping 192.168.1.226」で応答がないことを確認
+42. (C) 「echo 1 > /proc/sys/net/ipv4/ip_forward」
+43. (C) 「echo 1 > /proc/sys/net/ipv4/conf/eth0/proxy_arp」
+44. (2) 「ping 192.168.1.XXX（自分のWindowsのIP）」で応答があることを確認
+45. (C) 「ping 192.168.1.225」で応答があることを確認
+46. (C) 「ping 192.168.1.226」で応答があることを確認
 
 ============ Vol.059 - tcpdump でネットワークを盗み見る ============
 
