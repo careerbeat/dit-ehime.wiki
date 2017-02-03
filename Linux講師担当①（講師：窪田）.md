@@ -6,10 +6,10 @@
 ：http://www.usupi.org/sysad/161.html <br>
 
 【現在のNICの通信速度を測る】<br>
-1. 「CentOS」をrootで起動
-2. 「/etc/init.d/httpd start」でapacheを起動
-3. 「cd /var/www/html/」でディレクトリ移動
-4. 「dd if=\dev\zero of=tempfaile bs=1M count=100」で100MBのダミーファイルを作成
+1. 「CentOS」をrootで起動<br>
+2. 「/etc/init.d/httpd start」でapacheを起動<br>
+3. 「cd /var/www/html/」でディレクトリ移動<br>
+4. 「dd if=\dev\zero of=tempfaile bs=1M count=100」で100MBのダミーファイルを作成<br>
 5. 「wget -O /dev/null http://192.168.1.XXX/tempfile」でダミーファイルをダウンロードし、現在の速度を計測<br>
 
 【bondingで複数のNICをまとめた仮想NICを作る】<br>
