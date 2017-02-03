@@ -1,3 +1,97 @@
+
+
+============ Vol.059 - tcpdump でネットワークを盗み見る ============
+
+配布サイト：http://www.usupi.org/sysad/059.html
+
+・ネットワークを流れるパケットを直接見る、という強引殺法<br>
+・root の権限が必要<br>
+[コマンド]<br>
+tcpdump
+
+47. tcpdumpについて説明
+48. tcpdumpコマンドを実行
+49. tcpdumpのオプション
+＞「port 80」 ポート指定<br>
+＞「dst port 80」 パケットの宛先ポート番号が80であれば真　発信だけに絞りたい場合<br>
+＞「src port 80」 パケットの送信元ポート番号が80であれば真　受信だけに絞りたい場合<br>
+＞「host 192.168.1.1」 ホスト指定<br>
+＞ネットワークアドレス指定（説明だけ）<br>
+＞「-i eth1」 イーサネット指定<br>
+＞「-v -vv」 詳細表示（IPヘッダや TCPヘッダなどの情報も出力してくれています。）<br>
+＞「-x 」 ARP や IP パケットの生のデータが、合わせて出力されます。<br>
+＞「-w tcpdump_20060528.log」でファイルに出力を説明しながら実行<br>
+50.「tcpdump -x -r tcpdump_20060528.log | less」 -wでダンプしたやつをlessで見る<br>
+
+-----------------------------------------------　メモ ---------------------------------------------------
+12:46:26.850710 IP 192.168.0.10.54181 > nrt19s02-in-f24.1e100.net.http: Flags [.], seq 3579718551:3579719953, ack 1130673671, win 8192, options [nop,nop,TS val 750304771 ecr 3577990075], length 1402
+
+21:48:36.476894 IP 192.168.24.73.4697 > 192.168.24.62.http: S 1751526227:1751526227(0) win 65535
+21:48:36.477798 IP 192.168.24.62.http > 192.168.24.73.4697: S 1906616760:1906616760(0) ack 1751526228 win 5840
+21:48:36.476970 IP 192.168.24.73.4697 > 192.168.24.62.http: . ack 1 win 65535
+
+時刻<br>
+[12:46:26.850710]
+
+どこから<br>
+[IP 192.168.0.10.54181]
+
+どこへ<br>
+[nrt19s02-in-f24.1e100.net.http]
+
+どんなパケットか<br>
+[Flags [.], seq 3579718551:3579719953, ack 1130673671, win 8192, options [nop,nop,TS val 750304771 ecr 3577990075], length 1402]
+
+いつ どこから(IPおよびポート) > どこへ(IPおよびポート): どんなパケットか<br>
+
+ポートで絞る<br>
+
+$ sudo tcpdump port 80<br>
+
+発信または受信だけに絞りたい場合は、それぞれ dst, src を使います。<br>
+
+$ sudo tcpdump dst port 80 # 発信<br>
+$ sudo tcpdump src port 80 # 受信<br>
+
+ホストで絞る<br>
+
+$ sudo tcpdump host 192.168.1.1<br>
+$ sudo tcpdump dst host 192.168.1.1<br>
+$ sudo tcpdump src host 192.168.1.1<br>
+
+ネットワークアドレスで絞る<br>
+
+net を使うとネットワークアドレスで絞れます。<br>
+
+$ tcpdump net 192.168.1.0 mask 255.255.255.0<br>
+
+http://net-newbie.com/tcpip/tcp/tcpdump.html<br>
+http://d.hatena.ne.jp/hirose31/20090401/1238585753<br>
+http://blog.livedoor.jp/sonots/archives/18239717.html<br>
+http://itpro.nikkeibp.co.jp/article/COLUMN/20140512/556024/<br>
+
+ping を送るので、キャッチしてほしい<br>
+--------------------------------------------------------------------------------------------------
+
+============ Vol.060 - tcpdump でネットワークを確認する ============
+【使用例】<br>
+・とあるマシンと通信できないときに、tcpdump を使って、 原因を調査<br>
+→でも通信できないマシンがサブネット内にあるときは、 traceroute では原因を突き止められない<br>
+「各所で tcpdump を実行」<br>
+
+「送信元A が宛先B に ping しても返事がない、という状況を作る」<br>
+
+52.「tcpdump -r tcpdump_20060528.log icmp | less」 -wでダンプしたやつをicmpだけに絞ってlessで見る
+
+全ての端末を経由するように、iptables に設定を追加する<br>
+iptables -t nat -A PREROUTING -m icmp -p icmp --dst 指定の端末アドレス -j DNAT --to-destination 10.0.2.50:80<br>
+
+iptables -t nat -A PREROUTING -p icmp -d 指定の端末アドレス -j DNAT --to-destination 指定の端末<br>
+
+全員　tcpdump -w icmp_test.log<br>
+俺 ping 指定の端末<br>
+全員 tcpdump -r icmp_test.log proto icmp<br>
+
 ============ Vol.160 - bonding で複数のNICをまとめて使う ============
 
 配布サイト<br>
