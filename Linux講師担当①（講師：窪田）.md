@@ -1,3 +1,79 @@
+============ Vol.160 - bonding で複数のNICをまとめて使う ============
+
+配布サイト<br>
+
+：http://www.usupi.org/sysad/160.html <br>
+：http://www.usupi.org/sysad/161.html <br>
+
+【現在のNICの通信速度を測る】<br>
+1. 「CentOS」をrootで起動
+2. 「/etc/init.d/httpd start」でapacheを起動
+3. 「cd /var/www/html/」でディレクトリ移動
+4. 「dd if=\dev\zero of=tempfaile bs=1M count=100」で100MBのダミーファイルを作成
+5. 「wget -O /dev/null http://192.168.1.XXX/tempfile」でダミーファイルをダウンロードし、現在の速度を計測<br>
+
+【bondingで複数のNICをまとめた仮想NICを作る】<br>
+
+6. 「modprobe bonding mode=balance-rr miimon=200」 で「bonding」をロードする
+7. 「ifconfig bond0」でＮＩＣを纏める仮想ＮＩＣの確認
+8. 「ifconfig eth0 down」でeth0を停止させる
+9. 「ifconfig eth1 down」でeth1を停止させる
+10. 「ifconfig bond0 192.168.1.XXX netmask 255.255.0.0 up」
+11. 「ifenslave bond0 eth0 eth1」でbond0にeth0とeth1を割り当てる
+12. 「ping 192.168.1.115(自分のホストＰＣ)」でネットーワークにつながっているか、実在するかを確認
+13. 「ifconfig」で以下を確認<br>
+＞bond0がMASTER<br>
+＞eth0とeth1がSLAVE<br>
+＞HWaddrが全て同じ値<br>
+＞bond0の送受信バイトがeth0とeth1を合計した数値とほぼ同じ<br>
+15. 「cat /proc/net/bonding/bond0」で詳しく確認<br>
+
+【仮想NICで通信速度を計測】<br>
+
+16. 「wget -O /dev/null http://192.168.1.123/100MB」で速度測定
+
+----------------------------------- メモ --------------------------------------------
+[balance-rr]<br>
+・ラウンドロビンで順番に送信します。デフォルトではこれを使います。<br>
+
+[active-backup]<br>
+
+・通常はアクティブな NIC だけを使用しますが、 アクティブな NIC から送信できない(リンクがない)場合に、別の NIC に切替えます。<br>
+
+-------------------------------------------------------------------------------------
+============ Vol.161 - bonding でフォールトトレラントなNICにする ============
+
+bonding を使って、 ある NIC が通信できなくなっても通信しつづけるようにする方法
+
+【フォールトトレラントNICを作成】<br>
+
+1. 「modprobe bonding mode=active-backup miimon=1000」<br>
+
+～～～～～ 「Vol.160 - bonding で複数のNICをまとめて使う」で仮想NICを作成 ～～～～～<br>
+
+2. 「cat /proc/net/bonding/bond0」で設定を確認<br>
+
+【フォールトトレラントなNICになっているか確認】<br>
+
+3. ネットワークアダプター１を切断
+4. 「cat /proc/net/bonding/bond0」
+
+5. ネットワークアダプター１を再接続
+6. 「cat /proc/net/bonding/bond0」
+
+7. ネットワークアダプター２を切断
+8. 「cat /proc/net/bonding/bond0」
+
+9. ネットワークアダプター１「eth1」のリンクが復活したら、 eth1 をアクティブにする場合
+10. 「ifenslave -c bond0 eth1」<br>
+
+【リンクの監視の可否】<br>
+11. 「mii-tool eth0」でlink okがでたらMIIによるリンク監視が可能
+
+【定期的にARPリクエストを送信して、レスポンスが返ってくるかどうかで、 そのNICのリンクの有無を判断するという方法】<br>
+
+12. 「modprobe bonding arp_interval=2000 arp_ip_target=192.168.1.1」
+
 ============ Vol.162 - brctl でLinuxマシンをHUBにする ============
 
 配布サイト：http://www.usupi.org/sysad/162.html
