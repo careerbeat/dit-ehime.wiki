@@ -33,23 +33,23 @@ brctl
 
 /etc/sysconfig/network-scripts/ifcfg-eth1, ifcfg-eth2, ifcfg-eth3
 
-DEVICE=eth1 (もしくは eth2 もしくは eth3)
-HWADDR=xx:xx:xx:xx:xx:xx (実際のMACアドレスを指定してください)
-ONBOOT=yes
-TYPE=Ethernet
-BRIDGE=vbr0
+DEVICE=eth1 (もしくは eth2 もしくは eth3)<br>
+HWADDR=xx:xx:xx:xx:xx:xx (実際のMACアドレスを指定してください)<br>
+ONBOOT=yes<br>
+TYPE=Ethernet<br>
+BRIDGE=vbr0<br>
 
 /etc/sysconfig/network-scripts/ifcfg-vbr0
 
-DEVICE=vbr0
-BOOTPROTO=static
-IPADDR=192.168.1.1
-BROADCAST=192.168.1.255
-NETMASK=255.255.255.0
-NETWORK=192.168.1.0
-ONBOOT=yes
-TYPE=Bridge
-STP=off
+DEVICE=vbr0<br>
+BOOTPROTO=static<br>
+IPADDR=192.168.1.1<br>
+BROADCAST=192.168.1.255<br>
+NETMASK=255.255.255.0<br>
+NETWORK=192.168.1.0<br>
+ONBOOT=yes<br>
+TYPE=Bridge<br>
+STP=off<br>
 ------------------------------------------------------------------------------
 
 
