@@ -23,3 +23,20 @@ in.telnetd : ALL : spawn (/usr/bin/logger -i -p auth.info \%d\: allow case) &
 # cat /etc/hosts.deny
 in.telnetd : ALL : spawn (/usr/bin/logger -i -p auth.info \%d\: deny case) &
 ```
+[Kさん]
+```
+# tail -n 1 /etc/rsyslog.conf
+*.notice /var/log/notice
+
+# logger -p ftp.crit Dive
+# logger -p tcp.warn Windows
+# logger -p rsyslog.alert Cheap
+# logger -p local8.alert Long
+# logger -p security.err ni
+# logger -p ftp.debug CentOS
+# logger -p *.warn he
+# logger -p security.alert Deep
+# logger -p ssh.warn wo
+# logger -p mail.warn Linux
+# logger -p demon.crit Drive
+```
