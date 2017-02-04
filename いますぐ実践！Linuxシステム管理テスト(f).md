@@ -40,3 +40,18 @@ in.telnetd : ALL : spawn (/usr/bin/logger -i -p auth.info \%d\: deny case) &
 # logger -p mail.warn Linux
 # logger -p demon.crit Drive
 ```
+[Lさん]
+```
+$ cat exampleLog.sh 
+#!/bin/bash
+
+infolog() {
+  msg=$1
+  logger $msg
+}
+
+infolog '@Tokyo'
+```
+```
+$ ./exampleLog.sh　@Osaka
+```
