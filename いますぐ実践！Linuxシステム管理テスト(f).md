@@ -132,7 +132,6 @@ local0.* /var/log/custom.log;template2
 ```
 [root]# export HENSU="HOGE HOGE"
 ```
-
 ```
 [root]# ./example.sh
 ```
@@ -148,13 +147,16 @@ local0.* /var/log/custom.log;template2
      4	        expect \"s password:\"
      5	        send \"vagrant\n\"
      6	        expect \"~]\"
-     7	        ssend \"HENSU=HENSU \n\"
+     7	        ssend \"HENSU=aaa \n\"
      8	        sexpect \"~]\"
      9	        send \"echo \\\$HENSU \n\"
     10	        expect \"~]\"
     11	        send \"exit\n\"
     12	        expect \"~]\"
     13	"
+```
+```
+[root]# export HENSU="bbb"
 ```
 ```
 [root]# ./example.sh
