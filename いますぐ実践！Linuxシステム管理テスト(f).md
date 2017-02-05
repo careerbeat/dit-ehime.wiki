@@ -67,3 +67,21 @@ authpriv.*                                              /var/log/secure;mytempla
 [root]# tail -f /var/log/secure
 Feb  6 09:49:52 dojo sshd 【A】  Failed password for root from ::1 port 42838 s
 ```
+### ≪Nさん≫
+```
+mysql> SELECT facility, priority,message FROM SystemEvents;
++----------+----------+------------------------------------------------------+
+| facility | priority | message                                              |
++----------+----------+------------------------------------------------------+
+| 【 A 】  |  【 B 】 |  Failed password for root from ::1 port 42900 ssh2   |
++----------+----------+------------------------------------------------------+
+```
+### ≪Oさん≫
+```
+mysql> SELECT facility, priority,message FROM SystemEvents;
++----------+----------+------------------------------------------------------+
+| facility | priority | message                                              |
++----------+----------+------------------------------------------------------+
+| 【 A 】  |  【 B 】 |  HASE Comming soon                       　　　　　   |
++----------+----------+------------------------------------------------------+
+```
