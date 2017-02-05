@@ -113,6 +113,7 @@ local0.* /var/log/custom.log;template2
 ```
 
 ### ≪Qさん≫
+```
 #!/bin/sh
 expect -c "
         spawn ssh localhost
@@ -124,3 +125,4 @@ expect -c "
         send \"exit\n\"
         expect \"~]\"
 "
+```
