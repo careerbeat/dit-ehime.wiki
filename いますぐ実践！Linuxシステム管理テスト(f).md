@@ -1,9 +1,9 @@
-[Dさん]
+### ≪Dさん≫
 ```
 PermitRootLogin yes
 PermitRootLogin no
 ```
-[Fさん]
+### ≪Fさん≫
 ```
 server1,1343363124,30,/video.php
 server2,1343363110,20,/profile.php
@@ -15,34 +15,34 @@ server3,1343363205,30,/login.php
 server4,1343363225,12,/video.php
 server1,1343363265,7,/video.php
 ```
-[Iさん]
+### ≪Iさん≫
 ```
-# cat /etc/hosts.allow
+[root]# cat /etc/hosts.allow
 in.telnetd : ALL : spawn (/usr/bin/logger -i -p auth.info \%d\: allow case) &
 
-# cat /etc/hosts.deny
+[root]# cat /etc/hosts.deny
 in.telnetd : ALL : spawn (/usr/bin/logger -i -p auth.info \%d\: deny case) &
 ```
-[Kさん]
+### ≪Kさん≫
 ```
-# tail -n 1 /etc/rsyslog.conf
+[root]# tail -n 1 /etc/rsyslog.conf
 *.notice /var/log/notice
 
-# logger -p ftp.crit Dive
-# logger -p tcp.warn Windows
-# logger -p rsyslog.alert Cheap
-# logger -p local8.alert Long
-# logger -p security.err ni
-# logger -p ftp.debug CentOS
-# logger -p *.warn he
-# logger -p security.alert Deep
-# logger -p ssh.warn wo
-# logger -p mail.warn Linux
-# logger -p demon.crit Drive
+[root]# logger -p ftp.crit Dive
+[root]# logger -p tcp.warn Windows
+[root]# logger -p rsyslog.alert Cheap
+[root]# logger -p local8.alert Long
+[root]# logger -p security.err ni
+[root]# logger -p ftp.debug CentOS
+[root]# logger -p *.warn he
+[root]# logger -p security.alert Deep
+[root]# logger -p ssh.warn wo
+[root]# logger -p mail.warn Linux
+[root]# logger -p demon.crit Drive
 ```
-[Lさん]
+### ≪Lさん≫
 ```
-$ cat exampleLog.sh 
+[dojo]$ cat exampleLog.sh 
 #!/bin/bash
 
 infolog() {
@@ -53,5 +53,9 @@ infolog() {
 infolog '@Tokyo'
 ```
 ```
-$ ./exampleLog.sh　@Osaka
+[dojo]$ ./exampleLog.sh　@Osaka
+```
+### ≪Mさん≫
+```
+[root]# cat exampleLog.sh 
 ```
