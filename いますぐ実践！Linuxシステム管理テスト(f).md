@@ -5,6 +5,7 @@ PermitRootLogin no
 ```
 ### ≪Fさん≫
 ```
+[root]# cat sample.txt
 server1,1343363124,30,/video.php
 server2,1343363110,20,/profile.php
 server3,1343363115,7,/login.php
