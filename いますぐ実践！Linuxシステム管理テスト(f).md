@@ -121,11 +121,11 @@ local0.* /var/log/custom.log;template2
      4	        expect \"s password:\"
      5	        send \"vagrant\n\"
      6	        expect \"~]\"
-     9	        send \"echo \\\$HENSU \n\"
+     7	        send \"echo \\\$HENSU \n\"
+     8	        expect \"~]\"
+     9	        send \"exit\n\"
     10	        expect \"~]\"
-    11	        send \"exit\n\"
-    12	        expect \"~]\"
-    13	"
+    11	"
 ```
 ```
 [root]# export HENSU="HOGE HOGE"
