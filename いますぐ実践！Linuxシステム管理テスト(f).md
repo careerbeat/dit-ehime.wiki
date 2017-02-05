@@ -58,5 +58,12 @@ infolog '@Tokyo'
 ```
 ### ≪Mさん≫
 ```
-[root]# cat exampleLog.sh 
+[root]# cat /etc/rsyslog.conf
+$template mytemplate,"%timegenerated% %hostname% %programname% %syslogpriority-text% %msg%\n"
+#authpriv.*                                             /var/log/secure ←コメントアウト  
+authpriv.*                                              /var/log/secure;mytemplate
+```
+```
+[root]# tail -f /var/log/secure
+Feb  6 09:49:52 dojo sshd 【A】  Failed password for root from ::1 port 42838 s
 ```
