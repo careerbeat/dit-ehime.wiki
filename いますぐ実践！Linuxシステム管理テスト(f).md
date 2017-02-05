@@ -168,3 +168,13 @@ local0.* /var/log/custom.log;template2
 ```
 [root]# git clone https://github.com/koujinogaku/sysgraph.git
 ```
+### ≪Uさん≫
+```
+[root]# mkdir hoge
+[root]# touch sample1.txt
+[root]# inotifywait -m hoge &
+```
+```
+[root]# cd hoge
+[root]# cp -p sample1.txt sample2.txt
+```
