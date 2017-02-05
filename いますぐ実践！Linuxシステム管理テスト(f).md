@@ -112,6 +112,8 @@ template template2,"%timegenerated:1:4:date-rfc3339%/%timegenerated:6:7:date-rfc
 local0.* /var/log/custom.log;template2
 ```
 
+***
+
 ### ≪Qさん≫
 ```
 [root]# cat -n ./example.sh
@@ -134,3 +136,27 @@ local0.* /var/log/custom.log;template2
 ```
 [root]# ./example.sh
 ```
+
+***
+
+### ≪Rさん≫
+```
+[root]# cat -n ./example.sh
+     1	#!/bin/sh
+     2	expect -c "
+     3	        spawn ssh localhost
+     4	        expect \"s password:\"
+     5	        send \"vagrant\n\"
+     6	        expect \"~]\"
+     7	        ssend \"HENSU=HENSU \n\"
+     8	        sexpect \"~]\"
+     9	        send \"echo \\\$HENSU \n\"
+    10	        expect \"~]\"
+    11	        send \"exit\n\"
+    12	        expect \"~]\"
+    13	"
+```
+```
+[root]# ./example.sh
+```
+
