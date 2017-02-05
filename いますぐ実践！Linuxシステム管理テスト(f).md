@@ -171,7 +171,7 @@ local0.* /var/log/custom.log;template2
 ### ≪Uさん≫
 ```
 [root]# mkdir hoge
-[root]# touch sample1.txt
+[root]# touch hoge/sample1.txt
 [root]# inotifywait -m hoge &
 ```
 ```
