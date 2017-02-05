@@ -161,4 +161,10 @@ local0.* /var/log/custom.log;template2
 ```
 [root]# ./example.sh
 ```
-
+### ≪Tさん≫
+```
+[root]# cd /var/www/html
+```
+```
+[root]# git clone git clone https://github.com/koujinogaku/sysgraph.git
+```
