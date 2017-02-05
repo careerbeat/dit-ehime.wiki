@@ -3,6 +3,9 @@
 PermitRootLogin yes
 PermitRootLogin no
 ```
+
+***
+
 ### ≪Fさん≫
 ```
 [root]# cat sample.txt
@@ -16,6 +19,9 @@ server3,1343363205,30,/login.php
 server4,1343363225,12,/video.php
 server1,1343363265,7,/video.php
 ```
+
+***
+
 ### ≪Iさん≫
 ```
 [root]# cat /etc/hosts.allow
@@ -24,6 +30,9 @@ in.telnetd : ALL : spawn (/usr/bin/logger -i -p auth.info \%d\: allow case) &
 [root]# cat /etc/hosts.deny
 in.telnetd : ALL : spawn (/usr/bin/logger -i -p auth.info \%d\: deny case) &
 ```
+
+***
+
 ### ≪Kさん≫
 ```
 [root]# tail -n 1 /etc/rsyslog.conf
@@ -41,6 +50,9 @@ in.telnetd : ALL : spawn (/usr/bin/logger -i -p auth.info \%d\: deny case) &
 [root]# logger -p mail.warn Linux
 [root]# logger -p demon.crit Drive
 ```
+
+***
+
 ### ≪Lさん≫
 ```
 [dojo]$ cat exampleLog.sh 
@@ -56,6 +68,9 @@ infolog '@Tokyo'
 ```
 [dojo]$ ./exampleLog.sh　@Osaka
 ```
+
+***
+
 ### ≪Mさん≫
 ```
 [root]# cat /etc/rsyslog.conf
@@ -67,6 +82,9 @@ authpriv.*                                              /var/log/secure;mytempla
 [root]# tail -f /var/log/secure
 Feb  6 09:49:52 dojo sshd 【A】  Failed password for root from ::1 port 42838 s
 ```
+
+***
+
 ### ≪Nさん≫
 ```
 mysql> SELECT facility, priority,message FROM SystemEvents;
@@ -74,6 +92,9 @@ mysql> SELECT facility, priority,message FROM SystemEvents;
 | facility   | priority    | message |
 |:----------:|:-----------:|:-------------|
 |【 A 】|【 B 】|Failed password for root from ::1 port 42900 ssh|
+
+
+***
 
 ### ≪Oさん≫
 ```
