@@ -70,18 +70,15 @@ Feb  6 09:49:52 dojo sshd 【A】  Failed password for root from ::1 port 42838 
 ### ≪Nさん≫
 ```
 mysql> SELECT facility, priority,message FROM SystemEvents;
-+----------+----------+------------------------------------------------------+
-| facility | priority | message                                              |
-+----------+----------+------------------------------------------------------+
-| 【 A 】  |  【 B 】 |  Failed password for root from ::1 port 42900 ssh2   |
-+----------+----------+------------------------------------------------------+
 ```
+| facility   | priority    | message |
+|:----------:|:-----------:|:-------------|
+|【 A 】|【 B 】|Failed password for root from ::1 port 42900 ssh|
+
 ### ≪Oさん≫
 ```
 mysql> SELECT facility, priority,message FROM SystemEvents;
-+----------+----------+------------------------------------------------------+
-| facility | priority | message                                              |
-+----------+----------+------------------------------------------------------+
-| 【 A 】  |  【 B 】 |  HASE Comming soon                       　　　　　   |
-+----------+----------+------------------------------------------------------+
 ```
+| facility   | priority    | message |
+|:----------:|:-----------:|:-------------|
+|【 A 】|【 B 】|HASE Comming soon|
