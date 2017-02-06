@@ -51,6 +51,15 @@ in.telnetd : ALL : spawn (/usr/bin/logger -i -p auth.info \%d\: allow case) &
 in.telnetd : ALL : spawn (/usr/bin/logger -i -p auth.info \%d\: deny case) &
 ```
 
+### ≪Jさん≫
+```
+[root]# cat /etc/hosts.allow
+in.telnetd : 192.168.1.
+
+[root]# cat /etc/hosts.deny
+in.telnetd : ALL
+```
+
 ***
 
 ### ≪Kさん≫
