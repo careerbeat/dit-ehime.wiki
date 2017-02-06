@@ -29,5 +29,5 @@
 
 - 準備（環境構築）
 - [Linux講師担当④（講師：鍋田）]()
-- [Linux講師担当⑤（講師：加賀山）](https://github.com/careerbeat/dit-ehime/wiki/Linux%E8%AC%9B%E5%B8%AB%E6%8B%85%E5%BD%93%E2%91%A2%EF%BC%88%E8%AC%9B%E5%B8%AB%EF%BC%9A%E5%8A%A0%E8%B3%80%E5%B1%B1%EF%BC%89)
+- [Linux講師担当⑤（講師：加賀山）](https://github.com/careerbeat/dit-ehime/wiki/Linux%E8%AC%9B%E5%B8%AB%E6%8B%85%E5%BD%93%E2%91%A4%EF%BC%88%E8%AC%9B%E5%B8%AB%EF%BC%9A%E5%8A%A0%E8%B3%80%E5%B1%B1%EF%BC%89)
 - サンプルサービス構築
