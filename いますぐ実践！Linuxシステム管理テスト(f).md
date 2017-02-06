@@ -137,7 +137,7 @@ mysql> SELECT facility, priority,message FROM SystemEvents;
 ### ≪Pさん≫
 ```
 [root]# cat /etc/rsyslog.conf
-template template2,"%timegenerated:1:4:date-rfc3339%/%timegenerated:6:7:date-rfc3339%/%timegenerated:9:10:date-rfc3339%　%timegenerated:12:19:date-rfc3339% %msg%\n"
+$template template2,"%timegenerated:1:4:date-rfc3339%/%timegenerated:6:7:date-rfc3339%/%timegenerated:9:10:date-rfc3339%　%timegenerated:12:19:date-rfc3339% %msg%\n"
 local0.* /var/log/custom.log;template2
 ```
 
