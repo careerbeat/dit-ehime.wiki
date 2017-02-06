@@ -35,26 +35,33 @@ ssh -L 1080:192.168.1.remote:80 192.168.1.remote
 <a href="http://www.usupi.org/sysad/247.html">http://www.usupi.org/sysad/247.html</a>
 
 LocalForward 1080 192.168.1.remote:80
+
 &gt; Vol.248 - SSH でVPNを実現する
 
 <a href="http://www.usupi.org/sysad/248.html">http://www.usupi.org/sysad/248.html</a>
+
 &gt; Vol.266 - SSHの接続を維持する
 
 <a href="http://www.usupi.org/sysad/266.html">http://www.usupi.org/sysad/266.html</a>
+
 &gt; Vol.218 - find を使いこなす
 
 <a href="http://www.usupi.org/sysad/218.html">http://www.usupi.org/sysad/218.html</a>
+
 &gt; Vol.219 - awk を少しかじってみる
 
 <a href="http://www.usupi.org/sysad/219.html">http://www.usupi.org/sysad/219.html</a>
+
 &gt;Vol.249 - システムのいろんな情報をかき集める
 
 <a href="http://www.usupi.org/sysad/249.html">http://www.usupi.org/sysad/249.html</a>
+
 &gt; Vol.250 - アラートの通知手段をいくつか試す
 
 <a href="http://www.usupi.org/sysad/250.html">http://www.usupi.org/sysad/250.html</a>
 
 http://www.tsugihagi.net/entry/2014/10/25/194824
+
 &gt; Vol.251 - DHCPでアドレスを割り当てたら通知する
 
 <a href="http://www.usupi.org/sysad/251.html">http://www.usupi.org/sysad/251.html</a>
