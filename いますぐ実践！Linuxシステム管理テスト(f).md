@@ -1,5 +1,6 @@
 ### ≪Eさん≫
 ```
+準備
 [dojo]$ touch -t 201702060000 0206.txt 
 [dojo]$ touch -t 201702050000 0205.txt
 [dojo]$ touch -t 201702040000 0204.txt
@@ -10,6 +11,9 @@
 [dojo]$ touch -t 201701300000 0130.txt
 [dojo]$ touch -t 201701290000 0129.txt
 [dojo]$ touch -t 201701280000 0128.txt
+```
+```
+[dojo]$ find . -mtime XX -delete
 ```
 
 ***
