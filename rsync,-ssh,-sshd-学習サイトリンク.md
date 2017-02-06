@@ -17,6 +17,7 @@ scp -p ~/.ssh/synckey.pub 192.168.1.xx:~/.ssh/
 &gt; Vol.010 - SSH で遠隔ログインした時にメールで通知する
 
 <a href="http://www.usupi.org/sysad/010.html">http://www.usupi.org/sysad/010.html</a>
+
 &gt; Vol.101 - SSH でファイアウォールを越える
 
 <a href="http://www.usupi.org/sysad/101.html">http://www.usupi.org/sysad/101.html</a>
@@ -24,9 +25,11 @@ scp -p ~/.ssh/synckey.pub 192.168.1.xx:~/.ssh/
 echo "ssh" &gt;  /var/www/html/index.html
 
 ssh -L 1080:192.168.1.remote:80 192.168.1.remote
+
 &gt; Vol.102 - sshd を正しく設定する
 
 <a href="http://www.usupi.org/sysad/102.html">http://www.usupi.org/sysad/102.html</a>
+
 &gt; Vol.247 - ssh_config を設定してSSHを便利に使う
 
 <a href="http://www.usupi.org/sysad/247.html">http://www.usupi.org/sysad/247.html</a>
