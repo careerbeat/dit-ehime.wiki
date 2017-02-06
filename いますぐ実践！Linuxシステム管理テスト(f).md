@@ -1,3 +1,11 @@
+### ≪Dさん≫
+```
+PermitRootLogin yes
+PermitRootLogin no
+```
+
+***
+
 ### ≪Eさん≫
 ```
 準備
@@ -14,15 +22,6 @@
 ```
 ```
 [dojo]$ find . -mtime XX -delete
-```
-
-***
-
-
-### ≪Dさん≫
-```
-PermitRootLogin yes
-PermitRootLogin no
 ```
 
 ***
