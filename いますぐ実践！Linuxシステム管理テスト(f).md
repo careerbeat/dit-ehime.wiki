@@ -1,3 +1,20 @@
+### ≪Eさん≫
+```
+[dojo]$ touch -t 201702060000 0206.txt 
+[dojo]$ touch -t 201702050000 0205.txt
+[dojo]$ touch -t 201702040000 0204.txt
+[dojo]$ touch -t 201702030000 0203.txt
+[dojo]$ touch -t 201702020000 0202.txt
+[dojo]$ touch -t 201702010000 0201.txt
+[dojo]$ touch -t 201701310000 0131.txt
+[dojo]$ touch -t 201701300000 0130.txt
+[dojo]$ touch -t 201701290000 0129.txt
+[dojo]$ touch -t 201701280000 0128.txt
+```
+
+***
+
+
 ### ≪Dさん≫
 ```
 PermitRootLogin yes
