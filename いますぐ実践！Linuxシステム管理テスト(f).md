@@ -57,7 +57,7 @@ in.telnetd : ALL : spawn (/usr/bin/logger -i -p auth.info \%d\: deny case) &
 in.telnetd : 192.168.1.
 
 [root]# cat /etc/hosts.deny
-in.telnetd : ALL
+ALL : ALL
 ```
 
 ***
