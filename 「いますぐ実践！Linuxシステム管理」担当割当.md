@@ -19,7 +19,7 @@ ref: http://www.usupi.org/sysad/backno.html
 ## 加賀山
 
 ### tcp_wrapper, syslog, logrotate, rsyslog, mysql
-https://github.com/careerbeat/dit-ehime/wiki/tcp_wrapper,-syslog,-logrotate,-rsyslog,-mysql
+https://github.com/careerbeat/dit-ehime/wiki/Linux%E8%AC%9B%E5%B8%AB%E6%8B%85%E5%BD%93%E2%91%A2%EF%BC%88%E8%AC%9B%E5%B8%AB%EF%BC%9A%E5%8A%A0%E8%B3%80%E5%B1%B1%EF%BC%89
 - Vol.013 - tcp_wrapper でログをとる
 - Vol.014 - tcp_wrapper でアクセス制御
 - Vol.015 - tcp_wrapper 完結編
