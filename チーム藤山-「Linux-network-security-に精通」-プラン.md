@@ -37,4 +37,4 @@
 
 ・手段を目的にしない
 
-・学習内容をこのページに纏めてアップする
+・学習内容を[学習内容](https://github.com/careerbeat/dit-ehime/wiki/チーム藤山-「Linux-network-security-に精通」-学習内容)に纏めてアップする
