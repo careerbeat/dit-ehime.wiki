@@ -22,18 +22,25 @@
 　－　秘密鍵を使ってログイン
 
 ### ・SSHの設定
+
 　－　ポート番号の変更 22 -> 1024～65535 : 61203
+
 　－　パスワードログインの禁止
+
 　－　rootログインの禁止
 
-・Firewallの設定
+### ・Firewallの設定
 
-・Webサーバーの設定
+### ・Webサーバーの設定
+
 　/etc/httpd/conf/httpd.conf
+
 　－　ServerTokens OS -> Prod
+
 　－　ServerSignature On -> Off
+
 　－　Options Indexes FollowSymLinks -> -Indexes FollowSymLinks
 
-・VirtualHostの設定
+### ・VirtualHostの設定
 
-・PHPの設定
+### ・PHPの設定
