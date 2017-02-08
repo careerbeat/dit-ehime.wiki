@@ -19,7 +19,11 @@
 
 　－　公開鍵をサブに転送
 
+　　　「scp ~/.ssh/id_rsa.pub dotinstall@IP.ADD.RE.SS:~/.ssh/authorized_keys」
+
 　－　秘密鍵を使ってログイン
+
+　　　「ssh -i ~/.ssh/id_rsa dotinstall@IP.ADD.RE.SS」「ssh dotinstall@IP.ADD.RE.SS」
 
 ### ・SSHの設定
 
@@ -42,5 +46,9 @@
 　－　Options Indexes FollowSymLinks -> -Indexes FollowSymLinks
 
 ### ・VirtualHostの設定
+
+　－　dev.example.com
+
+　－　--> /var/www/dev.example.com/public_html/
 
 ### ・PHPの設定
