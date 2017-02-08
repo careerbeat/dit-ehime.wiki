@@ -58,5 +58,5 @@
 
 　－　/etc/php.ini
 
-### 詳細ファイル
+## 詳細ファイル
 [さくらVPS入門_用語メモ](https://github.com/careerbeat/dit-ehime/files/760217/sakuraVPS_memo.docx)
