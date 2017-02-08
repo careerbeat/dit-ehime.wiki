@@ -25,7 +25,7 @@
 
 　　　「ssh -i ~/.ssh/id_rsa dotinstall@IP.ADD.RE.SS」「ssh dotinstall@IP.ADD.RE.SS」
 
-### ・SSHの設定
+### ・SSHの設定(参考：Linuxサーバー構築標準教科書.pdf 8章)
 
 　－　ポート番号の変更 22 -> 1024～65535 : 61203
 
@@ -33,9 +33,9 @@
 
 　－　rootログインの禁止
 
-### ・Firewallの設定
+### ・Firewallの設定(参考：Linux標準教科書.pdf 10章)
 
-### ・Webサーバーの設定
+### ・Webサーバーの設定(参考：Linuxサーバー構築標準教科書.pdf 5章)
 
 　/etc/httpd/conf/httpd.conf
 
