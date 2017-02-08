@@ -16,11 +16,9 @@
     - [目標・スケジュール・内容・ルール](https://github.com/careerbeat/dit-ehime/wiki/チーム藤山-「Linux-network-security-に精通」-プラン)
 - ※午後から山田、牧、加賀山、眞鍋、窪田はOJT発表会
 
-### Day 20 (2/8)
+### Day 20-37 (2/8-3/3)
 
-### Day 21 (2/9)
-
-### Day 22 (2/10)
-
+- [チーム窪鍋スケジュール](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%81%E3%83%BC%E3%83%A0%E7%AA%AA%E9%8D%8B-%E3%80%8CLinux-network-security-%E3%81%AB%E7%B2%BE%E9%80%9A%E3%80%8D-%E3%83%97%E3%83%A9%E3%83%B3#0208--0224)
+- [チーム藤山スケジュール](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%81%E3%83%BC%E3%83%A0%E8%97%A4%E5%B1%B1-%E3%80%8CLinux-network-security-%E3%81%AB%E7%B2%BE%E9%80%9A%E3%80%8D-%E3%83%97%E3%83%A9%E3%83%B3#%E3%82%B9%E3%82%B1%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB)
 
 
