@@ -1,4 +1,5 @@
 ## 作業の流れ
+[さくらVPS入門手順書](https://github.com/careerbeat/dit-ehime/files/760456/VPS.xlsx)<br>
 ### ・作業用ユーザーの作成＆設定(参考：Linux標準教科書.pdf 7章)
 
 　ユーザー作成：useradd dotinstall
@@ -58,5 +59,4 @@
 　－　/etc/php.ini
 
 ### 詳細ファイル
-[さくらVPS入門手順書](https://github.com/careerbeat/dit-ehime/files/760456/VPS.xlsx)
 [さくらVPS入門_用語メモ](https://github.com/careerbeat/dit-ehime/files/760217/sakuraVPS_memo.docx)
