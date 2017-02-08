@@ -58,4 +58,4 @@
 　－　/etc/php.ini
 
 ### 詳細ファイル
-![sakuraVPS_memo.docx](https://github.com/careerbeat/dit-ehime/files/760217/sakuraVPS_memo.docx)
+[sakuraVPS_memo.docx](https://github.com/careerbeat/dit-ehime/files/760217/sakuraVPS_memo.docx)
