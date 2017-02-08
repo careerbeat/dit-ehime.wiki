@@ -1,0 +1,30 @@
+## 作業の流れ
+・作業用ユーザーの作成＆設定(参考：Linux標準教科書.pdf 7章)
+　ユーザー作成：useradd dotinstall
+　パスワード設定：passwd dotinstall
+　グループについて：usermod -G wheel dotinstall
+　visudoでwheelのコメントアウトを解除
+
+・鍵認証の設定(参考：Linuxサーバー構築標準教科書.pdf 8章)
+　－　公開鍵の保管場所を作る
+　－　鍵のペアを作成（公開鍵、秘密鍵）
+　　　「ssh-keygen -t rsa -v」
+　－　公開鍵をサブに転送
+　－　秘密鍵を使ってログイン
+
+・SSHの設定
+　－　ポート番号の変更 22 -> 1024～65535 : 61203
+　－　パスワードログインの禁止
+　－　rootログインの禁止
+
+・Firewallの設定
+
+・Webサーバーの設定
+　/etc/httpd/conf/httpd.conf
+　－　ServerTokens OS -> Prod
+　－　ServerSignature On -> Off
+　－　Options Indexes FollowSymLinks -> -Indexes FollowSymLinks
+
+・VirtualHostの設定
+
+・PHPの設定
