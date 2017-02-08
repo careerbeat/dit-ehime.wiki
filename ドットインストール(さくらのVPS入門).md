@@ -1,8 +1,12 @@
 ## 作業の流れ
 ・作業用ユーザーの作成＆設定(参考：Linux標準教科書.pdf 7章)
+
 　ユーザー作成：useradd dotinstall
+
 　パスワード設定：passwd dotinstall
+
 　グループについて：usermod -G wheel dotinstall
+
 　visudoでwheelのコメントアウトを解除
 
 ・鍵認証の設定(参考：Linuxサーバー構築標準教科書.pdf 8章)
