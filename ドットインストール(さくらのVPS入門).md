@@ -35,6 +35,8 @@
 
 ### ・Firewallの設定(参考：Linux標準教科書.pdf 10章)
 
+　－　/etc/sysconfig/iptables
+
 ### ・Webサーバーの設定(参考：Linuxサーバー構築標準教科書.pdf 5章)
 
 　/etc/httpd/conf/httpd.conf
@@ -52,3 +54,5 @@
 　－　--> /var/www/dev.example.com/public_html/
 
 ### ・PHPの設定
+
+　－　/etc/php.ini
