@@ -5,7 +5,7 @@
 
 　パスワード設定：passwd dotinstall
 
-　グループについて：usermod -G wheel dotinstall
+　グループ設定：usermod -G wheel dotinstall
 
 　visudoでwheelのコメントアウトを解除
 
@@ -19,11 +19,11 @@
 
 　－　公開鍵をサブに転送
 
-　　　「scp ~/.ssh/id_rsa.pub dotinstall@IP.ADD.RE.SS:~/.ssh/authorized_keys」
+　　　「scp ~/.ssh/id_rsa.pub dotinstall[アット]IP.ADD.RE.SS:~/.ssh/authorized_keys」
 
 　－　秘密鍵を使ってログイン
 
-　　　「ssh -i ~/.ssh/id_rsa dotinstall@IP.ADD.RE.SS」「ssh dotinstall@IP.ADD.RE.SS」
+　　　「ssh -i ~/.ssh/id_rsa dotinstall[アット]IP.ADD.RE.SS」「ssh dotinstall[アット]IP.ADD.RE.SS」
 
 ### ・SSHの設定(参考：Linuxサーバー構築標準教科書.pdf 8章)
 
