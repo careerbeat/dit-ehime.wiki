@@ -1,4 +1,5 @@
-================================= Hack#1 セキュアなマウントポイントの設定 =================================
+=== Hack#1 セキュアなマウントポイントの設定 ===
+
 umount /dev/sda1
 mount -o nodev,noexec,nosuid /dev/sda1 /boot
 mount -o ro /dev/sda1 /boot
