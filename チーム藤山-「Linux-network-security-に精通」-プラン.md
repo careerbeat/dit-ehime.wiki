@@ -2,7 +2,7 @@
 
 1. Linux標準教科書PDF
 2. ドットインストール([さくらのVPS入門](http://dotinstall.com/lessons/basic_sakura_vps))
-3. ([Linuxサーバー構築標準教科書PDF](https://github.com/careerbeat/dit-ehime/wiki/Linux%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E6%A7%8B%E7%AF%89%E6%A8%99%E6%BA%96%E6%95%99%E7%A7%91%E6%9B%B8-%E6%89%8B%E9%A0%86%E6%9B%B8))
+3. [Linuxサーバー構築標準教科書PDF](https://github.com/careerbeat/dit-ehime/wiki/Linux%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E6%A7%8B%E7%AF%89%E6%A8%99%E6%BA%96%E6%95%99%E7%A7%91%E6%9B%B8-%E6%89%8B%E9%A0%86%E6%9B%B8)
 4. 萌え系ネットワーク教科書
 5. LPIC資格の問題集(各自で用意)
 6. ネットワークセキュリティHACKSの教科書
