@@ -1,3 +1,4 @@
+# TODO：レイアウト編集
 # Hack#1 セキュアなマウントポイントの設定
 > umount /dev/sda1
 
