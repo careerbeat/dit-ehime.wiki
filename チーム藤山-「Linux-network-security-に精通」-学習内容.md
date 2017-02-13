@@ -6,6 +6,8 @@
 
 ・[Linuxサーバ構築教科書PDF](https://github.com/careerbeat/dit-ehime/wiki/Linux%E3%82%B5%E3%83%BC%E3%83%90%E3%83%BC%E6%A7%8B%E7%AF%89%E6%A8%99%E6%BA%96%E6%95%99%E7%A7%91%E6%9B%B8-%E6%89%8B%E9%A0%86%E6%9B%B8)
 
+・Linuxシステム管理標準教科書PDF
+
 ・などなど
 
 リンクを貼って各ページに飛ぶようにする
