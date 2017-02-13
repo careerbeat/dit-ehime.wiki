@@ -1,204 +1,298 @@
-# TODO：レイアウト編集
 # Hack#1 セキュアなマウントポイントの設定
 ## 概要
 ## 実践
-
 > mount -o nodev,noexec,nosuid /dev/sda1 /boot
 
 > mount -o ro /dev/sda1 /boot
 
 * 「ro」オプションでreadonlyにするとファイル権限は変わらないが、mountしたファイルシステム内のファイルを変更しようとすると警告が出る。
-* 既存のディレクトリに新ファイルシステムをマウントすると、既存のファイルやサブディレクトリは可視できなくなる。新ファイルシステムをアンマウントすると再び可視できるようになる。
-* 新ファイルシステムがマウントされているとき、既存ディレクトリの行方は？⇒バインドマウントのおかげ？(要調査)
+* 既存のディレクトリに新ファイルシステムをマウントすると、既存のファイルやサブディレクトリは可視できなくなる。新ファイルシステムをアンマウントすると再び可視できるようになる。（参考：バインドマウント）
 
 ### LVM(Logicl Volume Manager)
 * 複数台のハードディスクを1グループにまとめ、論理ボリュームと呼ばれる単位でパーティションを提供する仕組み
 * ディスクデバイスの管理が柔軟にできる
 
-=== Hack#2 SUIDおよびSGIDプログラムの調査 ===
+# Hack#2 SUIDおよびSGIDプログラムの調査
+## 概要
+## 実践
+> find / \( -perm 4000 -o -perm 2000 \) -type f -exec ls -la {} \;
 
-find / \( -perm 4000 -o -perm 2000 \) -type f -exec ls -la {} \;
+* 「{}」 実行結果を返す場所を指定
+* 「\」 findコマンドの終了を示す「;」として認識させるために「;」をエスケープさせる
+* 「-4000」 SUIDを指定
+* 「-2000」 SGIDを指定
+* 「-perm」 検索対象のパーミッションを指定
+* 「-type」 ファイルタイプを指定するもので、「f」 が通常ファイルタイプを指定
+* 「-exec」 findコマンドを実行し終わった後に実行させるコマンドを指定できる（複数可） 「+」 or 「;」で繋げられる
 
-「{}」 実行結果を返す場所を指定
+>find / \( -perm 4000 -o -perm 2000 \) -type f -exec file {} \; | grep -v ELF
 
-「\」 findコマンドの終了を示す「;」として認識させるために「;」をエスケープさせる
+* SUIDとSGIDの脅威はシェルスクリプトであることが多い
+* -execオプションを変更しスクリプトを検索できるようにする
+* ELF（実行型バイナリファイル）を含まない行を抽出
 
-「-4000」 SUIDを指定
+# Hack#3 書き込みパーミッション設定が甘いディレクトリの捜索
+## 概要
+## 実践
+> find / -type d \( -perm -g+w -o -perm -o+w \) -exec ls -lad {} \;
 
-「-2000」 DGIDを指定
+* 「グループ」と「その他ユーザ」に書き込み権限があるディレクトリを検索し、表示する
 
-「-perm」 検索対象のパーミッションを指定
+> find / -type d \( -perm -g+w -o -perm -o+w \) -not -perm -a+t -exec ls -lad {} \;
 
-「-type」 ファイルタイプを指定するもので、「f」 が通常ファイルタイプを指定
+* 書き込み権限があり、stickyビットが設定されてないディレクトリを抽出する
 
-「-exec」 findコマンドを実行し終わった後に実行させるコマンドを指定できる（複数可） 「+」 or 「;」で繋げられる
+### stickyビット
+* stickyビットの設定されたディレクトリでは、すべてのユーザがファイル・ディレクトリを書き込めるが、所有者だけ（rootは除く）しか削除できない
 
-find / \( -perm 4000 -o -perm 2000 \) -type f -exec file {} \; | grep -v ELF
+> drwxrwxrw**t** root root
 
-・SUIDとSGIDが設定されたスクリプトの検出　（なぜこのコマンドでできた？要調査）
-
-・ELFを含まない行を抽出
-
-=== Hack#3 書き込みパーミッション設定が甘いディレクトリの捜索 ===
-
-find / -type d \( -perm -g+w -o -perm -o+w \) -exec ls -lad {} \;
-
-・「グループ」と「その他ユーザ」に書き込み権限があるディレクトリを検索し、表示する
-
-find / -type d \( -perm -g+w -o -perm -o+w \) -not -perm -a+t -exec ls -lad {} \;
-
-・書き込み権限があり、stickyビットが設定されてないディレクトリを抽出する
-
-「stickyビット」
-
-・すべてのユーザーがファイル・ディレクトリを書き込めるが、所有者だけ（rootは除く）しか削除できなくなる。
-
-drwxrwxrwt root root
-
-         ↑
-
-         stickyビット
-
-=== Hack#4  POSIX ACL で柔軟な権限を設定 ===
-
-・CentOS　6 でインストール時に設定されたデバイスで、そのファイルシステムがext4の場合、デフォルトマウントオプションにACLが設定され、
+# Hack#4  POSIX ACLで柔軟な権限を設定
+## 概要
+## 実践
+* CentOS 6でインストール時に設定されたデバイスで、そのファイルシステムがext4の場合、デフォルトマウントオプションにACLが設定され、
 ACLが有効化された状態になっている
 
-mount -o acl /dev/sda1 /boot
+> mount -o acl /dev/sda1 /boot
 
-・マウントされたファイルシステムでaclが使えるようになる
+* マウントされたファイルシステムでaclが使用可能になる
 
-tune2fs -l デバイス名
+> tune2fs -l デバイス名
 
-・デフォルトでACLが設定されているか確認するコマンド
+* [デバイス名]のデバイスにデフォルトでACLが設定されているか確認する
 
-tune2fs -o acl /dev/sda1
+> tune2fs -o acl デバイス名
 
-・フォルトマウントオプションにACLを設定するコマンド
+* [デバイス名]のデバイスのデフォルトマウントオプションにACLを設定する
 
-setfacl -m u:cent:rwx,g::r-x,o:r-x myfile
+### aclの設定変更、確認
+> setfacl -m u:cent:rwx,g::r-x,o:r-x myfile
 
-setfacl -m d:u::rwx mydirecotry
+> setfacl -m d:u::rwx mydirecotry
 
-・aclの設定を変更するコマンド
+* u:cent:rwx ユーザ名"cent"にrwx権限を付与
 
-u:cent:rwx ユーザ名"cent"にrwx権限を付与
+* g::r-x すべてのグループにrx権限を付与
 
-g::r-x すべてのグループにrx権限を付与
+* o:r-x その他ユーザにrx権限を付与
 
-o:r-x その他ユーザにrx権限を付与
+* d:u::rwx ディレクトリを権限対象とする
 
-d:u::rwx ディレクトリを権限対象とする
+> getfacl 対象のファイル or ディレクトリ
 
-・getfacl 対象のファイル、ディレクトリ
+* aclの設定を確認する
 
-aclの設定を確認する
+# Hack#5 ログの改ざん防止
+## 概要
+## 実践
+> chattr [オプション] [属性] ファイル名
 
-================================= HACK#5 ログの改ざん防止 =================================
-chattr [オプション] [属性] ファイル名
-chattr +a test
-・「test」ファイルに追記のみ許可を設定
-・「a」が追記のみ許可を指す　それを「+」で付与、「-」で削除する
-「lsattrコマンド」
-拡張ファイル属性「上記の a など」が設定されているかが確認できる
-capability機能
-・「追記のみ許可」属性の削除を許さない設定を行える
-・lcapユーティリティでrootに対して「追記のみ許可」属性の変更を禁止できる
-================================= HACK#6 管理権限の分担化 =================================
-・デフォルトはすべてのユーザーがsudoコマンドでrootとしてコマンド実行ができてしまう
-・visudo でsudoコマンドが使えるユーザーを正しく設定する
-ユーザーリスト書式
-ユーザー名　ホスト名＝（実際のユーザ名）　コマンド
-visudo一部抜粋
---------------------------------------------------------------
-root ALL=(ALL) ALL
---------------------------------------------------------------
-全てのユーザが全てのコマンドをsudo（root権限）で実行できる
---------------------------------------------------------------
-dojo dojo.local=(ALL) /bin/ls
---------------------------------------------------------------
-dojo        対象のユーザ (dojoユーザにこの設定を割り当てる)
-dojo.local  sudoコマンドが使えるホスト（dojo.local上のみでsudoが使える）
-(ALL)       ALLとして実行する（全てのユーザの権限を持った状態で実行する）
-/bin/ls     sudoで実行を許可するコマンド（lsコマンドがsudoで実行できる）
---------------------------------------------------------------
-%dojogroup dojo.local=(ALL) /bin/ls
---------------------------------------------------------------
-%dojogroup      対象のグループ (dojogroupグループにこの設定を割り当てる)
-・エイリアスで指定することも可
-================================= HACK#7 暗号シグネチャの自動検証 =================================
-・Apach 1.3.28配布ファイルのシグネチャの正当性をGnuPG 
-gpg --verify bind-9.11.0-P2.tar.gz.asc bind-9.11.0-P2.tar.gz
-・認証行う 「正しい署名」や「Good signature」が表示されればOK
-gpg --recv-keys 鍵ID
-指定の鍵IDの公開鍵を取得する
-HACKS#10 サンドボックスによる実行環境の制限
-mkdir -p /chroot_test/bin
-・サンドボックスとするディレクトリ「chroot_test」を作成
-・
-cp /bin/bash /chroot_test/bin
-・サンドボックス上で実行したいコマンドを同じ構成でサンドボックスにコピー
-ldd /bin/bash
-・「bash」コマンドの実行に必要なファイルを調べる
-[例]
-linux-vdso.so.1 =>  (0x00007ffec9eff000)
-libtinfo.so.5 => /lib64/libtinfo.so.5 (0x000000378ec00000)
-libdl.so.2 => /lib64/libdl.so.2 (0x000000377ec00000)
-libc.so.6 => /lib64/libc.so.6 (0x000000377f000000)
-/lib64/ld-linux-x86-64.so.2 (0x000000377e800000)
-・上記のファイルを同じ構成になるようにサンドボックスにコピーする
-chroot /chroot_test /bin/bash
-・「bash」コマンドを「/chroot_test」上で動作させる
-ldd /bin/bash
-・bashの実行に必要なライブラリを調べるにはiddコマンドを使用する
-================================= HACKS#13 コマンドバイナリの改ざんに備える =================================
-https://busybox.net/downloads/
-上記URLから「busybox-1.4.1.tar.bz2」をダウンロード
-bunzip2 busybox-1.4.1.tar.bz2
-・「busybox-1.4.1.tar.bz2」を解凍
-tar svf busybox-1.4.1.tar
-・「busybox-1.4.1.tar」を展開
-cd busybox-1.4.1
-・展開されたフォルダ「busybox-1.4.1」に移動
-make menuconfig
-・メニュー画面からBusyBoxの設定を行える
-・デフォルトで良い場合はしなくてよい
-＞halt, mesg, poweroff, reboot, start-top-deamon, tr, watchdogの７つ
-今回は
-「Coreutils」からls,cat
-「Process Utilities」からps,top
-を選択
-make
-・コンパイル
-make CONFIG_PREFIX=ディレクトリ install
-・指定したディレクトリにBusyBoxをインストールする
-make install
-・カレントディレクトリ上の「_install」ディレクトリにBusyBoxをインストールする
-busybox ls
-・busyboxのlsコマンドを実行する
-rm /bin/ls
-ls -l
-・「/bin/ls」を削除し、コマンドを使えないようにする
-busybox ls
-・lsコマンドが削除されても、「busybox」のlsコマンドが実行できる
-================================= HACKS#11 ProFTPD =================================
-※※※※※※※※※※※※※※※※　調査中（未完了　土日作業を行う予定）　※※※※※※※※※※※※※※※※
+> chattr +a test
+
+* 「test」ファイルに追記のみ許可を設定
+* 「a」が追記のみ許可を指す　それを「+」で付与、「-」で削除する
+
+> lsattr
+
+* 拡張ファイル属性「上記の a など」が設定されているかが確認できる
+
+### capability機能
+* 「追記のみ許可」属性の削除を許さない設定を行える
+* lcapユーティリティでrootに対して「追記のみ許可」属性の変更を禁止できる
+
+# Hack#6 管理権限の分担化
+## 概要
+## 実践
+* デフォルトはすべてのユーザーがsudoコマンドでrootとしてコマンド実行ができてしまう
+* visudoでsudoコマンドが使えるユーザーを正しく設定する
+
+### visudoのユーザーリスト書式
+> ユーザー名　ホスト名＝（実際のユーザ名）　コマンド
+
+ex1)
+
+> root ALL=(ALL) ALL
+
+> 全てのユーザが全てのコマンドをsudo（root権限）で実行できる
+
+ex2)
+
+> dojo dojo.local=(ALL) /bin/ls
+
+> dojo        対象のユーザ (dojoユーザにこの設定を割り当てる)
+
+> dojo.local  sudoコマンドが使えるホスト（dojo.local上のみでsudoが使える）
+
+> (ALL)       ALLとして実行する（全てのユーザの権限を持った状態で実行する）
+
+> /bin/ls     sudoで実行を許可するコマンド（lsコマンドがsudoで実行できる）
+
+ex3)
+
+> %dojogroup dojo.local=(ALL) /bin/ls
+
+> %dojogroup      対象のグループ (dojogroupグループにこの設定を割り当てる)
+
+> エイリアスで指定することも可
+
+# Hack#7 暗号シグネチャの自動検証
+## 概要
+## 実践
+> gpg --verify bind-9.11.0-P2.tar.gz.asc bind-9.11.0-P2.tar.gz
+
+* Apache 1.3.28配布ファイルのシグネチャの正当性をGnuPGで検証
+
+> gpg --recv-keys 鍵ID
+
+* 認証行う。「正しい署名」や「Good signature」が表示されればOK。指定の鍵IDの公開鍵を取得する。
+
+# Hack#8 ネットワークサービスのチェック
+## 概要
+## 実践
+> netstat -luntp（root権限で実行）
+
+* リスン状態のポートとそれを利用しているプロセスの一覧を表示
+* -l：リスン状態のソケットのみを表示
+* -u：UDPソケットを表示
+* -n：ホストやユーザーの名前解決を行わない(IPアドレスを表示)
+* -t：TCPソケットを表示
+* -p：PIDとプロセス名を表示
+ 
+> lsof -i -n | egrep 'COMMAND|LISTEN'（root権限で実行）
+
+* リスン状態のポートとそれを利用しているプロセスの一覧を表示
+* -i：ソケットリストの表示
+* -n：ホストやユーザーの名前解決を行わない(IPアドレスを表示)
+* 'COMMAND|LISTEN'：TCPソケットを表示するパターン
+* 'COMMAND|LISTEN|UDP'：UDPソケットを表示するパターン
+
+# Hack#9 サービスのネットワーク利用を制御
+## 概要
+## 実践
+### Apacheの場合
+* /etc/httpd/conf/httpd.confに以下を記述
+
+> Listen [IPアドレス]:80
+
+> 指定したIPアドレスを持つインタフェースのみの80番ポートをリスンさせる
+
+### mysqlの場合
+* /etc/my.cnfの[mysqld]に以下を記述
+
+>skip-networking
+
+> MySQLにドメインソケットを使った通信を行わせない
+
+# Hack#10 サンドボックスによる実行環境の制限
+## 概要
+## 実践
+> mkdir -p /chroot_test/bin
+
+* サンドボックスとするディレクトリ「chroot_test」を作成
+
+> cp /bin/bash /chroot_test/bin
+
+* サンドボックス上で実行したいコマンドを同じ構成でサンドボックスにコピー
+
+> ldd /bin/bash
+
+* 「bash」コマンドの実行に必要なファイルを調べる
+
+ex)
+
+> linux-vdso.so.1 =>  (0x00007ffec9eff000)
+
+> libtinfo.so.5 => /lib64/libtinfo.so.5 (0x000000378ec00000)
+
+> libdl.so.2 => /lib64/libdl.so.2 (0x000000377ec00000)
+
+> libc.so.6 => /lib64/libc.so.6 (0x000000377f000000)
+
+> /lib64/ld-linux-x86-64.so.2 (0x000000377e800000)
+
+* 上記のファイルを同じ構成になるようにサンドボックスにコピーする
+
+> chroot /chroot_test /bin/bash
+
+* 「bash」コマンドを「/chroot_test」上で動作させる
+
+> ldd /bin/bash
+
+* bashの実行に必要なライブラリを調べるにはlddコマンドを使用する
+
+# Hack#11 ProFTPD（TODO：調査継続中）
+## 概要
+## 実践
+
 ftp://ftp.proftpd.org/distrib/source/proftpd-1.3.6rc4.tar.gz
+
 「proftpd-1.3.6rc4.tar.gz」をダウンロード
+
 tar zxvf proftpd-1.3.6rc4.tar.gz
+
 ・解凍
+
 cd proftpd-1.3.6rc4
+
 ・ディレクトリ
-./configure --with-modules=mod_sql:mod_sql_mysql --with-includes=/usr/l
-ocal/mysql/include --with-libraries=/usr/local/mysql/lib
+
+./configure --with-modules=mod_sql:mod_sql_mysql --with-includes=/usr/local/mysql/include --with-libraries=/usr/local/mysql/lib
+
 ・設定
+
 cd contrib
+
 ・設定ファイル
+
 参考URL
+
 http://ja.528p.com/linux/centos/SH005-proftpd.html
-================================= HACKS#12 スタックへの攻撃防止 =================================
-※※※※※※※※※※※※※※※※　未着手（土日作業を行う予定）　※※※※※※※※※※※※※※※※
-================================= HACKS#14 Systraceによるシステムコールの制限 =================================
-※※※※※※※※※※※※※※※※　未着手（土日作業を行う予定）　※※※※※※※※※※※※※※※※
-================================= HACKS#15 Systraceポリシーの自動生成 =================================
-※※※※※※※※※※※※※※※※　未着手（土日作業を行う予定）　※※※※※※※※※※※※※※※※
+
+# HACKS#12 スタックへの攻撃防止（TODO：調査継続中）
+## 概要
+## 実践
+
+# HACKS#13 コマンドバイナリの改ざんに備える
+## 概要
+## 実践
+1. https://busybox.net/downloads/から「busybox-1.4.1.tar.bz2」をダウンロード
+
+1. "bunzip2 busybox-1.4.1.tar.bz2"で「busybox-1.4.1.tar.bz2」を解凍
+
+1. "tar svf busybox-1.4.1.tar"で「busybox-1.4.1.tar」を展開
+
+1. "cd busybox-1.4.1"で展開されたフォルダ「busybox-1.4.1」に移動
+
+1. make menuconfigでメニュー画面からBusyBoxの設定を行える
+
+ > デフォルトで良い場合はしなくてよい
+
+ > デフォルトのコマンドはhalt, mesg, poweroff, reboot, start-top-deamon, tr, watchdogの7つ
+
+ > 今回は
+
+ > 「Coreutils」からls,cat
+
+ > 「Process Utilities」からps,top
+
+ > を選択
+
+1. "make"でコンパイルする
+
+1. "make CONFIG_PREFIX=ディレクトリ install"で指定したディレクトリにBusyBoxをインストールする
+
+1. "make install"カレントディレクトリ上の「_install」ディレクトリにBusyBoxをインストールする
+
+1. "busybox ls"でbusyboxのlsコマンドを実行する
+
+1. "rm /bin/ls"で「/bin/ls」を削除し、コマンドを使えないようにする
+
+1. "busybox ls"を実行すると、lsコマンドが削除されても「busybox」のlsコマンドが実行できる
+
+# HACKS#14 Systraceによるシステムコールの制限（TODO：調査継続中）
+## 概要
+## 実践
+
+# HACKS#15 Systraceポリシーの自動生成（TODO：調査継続中）
+## 概要
+## 実践
