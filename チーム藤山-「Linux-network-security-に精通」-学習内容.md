@@ -8,7 +8,7 @@
 
 ・[Linuxシステム管理標準教科書PDF](https://github.com/careerbeat/dit-ehime/wiki/Linux%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E7%AE%A1%E7%90%86%E6%A8%99%E6%BA%96%E6%95%99%E7%A7%91%E6%9B%B8PDF)
 
-・[コラム[Linux道場]](http://lpi.or.jp/column/linux/index.shtml)
+・[コラム[Linux道場]](https://github.com/careerbeat/dit-ehime/wiki/コラム%5BLinux道場%5D)
 
 ・[管理者必見！ ネットワーク・コマンド集](http://itpro.nikkeibp.co.jp/article/COLUMN/20060224/230618/)
 
