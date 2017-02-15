@@ -36,3 +36,17 @@ BOOTPROT=dhcp ※
 
 
 ```
+
+# 5.2 システム管理
+### はじめに
+教科書の手順で「5.2.1stressコマンドのインストール」が失敗したときのメモです。
+
+### コマンド
+```
+# wget http://people.seas.harvard.edu/~apw/stress/stress-1.0.4.tar.gz
+# tar zxvf stress-1.0.4.tar.gz
+# cd stress-1.0.4
+# ./configure
+# make
+# make install
+```
