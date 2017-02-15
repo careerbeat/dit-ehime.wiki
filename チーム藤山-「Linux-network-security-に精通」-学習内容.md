@@ -10,5 +10,5 @@
 
 ・[コラム[Linux道場]](https://github.com/careerbeat/dit-ehime/wiki/コラム%5BLinux道場%5D)
 
-・[管理者必見！ ネットワーク・コマンド集](http://itpro.nikkeibp.co.jp/article/COLUMN/20060224/230618/)
+・[管理者必見！ ネットワーク・コマンド集](https://github.com/careerbeat/dit-ehime/wiki/管理者必見！-ネットワーク・コマンド集)
 
