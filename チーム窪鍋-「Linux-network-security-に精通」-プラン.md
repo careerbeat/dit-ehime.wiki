@@ -20,7 +20,7 @@
 | 2/10 | [26~36](https://github.com/careerbeat/dit-ehime/wiki/Hack%2326%EF%BD%9E%2336) |
 | 2/13 | [37~43](https://github.com/careerbeat/dit-ehime/wiki/Hack%2337%EF%BD%9E%2343) |
 | 2/14 | [44~50](https://github.com/careerbeat/dit-ehime/wiki/HACK%2344~%2350) |
-| 2/15 | 51~60 |
+| 2/15 | [51~60](https://github.com/careerbeat/dit-ehime/wiki/HACK%2351~%2360) |
 | 2/16 | 61~68 |
 | 2/17 | 69~78 |
 | 2/20 | 79~86 |
