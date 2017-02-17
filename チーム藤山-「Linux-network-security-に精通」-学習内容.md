@@ -12,3 +12,4 @@
 
 ・[管理者必見！ ネットワーク・コマンド集](https://github.com/careerbeat/dit-ehime/wiki/管理者必見！-ネットワーク・コマンド集)
 
+・[ネスペイージス](https://github.com/careerbeat/dit-ehime/wiki/ネスペイージス)
