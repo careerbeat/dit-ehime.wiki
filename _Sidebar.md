@@ -4,6 +4,5 @@
 * [リポジトリ操作](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%AA%E3%83%9D%E3%82%B8%E3%83%88%E3%83%AA%E6%93%8D%E4%BD%9C)
 * [vim インストール時に PYCURL ERROR 6 が出る場合の対処方法](https://github.com/careerbeat/dit-ehime/wiki/vim-%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%99%82%E3%81%AB-PYCURL-ERROR-6-%E3%81%8C%E5%87%BA%E3%82%8B%E5%A0%B4%E5%90%88%E3%81%AE%E5%AF%BE%E5%87%A6%E6%96%B9%E6%B3%95)
 * [チーム藤山学習ページ](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%81%E3%83%BC%E3%83%A0%E8%97%A4%E5%B1%B1-%E3%80%8CLinux-network-security-%E3%81%AB%E7%B2%BE%E9%80%9A%E3%80%8D-%E5%AD%A6%E7%BF%92%E5%86%85%E5%AE%B9)
-* [ネスペイージス](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%8D%E3%82%B9%E3%83%9A%E3%82%A4%E3%83%BC%E3%82%B8%E3%82%B9)
 * [サイドバーを編集](https://github.com/careerbeat/dit-ehime/wiki/_Sidebar/_edit)
 
