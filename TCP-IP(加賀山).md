@@ -1,5 +1,5 @@
 # 目次
-**TCP/IPの階層モデル**<br><br>
+<a href="#1-">**TCP/IPの階層モデル**</a><br><br>
 **IPとは**<br><br>
 **ARPとは、RARPとは**<br><br>
 **GARP(Gratuitous ARP)とは**<br><br>
@@ -12,7 +12,7 @@
 **TCPとは (ウィンドウ制御、フロー制御制御)**<br><br>
 **UDPとは**<br><br>
 
-# 1. TCP/IPの階層モデル
+# <a name="1">1. TCP/IPの階層モデル</a>
 ### 1-1. TCP/IPとは
 TCP/IP（Transmission Control Protocol/Internet Protocol）は、<br>
 現在のインターネット通信において最も利用されている通信プロトコルである。<br>
