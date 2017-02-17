@@ -1,4 +1,4 @@
-1. [ネットワークとは](https://github.com/careerbeat/dit-ehime/wiki/01.%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%A8%E3%81%AF)
+1. [ネットワークとは](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%81%A8%E3%81%AF)
 1. [ネットワークストレージとは](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%B9%E3%83%88%E3%83%AC%E3%83%BC%E3%82%B8%E3%81%A8%E3%81%AF)
 1. [ネットワークトポロジー](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%83%88%E3%83%9D%E3%83%AD%E3%82%B8%E3%83%BC%E3%81%A8%E3%81%AF)
 1. [プロトコル](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%97%E3%83%AD%E3%83%88%E3%82%B3%E3%83%AB)
