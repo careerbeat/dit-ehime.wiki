@@ -1,5 +1,5 @@
 # 目次
-<a href="#1-">**TCP/IPの階層モデル**</a><br><br>
+<a href="#1">**TCP/IPの階層モデル**</a><br><br>
 **IPとは**<br><br>
 **ARPとは、RARPとは**<br><br>
 **GARP(Gratuitous ARP)とは**<br><br>
