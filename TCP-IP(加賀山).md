@@ -1,16 +1,16 @@
 # 目次
-<a href="#1">**TCP/IPの階層モデル**</a><br><br>
-<a href="#2">**IPとは**</a><br><br>
-<a href="#3">**ARPとは、RARPとは**</a><br><br>
-<a href="#5">**ARPキャッシュとARPテーブル**</a><br><br>
-<a href="#4">**GARP(Gratuitous ARP)とは**</a><br><br>
-<a href="#6">**ICMPとは pingコマンド**</a><br><br>
-<a href="#7">**TCPとは**</a><br><br>
-<a href="#8">**TCPとは (TCPヘッダ)**</a><br><br>
-<a href="#9">**TCPとは (3ウェイハンドシェイク)**</a><br><br>
-<a href="#10">**TCPとは (順序制御、再送制御)**</a><br><br>
-<a href="#11">**TCPとは (ウィンドウ制御、フロー制御制御)**</a><br><br>
-<a href="#12">**UDPとは**</a><br><br>
+<a href="#1">**1. TCP/IPの階層モデル**</a><br><br>
+<a href="#2">**2. IPとは**</a><br><br>
+<a href="#3">**3. ARPとは、RARPとは**</a><br><br>
+<a href="#5">**4. ARPキャッシュとARPテーブル**</a><br><br>
+<a href="#4">**5. GARP(Gratuitous ARP)とは**</a><br><br>
+<a href="#6">**6. ICMPとは pingコマンド**</a><br><br>
+<a href="#7">**7. TCPとは**</a><br><br>
+<a href="#8">**8. TCPとは (TCPヘッダ)**</a><br><br>
+<a href="#9">**9. TCPとは (3ウェイハンドシェイク)**</a><br><br>
+<a href="#10">**10. TCPとは (順序制御、再送制御)**</a><br><br>
+<a href="#11">**11. TCPとは (ウィンドウ制御、フロー制御制御)**</a><br><br>
+<a href="#12">**12. UDPとは**</a><br><br>
 
 # <a name="1">1. TCP/IPの階層モデル</a>
 ### 1-1. TCP/IPとは
