@@ -223,30 +223,127 @@ ex)
 # Hack#11 ProFTPD（TODO：調査継続中）
 ## 概要
 ## 実践
+1. "https://centossrv.com/mysql.shtml"を参考にMySQLをインストールする
 
-ftp://ftp.proftpd.org/distrib/source/proftpd-1.3.6rc4.tar.gz
+1. proftpdのソースアーカイブをダウンロードする
 
-「proftpd-1.3.6rc4.tar.gz」をダウンロード
+ > wget ftp://ftp.proftpd.org/distrib/source/proftpd-1.3.6rc4.tar.gz
 
-tar zxvf proftpd-1.3.6rc4.tar.gz
+1. proftpdのソースアーカイブを展開する
 
-・解凍
+ > tar xvzf proftpd-1.3.6rc4.tar.gz
 
-cd proftpd-1.3.6rc4
+1. proftpdをビルドする
 
-・ディレクトリ
+ > ./configure --with-modules=mod_sql:mod_sql_mysql --with-includes=/usr/include/mysql/ \
 
-./configure --with-modules=mod_sql:mod_sql_mysql --with-includes=/usr/local/mysql/include --with-libraries=/usr/local/mysql/lib
+ > --with-libraries=/usr/lib64/mysql/
 
-・設定
+ > ※proftpd-1.3.6rc4/配下で行う
 
-cd contrib
+ * mod_sqlはproftpdの認証機構のバックエンドとしてSQLデータベースを利用するためのモジュール
 
-・設定ファイル
+ * 今回はMySQLをproftpdの認証機構のバックエンドとして利用する
 
-参考URL
+1. proftpdをインストールする
 
-http://ja.528p.com/linux/centos/SH005-proftpd.html
+ > make && make install
+
+ > ※proftpd-1.3.6rc4/配下で行う
+
+1. FTP用UNIXアカウントを作成する
+
+ > groupadd -g 111 ftpgroup
+
+ > useradd -u 111 -s /bin/false -d /bin/null -c "proftpd user" -g ftpgroup ftpuser
+
+ * このアカウントをMySQLで管理するバーチャルユーザとマッピングする
+
+1. proftpd用データベースとdbユーザを作成する
+
+ > create database proftpd;
+
+ > GRANT SELECT ON proftpd.* TO proftpd@localhost IDENTIFIED BY 'secret';
+
+ * proftpd用データベースを読み出し専用とし、ユーザ名を「proftpd」、パスワードを「secret」としてdbユーザを作成
+
+1. FTPグループの管理テーブル（ftpgroup）を作成する
+
+ > CREATE TABLE ftpgroup (
+
+ > groupname varchar(30) NOT NULL default '',
+
+ > gid int(11) NOT NULL default '0',
+
+ > members varchar(255) default NULL
+
+ > ) TYPE=MyISAM;
+
+1. FTPユーザの管理テーブル（ftpuser）を作成する
+
+ > CREATE TABLE ftpuser (
+
+ > userid varchar(30) NOT NULL default '',
+
+ > passwd varchar(30) NOT NULL default '',
+
+ > uid int(11) default NULL,
+
+ > gid int(11) default NULL,
+
+ > homedir varchar(255) default NULL,
+
+ > shell varchar(255) default NULL,
+
+ > UNIQUE KEY uid (uid),
+
+ > UNIQUE KEY userid (userid)
+
+ > ) TYPE=MyISAM;
+
+1. /usr/local/etc/proftpd.confを編集する
+
+ > [追加]
+
+ > SQLConnectInfo proftpd proftpd secret（データベースの接続情報）
+
+ > SQLAuthTypes Plaintext Crypt（認証方式）
+
+ > SQLAuthenticate users groups
+
+ > SQLUserInfo ftpuser userid passwd uid gid homedir shell
+
+ > SQLGroupInfo ftpgroup groupname gid members
+
+ > SQLMinUserGID 111（ログインを許可するグループIDの最小値）
+
+ > SQLMinUserUID 111（ログインを許可するユーザIDの最小値）
+
+ > [編集]
+
+ > 30行目付近 Group nogroup → Group nobody
+
+1. FTPグループの管理テーブル（ftpgroup）に実UID、実GIDをマッピングするデータを投入する
+
+ > INSERT INTO `ftpgroup` (`groupname`, `gid`, `members`) VALUES ('ftpgroup', 111, 'ftpuser');
+
+1. FTPユーザの管理テーブル（ftpuser）にユーザーデータを投入する
+
+ > INSERT INTO `ftpuser` (`userid`, `passwd`, `uid`, `gid`, `homedir`, `shell`) VALUES ('user1', 'secret', 111, 111, '/home/user1', '/sbin/nologin');
+
+1. FTPユーザのホームディレクトリを作成する
+
+ > mkdir -p /home/user1
+
+ > chown 111:111 /home/user1
+
+ * 所有者をMySQLのユーザとマッピングしているUNIXユーザの所有者とグループに変更する
+
+1. proftpdを起動する
+
+ > /usr/local/sbin/proftpd
+
+1. ユーザ名「user1」、パスワード「secret」でftpクライアントからログインする
 
 # HACKS#12 スタックへの攻撃防止（TODO：調査継続中）
 ## 概要
