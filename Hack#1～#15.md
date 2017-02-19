@@ -345,9 +345,70 @@ ex)
 
 1. ユーザ名「user1」、パスワード「secret」でftpクライアントからログインする
 
-# HACKS#12 スタックへの攻撃防止（TODO：調査継続中）
+# HACKS#12 スタックへの攻撃防止
 ## 概要
 ## 実践
+### 「ProPolice」でバッファオーバーフローを検出する
+
+1. gccにProPoliceのパッチを適用する
+
+1. コンパイルする
+
+ > ex）gcc -fstack-ptotector -o sample sample.c
+
+* ProPoliceが適用されている場合
+
+ * バッファオーバーフローが検出されるとsyslogに以下のように記録される
+
+ > ex）
+
+ > sample: stack overflow in function main
+
+ > /kernel: pid xxxxx (sample), uid xxxx: exited on signal 6 (core dumped) 
+
+* ProPoliceが適用されていない場合、下記のようなエラーが表示される
+
+ > cc1: error: unrecognized command line option "-fstack-ptotector"
+
+※ProPoliceのパッチを提供しているサイトが見つかっていない（2017/02/20現在）
+
+### 「LibSafe」でバッファーオーバーフローを防止する
+
+1. libsafeのソースアーカイブをダウンロードする
+
+ > wget http://pkgs.fedoraproject.org/repo/pkgs/libsafe/libsafe-2.0-16.tgz/6b7b6e6df84d4afb469ccc66d04fc24d/libsafe-2.0-16.tgz
+
+1. libsafeのソースアーカイブを展開してインストールする
+
+ > tar xvzf libsafe-2.0-16.tgz
+
+ > cd libsafe-2.0-16
+
+ > make install
+
+1. 下記のサンプルプログラムを「sample.c」という名前で作成し、コンパイルする
+
+ > [サンプルプログラム]
+
+ > int main(int argc, char *argv[]) {
+
+ >  char buffer[512];
+
+ > 
+
+ >  gets(buffer);
+
+ >  return 0;
+
+ > }
+
+1. libsafeをロードする
+
+ > export LD_PRELOAD=libsafe.so.2
+
+ * これで「ldd sample」で必要な共有ライブラリを表示すると、libsafeがロードされていることが分かる
+
+* libsafeを利用すると、gets()やstrcpy()などの危険性の高い関数を安全なものに置き換えてくれる
 
 # HACKS#13 コマンドバイナリの改ざんに備える
 ## 概要
