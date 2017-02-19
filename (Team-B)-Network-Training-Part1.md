@@ -1,8 +1,8 @@
-## トレーニング課題
+## トレーニングの内容
 下記のネットワーク構成でHOST1からHOST3へ通信(ping)が行えるように環境を構築しよう。
 <br>
 <br>  
-## ネットワーク構成
+## ネットワークの構成
 ![](https://raw.githubusercontent.com/wiki/careerbeat/dit-ehime/images/fujinaka/20170219_01.png)
 
 |ホスト名|NIC|IPアドレス|
@@ -13,7 +13,7 @@
 |HOST1|eth0|192.168.2.100|
 <br>
 <br>  
-## 進め方
+## 進め方について
 + ２人１組のチームで協力して課題解決を行ってください。
 <br>
 <br>  
