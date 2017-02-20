@@ -13,6 +13,15 @@
 |HOST1|eth0|192.168.2.100|
 <br>
 <br>  
+
+## 環境の準備（インポート）
++ \\DOJO011\share\fujinaka\Network-Training-Part1
+ + HOST1.ova
+ + HOST2.ova
+ + HOST3.ova
+<br>
+<br>
+
 ## 進め方について
 + ２人１組のチームで協力して課題解決を行ってください。
 <br>
