@@ -14,14 +14,6 @@
 <br>
 <br>  
 
-## 環境の準備（インポート）
-+ \\DOJO011\share\fujinaka\Network-Training-Part1
- + HOST1.ova
- + HOST2.ova
- + HOST3.ova
-<br>
-<br>
-
 ## 進め方について
 + ２人１組のチームで協力して課題解決を行ってください。
 <br>
@@ -34,7 +26,21 @@
 |16:00〜17:00|答え合わせ|
 |18:00〜|Wikiにまとめる|
 
-<br>
+<br>
+
+## 環境の準備（インポート）
++ \\DOJO011\share\fujinaka\Network-Training-Part1
+ + HOST1.ova
+ + HOST2.ova
+ + HOST3.ova
+<br>
+<br>
+
+## Tips
+tcpdumpでicmpをフィルタして状態を表示するコマンド
++ tcpdump icmp[icmptype] == 0 or icmp[icmptype] == 8 
+
+<br>
 <br>
 ---
 ## まとめ
