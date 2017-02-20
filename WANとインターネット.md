@@ -3,3 +3,5 @@
 1. [WAN ( Wide Area Network ) とは](https://github.com/careerbeat/dit-ehime/wiki/01.-WAN-(-Wide-Area-Network-)-%E3%81%A8%E3%81%AF)
 
 1. [WANの基本構成とデバイス](https://github.com/careerbeat/dit-ehime/wiki/WAN%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%A7%8B%E6%88%90%E3%81%A8%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9)
+
+1. [WAN 回線の種類 ( 専用線、PSTN、ISDN )](https://github.com/careerbeat/dit-ehime/wiki/WAN-%E5%9B%9E%E7%B7%9A%E3%81%AE%E7%A8%AE%E9%A1%9E-(-%E5%B0%82%E7%94%A8%E7%B7%9A%E3%80%81PSTN%E3%80%81ISDN-))
