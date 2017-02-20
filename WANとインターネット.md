@@ -11,3 +11,5 @@
 1. [**WAN 回線の種類 ( IP VPN、広域イーサネット )**](https://github.com/careerbeat/dit-ehime/wiki/WAN-%E5%9B%9E%E7%B7%9A%E3%81%AE%E7%A8%AE%E9%A1%9E-(-IP-VPN%E3%80%81%E5%BA%83%E5%9F%9F%E3%82%A4%E3%83%BC%E3%82%B5%E3%83%8D%E3%83%83%E3%83%88-))
 
 1. [**HDLC と PPP**](https://github.com/careerbeat/dit-ehime/wiki/HDLC-%E3%81%A8-PPP)
+
+1. [**ADSLインターネット CATVインターネット**](https://github.com/careerbeat/dit-ehime/wiki/ADSL%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88---CATV%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88)
