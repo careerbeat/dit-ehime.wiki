@@ -20,7 +20,7 @@
 
 ## 進め方について
 + ２人１組のチームで協力して課題解決を行ってください。
-+ [URL](https://raw.githubusercontent.com/wiki/careerbeat/dit-ehime/images/fujinaka/20170220_01.png)の内容にそってSTEP1～STEP3までを実施
++ [URL](http://techblog.raccoon.ne.jp/archives/47152095.html)の内容にそってSTEP1～STEP3までを実施
  + STEP1 : vm01にルーティング追加
  + STEP2 : vm02にDNAT設定を追加
  + STEP3 : vm02にSNAT(NAPT)設定を追加
