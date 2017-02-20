@@ -1,5 +1,5 @@
 # 目次
-<a href="#1">**1. TCP/IPの階層モデル**</a><br><br>
+<a href="#1">**1. TCP/IPの&nbsp;階層モデル**</a><br><br>
 <a href="#2">**2. IPとは**</a><br><br>
 <a href="#3">**3. ARPとは、RARPとは**</a><br><br>
 <a href="#5">**4. ARPキャッシュとARPテーブル**</a><br><br>
