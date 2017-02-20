@@ -23,7 +23,7 @@
 
 ## <a name="#1">1.環境構築、基本操作</a>
 ### 1-1. 環境構築
-**1-1-1. [CentOS導入手順](https://github.com/careerbeat/dit-ehime/wiki/CentOS%E5%B0%8E%E5%85%A5%E6%89%8B%E9%A0%86(SOC%E7%A0%94%E4%BF%AE%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89)**
+**1-1-1. [CentOS導入手順](https://github.com/careerbeat/dit-ehime/wiki/CentOS%E5%B0%8E%E5%85%A5%E6%89%8B%E9%A0%86(SOC%E7%A0%94%E4%BF%AE%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89))**
 
 ### 1-2. 基本操作
 **1-2-1. [Wiki 編集方法](https://github.com/careerbeat/dit-ehime/wiki/Wiki-%E7%B7%A8%E9%9B%86%E6%96%B9%E6%B3%95)**
