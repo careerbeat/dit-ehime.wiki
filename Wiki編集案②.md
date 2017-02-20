@@ -14,7 +14,7 @@
 
 # **SOC Wiki サイトマップ**
 
-### 1. [環境構築・基本操作]()
+### 1. [環境構築・基本操作](https://github.com/careerbeat/dit-ehime/wiki/%E7%92%B0%E5%A2%83%E6%A7%8B%E7%AF%89%E3%83%BB%E5%9F%BA%E6%9C%AC%E6%93%8D%E4%BD%9C-%E3%82%B5%E3%82%A4%E3%83%88%E3%83%9E%E3%83%83%E3%83%97)
 
 ### 2. [ハードウェア関連](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%8F%E3%83%BC%E3%83%89%E3%82%A6%E3%82%A7%E3%82%A2%E9%96%A2%E9%80%A3-%E3%82%B5%E3%82%A4%E3%83%88%E3%83%9E%E3%83%83%E3%83%97)
 
