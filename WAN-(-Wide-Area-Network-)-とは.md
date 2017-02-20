@@ -43,7 +43,7 @@ WANインターフェースには **シリアルインターフェース** を�
 **データリンク層(レイヤ２)** で動作するが、<br>
 LAN同様にEthernetポートを **ONU**<sup>※</sup> に直接接続できる<br>
 <br>
-※ONU：[２節で説明](２章のURL)
+※ONU：[２節で説明](https://github.com/careerbeat/dit-ehime/wiki/WAN%E3%81%AE%E5%9F%BA%E6%9C%AC%E6%A7%8B%E6%88%90%E3%81%A8%E3%83%87%E3%83%90%E3%82%A4%E3%82%B9)
 
 ### **IP-VPN**
 **IP** なので **ネットワーク層（Layer3)** で動作する<br>
