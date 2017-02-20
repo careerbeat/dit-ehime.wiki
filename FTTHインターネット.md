@@ -23,7 +23,7 @@ FTTHと区別して**FTTB**という
 
 ![wan47](https://cloud.githubusercontent.com/assets/25141356/23119214/9fed97b0-f79a-11e6-92a4-3fe995b6a715.gif)
 
-## インターネット接続 - POSとは
+## インターネット接続 - PONとは
 ・NTTの**ADS**という方式は**AON**（Active Optical Network）と呼ばれている方式<br>
 ・NTTの**PDS**という方式は**PON**（Passive Optical Network）と呼ばれている方式<br>
 
