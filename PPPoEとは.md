@@ -1,4 +1,4 @@
-## 09.　PPPoEとは
+# PPPoEとは
 
     PPPoE（PPP over Ethernet）は、その名の通りPPPの機能をEthernet上で利用するためのプロトコル。
 
