@@ -26,8 +26,8 @@
 <a href="#top">目次へ戻る</a>
 
 ## <a name="#2">2.ハードウェア関連</a>
-### 2-1. OS関連
-**2-1-1. **
+### 2-1. CPU関連
+**2-1-1. [コンポーネント熟知キーワード（CPU）](https://github.com/careerbeat/dit-ehime/wiki/%E3%82%B3%E3%83%B3%E3%83%9D%E3%83%BC%E3%83%8D%E3%83%B3%E3%83%88%E7%86%9F%E7%9F%A5%E3%82%AD%E3%83%BC%E3%83%AF%E3%83%BC%E3%83%89%EF%BC%88CPU%EF%BC%89)**
 
 ### 2-2. HDD関連
 
