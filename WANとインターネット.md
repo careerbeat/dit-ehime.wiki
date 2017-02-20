@@ -13,3 +13,7 @@
 1. [**HDLC と PPP**](https://github.com/careerbeat/dit-ehime/wiki/HDLC-%E3%81%A8-PPP)
 
 1. [**ADSLインターネット CATVインターネット**](https://github.com/careerbeat/dit-ehime/wiki/ADSL%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88---CATV%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88)
+
+1. [**FTTHインターネット**](https://github.com/careerbeat/dit-ehime/wiki/FTTH%E3%82%A4%E3%83%B3%E3%82%BF%E3%83%BC%E3%83%8D%E3%83%83%E3%83%88)
+
+1. [**PPPoEとは**](https://github.com/careerbeat/dit-ehime/wiki/PPPoE%E3%81%A8%E3%81%AF)
