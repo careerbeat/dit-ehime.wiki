@@ -16,7 +16,7 @@
 |DSU|ISDN<sup>※</sup> (Integrated Service Digital Network) との接続か、デジタル専用線との接続時に使用される<br>デジタル接続となるので、DSUはデジタルのローカルループを終端する|
 |ONU|IP-VPNや広域イーサネットとの接続か、高速なデジタル専用線との接続時に使用される<br>訳は光回線終端装置(Optical Network Unit) なので、アクセス回線は光ファイバー|
 
-※PSTN：公衆電話網。ISDNとの違いは[３節で説明](３節のURL)<br>
+※PSTN：公衆電話網。ISDNとの違いは[３節で説明](https://github.com/careerbeat/dit-ehime/wiki/WAN-%E5%9B%9E%E7%B7%9A%E3%81%AE%E7%A8%AE%E9%A1%9E-(-%E5%B0%82%E7%94%A8%E7%B7%9A%E3%80%81PSTN%E3%80%81ISDN-)#%E4%BA%A4%E6%8F%9B%E5%9E%8B---%E5%9B%9E%E7%B7%9A%E4%BA%A4%E6%8F%9B---pstn)<br>
 
 # DTEとDCEのケーブル接続
 
