@@ -16,7 +16,7 @@
 
 ### ・Network 実習課題 
 + [Training Part1] (https://github.com/careerbeat/dit-ehime/wiki/(Team-B)-Network-Training-Part1)
-+ Training Part2 
++ [Training Part2] (https://github.com/careerbeat/dit-ehime/wiki/(Team-B)-Network-Training-Part2)
 + Training Part3 
 + Training Part4 
 
