@@ -1,3 +1,1 @@
-[01 ～ 05 まとめ](https://github.com/careerbeat/dit-ehime/wiki/01-%EF%BD%9E-05%E3%80%80%E3%81%BE%E3%81%A8%E3%82%81)
-最初に目を通すことをお勧めします（個人的に）
-01 ～ 05は続きみたいな内容になっています。詳しく知りたければ、以降の各ページのメモをご覧ください。
+[01 ～ 05 まとめ](https://github.com/careerbeat/dit-ehime/wiki/01-%EF%BD%9E-05%E3%80%80%E3%81%BE%E3%81%A8%E3%82%81)<br>
