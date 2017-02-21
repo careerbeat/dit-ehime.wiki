@@ -383,6 +383,221 @@ charttr +拡張属性 対象
 
 capabilityの設定変更にはlcapなどのユーティリティツールを用いると良い
 
+### 確認方法
+
+acl はマウントオプションとして指定する
+
+まずはmountコマンドでマウント状況を確認
+<pre>
+mount
+--------------------------------------------------------
+(略)
+/dev/sda1 on /boot type ext4 (rw)
+--------------------------------------------------------
+</pre>
+
+では実際にaclを付与してみる。
+
+マウントオプション「acl」を指定してマウントし、mountコマンドで確認
+<pre>
+mount -o acl /dev/sda1 /boot
+mount
+--------------------------------------------------------
+(略)
+/dev/sda1 on /boot type ext4 (rw,acl)
+--------------------------------------------------------
+</pre>
+
+マウントオプションの所に(acl)が表示されればOK。
+
+これでマウントされたディレクトリ内では自動でアクセス権限が付与される。
+
+では試しにaclを設定してみましょう。
+<pre>
+cd /boot
+touch test
+ll test
+--------------------------------------------------------
+-rw-r--r-- 1 root root 0  2月 21 14:09 2017 test
+--------------------------------------------------------
+setfacl -m u:dojo:rwx,g::---,o:--- test
+ll test
+--------------------------------------------------------
+-rwxrwx---+ 1 root root 14  2月 21 14:20 2017 test
+--------------------------------------------------------
+</pre>
+
+権限の最後尾に「+」があると思います。これでaclを設定することができました。
+
+上記のコマンドで行ったaclの設定はユーザー「dojo」に権限「rwx」を付与するという設定です。
+
+aclの設定は以下で確認できます。
+<pre>
+getfacl test
+--------------------------------------------------------
+# file: test
+# owner: root
+# group: root
+user::rwx
+user:dojo:rwx
+group::---
+mask::rwx
+other::---
+--------------------------------------------------------
+</pre>
+
+では実際に確認してみましょう。
+
+<pre>
+su {root,dojo以外}
+vi test
+--------------------------------------------------------
+"test" [認可がありません]
+--------------------------------------------------------
+exit
+su dojo
+vi test (正常に開くことができ、書き込み保存ができる)
+</pre>
+
+これで「dojo」にだけ「rwx」を付与するということが確認できました。
+
+今度はディレクトリのaclの設定をします。
+<pre>
+mkdir acltest
+setfacl -m d:u:sfs:rwx,g::---,o:--- acltest
+</pre>
+
+aclの確認方法もファイルと同様、getfaclで確認できます
+<pre>
+getfacl acltest
+--------------------------------------------------------
+# file: acltest
+# owner: root
+# group: root
+user::rwx
+group::---
+other::---
+default:user::rwx
+default:user:sfs:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+--------------------------------------------------------
+</pre>
+
+これにより、ディレクトリ「acltest」内で自動的に作成されるファイルは自動的に「acltest」のdefaultのaclが設定されますが、注意すべき点があります。
+<pre>
+cd acltest
+touch test
+getfacl test
+--------------------------------------------------------
+# file: test
+# owner: root
+# group: root
+user::rw-
+user:sfs:rwx			#effective:rw-
+group::---
+mask::rw-
+other::---
+--------------------------------------------------------
+su {root,sfs以外}
+vi test
+--------------------------------------------------------
+"test" [認可がありません]
+--------------------------------------------------------
+exit
+su sfs
+vi test
+--------------------------------------------------------
+"test" [認可がありません]
+--------------------------------------------------------
+</pre>
+
+上記のようにaclが適用されているはずなのですが権限がないと言われてしまいます。
+
+実は、上記の設定はあくまで「デフォルト」のaclを設定しただけで、「acltest」自体にはaclが設定されていません。
+
+なので、「acltest」自体にもaclを設定する必要があるので、注意しましょう。
+<pre>
+setfacl -m u:sfs:rwx,g::---,o:--- acltest
+getfacl acltest
+--------------------------------------------------------
+# file: acltest/
+# owner: root
+# group: root
+user::rwx
+user:sfs:rwx (←acltest自体に権限が付与された)
+group::---
+mask::rwx
+other::---
+default:user::rwx
+default:user:sfs:rwx
+default:group::---
+default:mask::rwx
+default:other::---
+--------------------------------------------------------
+</pre>
+
+これにより、「acltest」内のtestファイルを「sfs」ユーザーが書き換えられるようになっていると思います。
+
+このようにして、aclの設定を行い、ファイルやディレクトリのアクセス制御をきちんと設定していきましょう。
+
+ちなみに、マウント時にデフォルトでaclが設定されるようにすることができます。
+<pre>
+tune2fs -o acl デバイス名
+</pre>
+
+これにより、指定したデバイス名は自動でaclが設定されるようになるので、マウントしてで試してみましょう。
+
+また、デフォルトでaclが設定されているかを以下で確認することができます。
+<pre>
+tune2fs -l デバイス名
+--------------------------------------------------------
+tune2fs 1.41.12 (17-May-2010)
+Filesystem volume name:   <none>
+Last mounted on:          /boot
+Filesystem UUID:          8a70af10-d21d-4fce-9b0e-1bdd8f84b4a3
+Filesystem magic number:  0xEF53
+Filesystem revision #:    1 (dynamic)
+Filesystem features:      has_journal ext_attr resize_inode dir_index filetype needs_recovery extent flex_bg sparse_super huge_file uninit_bg dir_nlink extra_isize
+Filesystem flags:         signed_directory_hash 
+Default mount options:    user_xattr acl  (←ここ)
+Filesystem state:         clean
+Errors behavior:          Continue
+Filesystem OS type:       Linux
+Inode count:              128016
+Block count:              512000
+Reserved block count:     25600
+Free blocks:              420722
+Free inodes:              127970
+First block:              1
+Block size:               1024
+Fragment size:            1024
+Reserved GDT blocks:      256
+Blocks per group:         8192
+Fragments per group:      8192
+Inodes per group:         2032
+Inode blocks per group:   254
+Flex block group size:    16
+Filesystem created:       Thu Feb 16 20:31:04 2017
+Last mount time:          Tue Feb 21 14:15:56 2017
+Last write time:          Tue Feb 21 14:15:56 2017
+Mount count:              21
+Maximum mount count:      -1
+Last checked:             Thu Feb 16 20:31:04 2017
+Check interval:           0 (<none>)
+Lifetime writes:          88 MB
+Reserved blocks uid:      0 (user root)
+Reserved blocks gid:      0 (group root)
+First inode:              11
+Inode size:	          128
+Journal inode:            8
+Default directory hash:   half_md4
+Directory Hash Seed:      4342a120-53aa-4c0e-b111-52a4f4b59265
+Journal backup:           inode blocks
+--------------------------------------------------------
+</pre>
+
 # HACK#6 管理権限の分担化
 ## 概要
 - sudoコマンドを実行できるユーザーを制限して、様々なシステムコマンドへのアクセス許可を精密に行う
