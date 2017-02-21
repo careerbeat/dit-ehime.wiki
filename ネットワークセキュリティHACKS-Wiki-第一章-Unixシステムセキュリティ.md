@@ -454,14 +454,106 @@ mod_sqlというモジュールはProFTPDの認証にSQLデータベースを使
 - 基本的なライブラリに，バッファーオーバーフローを抑制する機能を加える共有ライブラリのこと
 - 実行時にバッファーオーバーフロー攻撃の可能性がある関数を安全なものに置き換える
 
+### 「ProPolice」でバッファオーバーフローを検出する
+
+1. gccにProPoliceのパッチを適用する
+
+1. コンパイルする
+
+ > ex）gcc -fstack-ptotector -o sample sample.c
+
+* ProPoliceが適用されている場合
+
+ * バッファオーバーフローが検出されるとsyslogに以下のように記録される
+
+ > ex）
+
+ > sample: stack overflow in function main
+
+ > /kernel: pid xxxxx (sample), uid xxxx: exited on signal 6 (core dumped) 
+
+* ProPoliceが適用されていない場合、下記のようなエラーが表示される
+
+ > cc1: error: unrecognized command line option "-fstack-ptotector"
+
+※ProPoliceのパッチを提供しているサイトが見つかっていない（2017/02/20現在）
+
+### 「LibSafe」でバッファーオーバーフローを防止する
+
+1. libsafeのソースアーカイブをダウンロードする
+```
+$ wget http://pkgs.fedoraproject.org/repo/pkgs/libsafe/libsafe-2.0-16.tgz/6b7b6e6df84d4afb469ccc66d04fc24d/libsafe-2.0-16.tgz
+```
+
+1. libsafeのソースアーカイブを展開してインストールする
+```
+$ tar xvzf libsafe-2.0-16.tgz
+$ cd libsafe-2.0-16
+$ make install
+```
+
+1. 下記のサンプルプログラムを「sample.c」という名前で作成し、コンパイルする
+```
+# [サンプルプログラム]
+int main(int argc, char *argv[]) {
+  char buffer[512];
+
+  gets(buffer);
+  return 0;
+}
+```
+
+1. libsafeをロードする
+```
+export LD_PRELOAD=libsafe.so.2
+```
+* これで「ldd sample」で必要な共有ライブラリを表示すると、libsafeがロードされていることが分かる
+* libsafeを利用すると、gets()やstrcpy()などの危険性の高い関数を安全なものに置き換えてくれる
+
 # HACK#13 コマンドバイナリの改ざんに備える
 ## 概要
 - BusyBoxを利用して汚染されたコマンドバイナリの利用を防ぐ
 - コマンドバイナリは悪意を持ったユーザーによって改ざんされる可能性がある
 
-
-
 ## 実践
+
+1. busyboxをダウンロード
+1. 「busybox-1.4.1.tar.bz2」を解凍
+1. 「busybox-1.4.1.tar」を展開
+1. 「busybox-1.4.1」のフォルダーに移動
+```
+# cd ~
+# wget https://busybox.net/downloads/busybox-1.4.1.tar.bz2
+# bunzip2 busybox-1.4.1.tar.bz2
+# tar xvf busybox-1.4.1.tar
+# cd busybox-1.4.1
+```
+
+1. make menuconfigでメニュー画面からBusyBoxの設定を行える
+
+ > デフォルトで良い場合はしなくてよい
+
+ > デフォルトのコマンドはhalt, mesg, poweroff, reboot, start-top-deamon, tr, watchdogの7つ
+
+ > 今回は
+
+ > 「Coreutils」からls,cat
+
+ > 「Process Utilities」からps,top
+
+ > を選択
+
+1. "make"でコンパイルする
+
+1. "make CONFIG_PREFIX=ディレクトリ install"で指定したディレクトリにBusyBoxをインストールする
+
+1. "make install"カレントディレクトリ上の「_install」ディレクトリにBusyBoxをインストールする
+
+1. "busybox ls"でbusyboxのlsコマンドを実行する
+
+1. "rm /bin/ls"で「/bin/ls」を削除し、コマンドを使えないようにする
+
+1. "busybox ls"を実行すると、lsコマンドが削除されても「busybox」のlsコマンドが実行できる
 
 # HACK#14 Systraceによるシステムコールの制限
 ## 概要
