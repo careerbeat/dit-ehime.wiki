@@ -37,13 +37,13 @@ mount -o remount
 - 悪意を持ったユーザーに簡単にroot権限を与えるべきではないので、調査して適切な権限を付与するため
 
 ## 実践
-#### SUID、SGIDとは？
+### SUID、SGIDとは？
 - SUIDはプログラムをファイル所有者の権限で動作させるパーミッション
 - SUIDはプログラムを所有グループの権限で動作させるパーミッション
 - SUID、SGIDが設定されたファイルは実行権限が「s」で表示される
  - ex) drwsr-xr-x drwxr-sr-x 
  
-#### SUID、SGIDの調査
+### SUID、SGIDの調査
 以下コマンドで「SUID」「SGID」の権限が付与されたプログラムを調査できる
 <pre>
 find / ( -perm 4000 -o -perm 2000 ) -type f -exec ls -la {} \;
