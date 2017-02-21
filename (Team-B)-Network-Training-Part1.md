@@ -46,3 +46,4 @@ tcpdumpでicmpをフィルタして状態を表示するコマンド
 ## まとめ
 * チーム山田鍋田さん（名前決めてください）
 * [チームレディーマキ](https://github.com/careerbeat/dit-ehime/wiki/%E5%8A%A0%E8%B3%80%E5%B1%B1%E3%83%BB%E7%89%A7%E3%83%81%E3%83%BC%E3%83%A0%E3%81%BE%E3%81%A8%E3%82%81)
+* [FUJITASTIC](https://github.com/careerbeat/dit-ehime/wiki/(Team-B)-Network-Training-Part1-Summary-FUJITASTIC)
