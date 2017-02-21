@@ -1,6 +1,3 @@
-(Team B) Network Training Part2
-
-
 ## トレーニングの内容
 下記のネットワーク構成でクライアントからWebサーバへNATして繋げてみよう
 
