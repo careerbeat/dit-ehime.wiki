@@ -308,7 +308,6 @@ find / -type d \( -perm -g+w -o -perm -o+w \) -not -perm -a+t -exec ls -lad {} \
 
 これを活用して、stickyビットが設定されていないパーミッション設定が甘いディレクトリを検索して対処しましょう。
 
-
 # HACK#4 POSIX ACL(Access Control  List)で柔軟な権限を設定
 ## 概要
 - Unix系OS標準のファイルシステムへのアクセス制御機能に代えて、ACLを利用してファイルやディレクトリへのアクセス制御を行う
@@ -646,7 +645,77 @@ sudoコマンドを実行できるユーザーを制限するためには/usr/sb
 
 コマンドの前に「NOPASSWD:」フラグを記述しておくと、パスワード要求がなくなる
 
+### 確認方法
 
+sudoの権限はデフォルトで以下の通りとなっている
+<pre>
+visudo
+--------------------------------------------------------
+# Allow root to run any commands anywhere
+root    ALL=(ALL)       ALL
+--------------------------------------------------------
+</pre>
+
+この設定は「rootが全てのコマンドをsudo（root権限）で実行できる」という設定になっています。
+
+そのため、その他のユーザーは現在sudoコマンドが使えない状況になっていると思います。
+<pre>
+su dojo
+sudo yum install nmap
+--------------------------------------------------------
+[sudo] password for dojo: (←正しいパスワードの入力)
+dojo は sudoers ファイル内にありません。この事象は記録・報告されます。
+--------------------------------------------------------
+</pre>
+
+このように正しいパスワードを入力しても、実行することはできません。
+
+dojoに管理者権限で実行することを許可した場合は以下のようにして追加します。
+<pre>
+visudo
+--------------------------------------------------------
+# Allow root to run any commands anywhere
+root    ALL=(ALL)       ALL
+dojo    ALL=(ALL)       ALL
+--------------------------------------------------------
+su dojo
+sudo yum install nmap
+--------------------------------------------------------
+[sudo] password for dojo: (←正しいパスワードの入力)
+読み込んだプラグイン:fastestmirror, refresh-packagekit, security
+インストール処理の設定をしています
+Loading mirror speeds from cached hostfile
+ * base: centos.usonyx.net
+ * extras: centos.usonyx.net
+ * updates: centos.usonyx.net
+パッケージ 2:nmap-5.51-4.el6.x86_64 はインストール済みか最新バージョンです
+何もしません
+--------------------------------------------------------
+</pre>
+
+このようにユーザー「dojo」で管理者権限で実行することができていると思います。
+
+ただし、これではユーザー「dojo」は全てのコマンドを管理者権限で実行できてしまいます。管理者権限で実行させたいコマンドのみに絞りたい場合は以下のように記述します。
+<pre>
+visudo
+--------------------------------------------------------
+# Allow root to run any commands anywhere
+root    ALL=(ALL)       ALL
+dojo    ALL=(ALL)       /usr/bin/yum,/sbin/shutdown
+--------------------------------------------------------
+</pre>
+
+これにより、ユーザー「dojo」はコマンド「yum」と「shutdown」のみ管理者権限で実行できるようになります。
+
+また、以下のようにすることで実行するホストを制限したり、実行権限を指定できる
+<pre>
+visudo
+--------------------------------------------------------
+# Allow root to run any commands anywhere
+root    ALL=(ALL)       ALL
+dojo    dojo.local=(sfs)       /usr/bin/yum,/sbin/shutdown
+--------------------------------------------------------
+</pre>
 
 # HACK#7 暗号シグネチャの自動検証
 ## 概要
