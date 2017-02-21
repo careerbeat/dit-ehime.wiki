@@ -30,7 +30,7 @@ mount
 mount -o remount
 </pre>
 
-# HACK#2 SUIDおよびSGIDプログラム
+# HACK#2 SUIDおよびSGIDプログラム (未検証)
 ## 概要
 
 - root権限で実行できてしまう「SUID」「SGID」が付与されたプログラムを発見する
