@@ -4,7 +4,7 @@
 ## 学習のゴール
 + 各ホスト間の通信(ping)が問題なく行われること。(Ex: HOST3⇔HOST6)
 + すべてのホストからインターネットを参照できること。
-+ 考え中・・・
++ 「HOST3⇔HOST6」間でtelnet通信を行い、パスワードが平文のままネットワークを流れていることを確認する。
 
 ## ネットワークの構成
 ![](https://raw.githubusercontent.com/wiki/careerbeat/dit-ehime/images/fujinaka/20170220_02.png)
