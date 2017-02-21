@@ -219,34 +219,81 @@ sudoコマンドを実行できるユーザーを制限するためには/usr/sb
 - 不要なポートが開いているとそこから攻撃者が侵入を試みようとしてしまうため
 
 ## 実践
-稼働中のサービスはnetstatコマンドまたはlsofコマンドで確認できる(CentOSの場合)
+### リスン状態のポートとそれを利用しているプロセスの一覧を表示
+```
+# netstat -luntp
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address               Foreign Address             State       PID/Program name
+tcp        0      0 0.0.0.0:111                 0.0.0.0:*                   LISTEN      1141/rpcbind
+tcp        0      0 0.0.0.0:59763               0.0.0.0:*                   LISTEN      1163/rpc.statd
+tcp        0      0 0.0.0.0:22                  0.0.0.0:*                   LISTEN      1315/sshd
+tcp        0      0 127.0.0.1:25                0.0.0.0:*                   LISTEN      1415/master
+tcp        0      0 :::59429                    :::*                        LISTEN      1163/rpc.statd
+tcp        0      0 :::111                      :::*                        LISTEN      1141/rpcbind
+tcp        0      0 :::22                       :::*                        LISTEN      1315/sshd
+tcp        0      0 ::1:25                      :::*                        LISTEN      1415/master
+udp        0      0 0.0.0.0:36836               0.0.0.0:*                               1163/rpc.statd
+udp        0      0 0.0.0.0:111                 0.0.0.0:*                               1141/rpcbind
+udp        0      0 0.0.0.0:892                 0.0.0.0:*                               1141/rpcbind
+udp        0      0 127.0.0.1:915               0.0.0.0:*                               1163/rpc.statd
+udp        0      0 0.0.0.0:68                  0.0.0.0:*                               2560/dhclient
+udp        0      0 :::111                      :::*                                    1141/rpcbind
+udp        0      0 :::892                      :::*                                    1141/rpcbind
+udp        0      0 :::60430                    :::*                                    1163/rpc.statd
+```
 
-<pre>
-netstat -luntp
-</pre>
-
-| オプション名 | 意味 |
-|----|----|
+| オプション | 説明 |
+|---|---|
 | -l | リスン状態のソケットのみを表示 |
 | -u | UDPソケットを表示 |
 | -n | ホストやユーザーの名前解決を行わない(IPアドレスを表示) |
 | -t | TCPソケットを表示 |
-| -p | プロセスIDとプロセス名を表示 |
+| -p | PIDとプロセス名を表示 |
 
-<pre>
-lsof -i -n | egrep 'COMMAND|LISTEN'
-</pre>
+- 「Local Address」のカラムに「0.0.0.0:22」と数字が表示されています。
+これの行はローカルアドレスで使用しているポート番号の一つであり、末尾の22はプログラム名のsshdという表示からsshのデーモンが使用していることがわかります。
+- デフォルトで設定されている一般的なポート番号の一覧などは[Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%9D%E3%83%BC%E3%83%88%E7%95%AA%E5%8F%B7#.E3.83.9D.E3.83.BC.E3.83.88.E7.95.AA.E5.8F.B7.E4.B8.80.E8.A6.A7)で確認できます。
 
-| オプション名 | 意味 |
-|----|----|
+### 上記で使用されているプログラムを検索・確認
+
+- プログラム名のカラムに表示されている内容は　`/etc/services` で一覧が確認できます。
+よって、 `grep` というコマンドを使って、ポート番号から検索をかけることができます.
+※かならずしも `/etc/services` の中に `netstat` コマンドで表示されているプログラムが出てくるとは限りません。あくまでも参考として確認してください。
+
+```
+# grep -w 22 /etc/services
+ssh             22/tcp                  # The Secure Shell (SSH) Protocol
+ssh             22/udp                  # The Secure Shell (SSH) Protocol
+ssh             22/sctp                 # SSH
+c1222-acse      1153/tcp                # ANSI C12.22 Port
+c1222-acse      1153/udp                # ANSI C12.22 Port
+```
+
+### lsofで使用中プロセスの確認
+
+- lsofはlist of open filesの略であり、その名の通り、現在開いているプロセスとそれにまつわる情報をリストアップする
+ 
+```
+# lsof -i -n | egrep 'COMMAND|LISTEN'
+COMMAND    PID    USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+rpcbind   1141     rpc    8u  IPv4  10844      0t0  TCP *:sunrpc (LISTEN)
+rpcbind   1141     rpc   11u  IPv6  10849      0t0  TCP *:sunrpc (LISTEN)
+rpc.statd 1163 rpcuser    9u  IPv4  10946      0t0  TCP *:59763 (LISTEN)
+rpc.statd 1163 rpcuser   11u  IPv6  10954      0t0  TCP *:59429 (LISTEN)
+sshd      1315    root    3u  IPv4  11254      0t0  TCP *:ssh (LISTEN)
+sshd      1315    root    4u  IPv6  11256      0t0  TCP *:ssh (LISTEN)
+master    1415    root   12u  IPv4  11615      0t0  TCP 127.0.0.1:smtp (LISTEN)
+master    1415    root   13u  IPv6  11617      0t0  TCP [::1]:smtp (LISTEN)
+```
+
+| オプション | 説明 |
+|---|---|
 | -i | ソケットリストの表示 |
 | -n | ホストやユーザーの名前解決を行わない(IPアドレスを表示) |
-| 'COMMAND\|LISTEN' | TCPソケット表示用パターン |
-'COMMAND\|LISTEN\|UDP' | UDPソケット表示用パターン |
 
-lsofはプロセスがフォーク(プロセスのコピー)していたりすると大量のプロセスが表示されて見にくくなる
-
-その点netstatは「PID/プログラム」という形で表示するので一目で分かる
+- リスン状態のポートとそれを利用しているプロセスの一覧を表示
+- 'COMMAND|LISTEN'：TCPソケットを表示するパターン
+- 'COMMAND|LISTEN|UDP'：UDPソケットを表示するパターン
 
 # HACK#9 サービスのネットワーク利用を制御
 ## 概要
@@ -367,6 +414,8 @@ mod_sqlというモジュールはProFTPDの認証にSQLデータベースを使
 ## 概要
 - BusyBoxを利用して汚染されたコマンドバイナリの利用を防ぐ
 - コマンドバイナリは悪意を持ったユーザーによって改ざんされる可能性がある
+
+
 
 ## 実践
 
