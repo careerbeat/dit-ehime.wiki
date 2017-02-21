@@ -50,7 +50,7 @@ mount -o remount
 ### SUID、SGIDの調査
 以下コマンドで「SUID」「SGID」の権限が付与されたプログラムを調査できる
 <pre>
-find / \( -perm 4000 -o -perm 2000 \) -type f -exec ls -la {} \;
+find / \( -perm -4000 -o -perm -2000 \) -type f -exec ls -la {} \;
 </pre>
 
 | オプション名 | 意味 |
