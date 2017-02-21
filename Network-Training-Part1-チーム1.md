@@ -1,8 +1,8 @@
 ## 1. routeに追加する方法
 
-#### 1-1. HOST2に対してIPフォワードのための設定
+### 1-1. HOST2に対してIPフォワードのための設定
 
-##### ①/proc/sys/net/ipv4/ip_forward
+#### ①/proc/sys/net/ipv4/ip_forward
 
 以下を実行して確認する。
 ```
@@ -15,7 +15,7 @@
 echo 1 >/proc/sys/net/ipv4/ip_forward
 ```
 
-##### ②/etc/sysconfig/network
+#### ②/etc/sysconfig/network
 
 /etc/sysconfig/networkファイルに以下の3行を書き加える。
 ```
@@ -24,7 +24,7 @@ GATEWAY=
 VATEWAYDEV=
 ```
 
-##### ③/etc/sysctl.conf
+#### ③/etc/sysctl.conf
 
 /etc/sysctl.confファイルを以下のように書き換える。
 
@@ -32,13 +32,13 @@ VATEWAYDEV=
 net.ipv4.ip_forward = 1
 ```
 
-##### ④再起動
+#### ④再起動
 
 再起動する。
 
-#### 1-2. HOSTとHOST3を繋ぐ
+### 1-2. HOSTとHOST3を繋ぐ
 
-##### HOST1の設定
+#### HOST1の設定
 ルーティングを追加する。
 「route」または「netstat -nr」でルーティングテーブルを表示して追加されていることを確認する。
 ```
@@ -47,7 +47,7 @@ net.ipv4.ip_forward = 1
 # route
 ```
 
-##### HOST2の設定
+#### HOST2の設定
 HOST1同様に設定を行う。
 ```
 # route add -net 192.168.1.0 netmask 255.255.255.0 eth0
@@ -55,7 +55,7 @@ HOST1同様に設定を行う。
 # route
 ```
 
-#### 1-3. 動作確認
+### 1-3. 動作確認
 以下の手順で接続できることを確認する。
 
 1. HOST1で「tcpdump」を実行して待機
