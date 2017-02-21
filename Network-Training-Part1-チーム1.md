@@ -38,7 +38,7 @@ net.ipv4.ip_forward = 1
 
 ### 1-2. HOSTとHOST3を繋ぐ
 
-#### HOST1の設定
+#### ①HOST1の設定
 ルーティングを追加する。
 「route」または「netstat -nr」でルーティングテーブルを表示して追加されていることを確認する。
 ```
@@ -47,7 +47,7 @@ net.ipv4.ip_forward = 1
 # route
 ```
 
-#### HOST2の設定
+#### ②HOST2の設定
 HOST1同様に設定を行う。
 ```
 # route add -net 192.168.1.0 netmask 255.255.255.0 eth0
