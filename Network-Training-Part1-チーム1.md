@@ -88,7 +88,7 @@ HOST1同様に設定を行う。
 # IPフォワードをオンにする
 
 ## 一時的に設定
-/proc/sys/net/ipv4/ip_forwardファイルに「１」を書き込む
+/proc/sys/net/ipv4/ip_forwardファイルに「１」を書き込む<br>
 `# echo 1 > /proc/sys/net/ipv4/ip_forward`
 
 - /proc/sys/net/ipv4/ip_forwardファイルの設定値
