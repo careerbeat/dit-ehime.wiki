@@ -149,32 +149,107 @@ ex3)
 # Hack#8 ネットワークサービスのチェック
 ## 概要
 ## 実践
-> netstat -luntp（root権限で実行）
 
-* リスン状態のポートとそれを利用しているプロセスの一覧を表示
-* -l：リスン状態のソケットのみを表示
-* -u：UDPソケットを表示
-* -n：ホストやユーザーの名前解決を行わない(IPアドレスを表示)
-* -t：TCPソケットを表示
-* -p：PIDとプロセス名を表示
+
+### リスン状態のポートとそれを利用しているプロセスの一覧を表示
+```
+# netstat -luntp
+Active Internet connections (only servers)
+Proto Recv-Q Send-Q Local Address               Foreign Address             State       PID/Program name
+tcp        0      0 0.0.0.0:111                 0.0.0.0:*                   LISTEN      1141/rpcbind
+tcp        0      0 0.0.0.0:59763               0.0.0.0:*                   LISTEN      1163/rpc.statd
+tcp        0      0 0.0.0.0:22                  0.0.0.0:*                   LISTEN      1315/sshd
+tcp        0      0 127.0.0.1:25                0.0.0.0:*                   LISTEN      1415/master
+tcp        0      0 :::59429                    :::*                        LISTEN      1163/rpc.statd
+tcp        0      0 :::111                      :::*                        LISTEN      1141/rpcbind
+tcp        0      0 :::22                       :::*                        LISTEN      1315/sshd
+tcp        0      0 ::1:25                      :::*                        LISTEN      1415/master
+udp        0      0 0.0.0.0:36836               0.0.0.0:*                               1163/rpc.statd
+udp        0      0 0.0.0.0:111                 0.0.0.0:*                               1141/rpcbind
+udp        0      0 0.0.0.0:892                 0.0.0.0:*                               1141/rpcbind
+udp        0      0 127.0.0.1:915               0.0.0.0:*                               1163/rpc.statd
+udp        0      0 0.0.0.0:68                  0.0.0.0:*                               2560/dhclient
+udp        0      0 :::111                      :::*                                    1141/rpcbind
+udp        0      0 :::892                      :::*                                    1141/rpcbind
+udp        0      0 :::60430                    :::*                                    1163/rpc.statd
+```
+
+| オプション | 説明 |
+|---|---|
+| -l | リスン状態のソケットのみを表示 |
+| -u | UDPソケットを表示 |
+| -n | ホストやユーザーの名前解決を行わない(IPアドレスを表示) |
+| -t | TCPソケットを表示 |
+| -p | PIDとプロセス名を表示 |
+
+- 「Local Address」のカラムに「0.0.0.0:22」と数字が表示されています。
+これの行はローカルアドレスで使用しているポート番号の一つであり、末尾の22はプログラム名のsshdという表示からsshのデーモンが使用していることがわかります。
+- デフォルトで設定されている一般的なポート番号の一覧などは[Wikipedia](https://ja.wikipedia.org/wiki/%E3%83%9D%E3%83%BC%E3%83%88%E7%95%AA%E5%8F%B7#.E3.83.9D.E3.83.BC.E3.83.88.E7.95.AA.E5.8F.B7.E4.B8.80.E8.A6.A7)で確認できます。
+
+### 上記で使用されているプログラムを検索・確認
+
+- プログラム名のカラムに表示されている内容は　`/etc/services` で一覧が確認できます。
+よって、 `grep` というコマンドを使って、ポート番号から検索をかけることができます.
+※かならずしも `/etc/services` の中に `netstat` コマンドで表示されているプログラムが出てくるとは限りません。あくまでも参考として確認してください。
+
+```
+# grep -w 22 /etc/services
+ssh             22/tcp                  # The Secure Shell (SSH) Protocol
+ssh             22/udp                  # The Secure Shell (SSH) Protocol
+ssh             22/sctp                 # SSH
+c1222-acse      1153/tcp                # ANSI C12.22 Port
+c1222-acse      1153/udp                # ANSI C12.22 Port
+```
+
+### lsofで使用中プロセスの確認
+
+- lsofはlist of open filesの略であり、その名の通り、現在開いているプロセスとそれにまつわる情報をリストアップする
  
-> lsof -i -n | egrep 'COMMAND|LISTEN'（root権限で実行）
+```
+# lsof -i -n | egrep 'COMMAND|LISTEN'
+COMMAND    PID    USER   FD   TYPE DEVICE SIZE/OFF NODE NAME
+rpcbind   1141     rpc    8u  IPv4  10844      0t0  TCP *:sunrpc (LISTEN)
+rpcbind   1141     rpc   11u  IPv6  10849      0t0  TCP *:sunrpc (LISTEN)
+rpc.statd 1163 rpcuser    9u  IPv4  10946      0t0  TCP *:59763 (LISTEN)
+rpc.statd 1163 rpcuser   11u  IPv6  10954      0t0  TCP *:59429 (LISTEN)
+sshd      1315    root    3u  IPv4  11254      0t0  TCP *:ssh (LISTEN)
+sshd      1315    root    4u  IPv6  11256      0t0  TCP *:ssh (LISTEN)
+master    1415    root   12u  IPv4  11615      0t0  TCP 127.0.0.1:smtp (LISTEN)
+master    1415    root   13u  IPv6  11617      0t0  TCP [::1]:smtp (LISTEN)
+```
 
-* リスン状態のポートとそれを利用しているプロセスの一覧を表示
-* -i：ソケットリストの表示
-* -n：ホストやユーザーの名前解決を行わない(IPアドレスを表示)
-* 'COMMAND|LISTEN'：TCPソケットを表示するパターン
-* 'COMMAND|LISTEN|UDP'：UDPソケットを表示するパターン
+| オプション | 説明 |
+|---|---|
+| -i | ソケットリストの表示 |
+| -n | ホストやユーザーの名前解決を行わない(IPアドレスを表示) |
+
+- リスン状態のポートとそれを利用しているプロセスの一覧を表示
+- 'COMMAND|LISTEN'：TCPソケットを表示するパターン
+- 'COMMAND|LISTEN|UDP'：UDPソケットを表示するパターン
 
 # Hack#9 サービスのネットワーク利用を制御
 ## 概要
 ## 実践
 ### Apacheの場合
-* /etc/httpd/conf/httpd.confに以下を記述
 
-> Listen [IPアドレス]:80
+#### Apacheの設定ファイルにListenディレクティブを記述
 
 > 指定したIPアドレスを持つインタフェースのみの80番ポートをリスンさせる
+
+```
+# vi /etc/httpd/conf/httpd.conf
+```
+以下を追加
+```
+Listen [IPアドレス]:80
+```
+
+[IPアドレス]の検索方法
+```
+$ ifconfig
+```
+`eth1` に設定されているIPアドレス（VHの場合192.168から始まる可能性大）
+
 
 ### mysqlの場合
 * /etc/my.cnfの[mysqld]に以下を記述
@@ -186,162 +261,184 @@ ex3)
 # Hack#10 サンドボックスによる実行環境の制限
 ## 概要
 ## 実践
-> mkdir -p /chroot_test/bin
 
-* サンドボックスとするディレクトリ「chroot_test」を作成
+###  サンドボック環境でbashを使えるようにする
 
-> cp /bin/bash /chroot_test/bin
+- サンドボックスとするディレクトリ「chroot_test」を作成
+```
+# mkdir -p /chroot_test/bin
+```
+- サンドボックス上で実行したいコマンドを同じ構成でサンドボックスにコピー
+- 今回はbashを使用したいため、rootにあるbashを新しいサンドボックスにコピーする
+```
+cp /bin/bash /chroot_test/bin
+```
+-  サンドボックス環境でbashを動かしてみる
+```
+# chroot /chroot_test /bin/bash
+chroot: failed to run command `/bin/bash': No such file or directory
+```
+※エラーが出ると思います
+- 「bash」コマンドを実行する上で、ライブラリが足りてません。
+- 必要なライブラリを調べるために `ldd` というコマンドを使います。
+```
+# ldd /bin/bash
+	linux-vdso.so.1 =>  (0x00007ffddfdd8000)
+	libtinfo.so.5 => /lib64/libtinfo.so.5 (0x00007ff5b79f4000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x00007ff5b77f0000)
+	libc.so.6 => /lib64/libc.so.6 (0x00007ff5b745b000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007ff5b7c1d000)
+```
+- ここで、本とファイル構成が違うことがわかります。（僕の場合はlibではなくlib64、そしてtlsがない）
+- 本通りにやってしまうと、コマンド実行時に以下のようなエラーが出ると思います
+```
+cp: cannot stat `libtinfo.so.5': No such file or directory
+cp: cannot stat `libdl.so.2': No such file or directory
+cp: cannot stat `libc.so.6': No such file or directory
+cp: cannot stat `ld-linux-x86-64.so.2': No such file or directory
+```
+- よく見ると本と僕の `/bin/bash` の出力結果が違うことがわかります。
+- サンドボックスを設定する時には自分のマシンの/bin/bashと同じ構成でサンドボックスにコピーする必要があります。
+- 以下のように変更してみましょう。
+```
+# mkdir -p /chroot_test/lib64 && \
+(cd /lib64; \
+cp libtinfo.so.5 libdl.so.2 libc.so.6 ld-linux-x86-64.so.2 /chroot_test/lib64)
+```
+これは、以下を行っているのと、同じことです。
+```
+# mkdir -p /chroot_test/lib64
+# cd /lib64;
+# cp libtinfo.so.5 /chroot_test/lib64
+# cp libdl.so.2 /chroot_test/lib64
+# cp libc.so.6 /chroot_test/lib64
+# cp ld-linux-x86-64.so.2 /chroot_test/lib64
+```
+※ コピーしているファイルが上記で `ldd` した時のファイルと同じだということがわかります
 
-* サンドボックス上で実行したいコマンドを同じ構成でサンドボックスにコピー
-
-> ldd /bin/bash
-
-* 「bash」コマンドの実行に必要なファイルを調べる
-
-ex)
-
-> linux-vdso.so.1 =>  (0x00007ffec9eff000)
-
-> libtinfo.so.5 => /lib64/libtinfo.so.5 (0x000000378ec00000)
-
-> libdl.so.2 => /lib64/libdl.so.2 (0x000000377ec00000)
-
-> libc.so.6 => /lib64/libc.so.6 (0x000000377f000000)
-
-> /lib64/ld-linux-x86-64.so.2 (0x000000377e800000)
-
-* 上記のファイルを同じ構成になるようにサンドボックスにコピーする
-
-> chroot /chroot_test /bin/bash
-
-* 「bash」コマンドを「/chroot_test」上で動作させる
-
-> ldd /bin/bash
-
-* bashの実行に必要なライブラリを調べるにはlddコマンドを使用する
+これでもう一度実行してみましょう
+```
+# chroot /chroot_test /bin/bash
+bash-4.1# 
+```
+これでサンドボックス環境でbashが使えることを確認できます。
 
 # Hack#11 ProFTPD（TODO：調査継続中）
 ## 概要
 ## 実践
-1. "https://centossrv.com/mysql.shtml"を参考にMySQLをインストールする
-
+1. "https://centossrv.com/mysql.shtml"を参考にMySQLをインストールする（下記ステップができればオッケー）
+  - MySQLインストール
+  - MySQL設定
+  - MySQL起動
+  - MySQL初期設定
 1. proftpdのソースアーカイブをダウンロードする
-
- > wget ftp://ftp.proftpd.org/distrib/source/proftpd-1.3.6rc4.tar.gz
-
+```
+$ wget ftp://ftp.proftpd.org/distrib/source/proftpd-1.3.6rc4.tar.gz
+```
 1. proftpdのソースアーカイブを展開する
-
- > tar xvzf proftpd-1.3.6rc4.tar.gz
-
+```
+$ tar xvzf proftpd-1.3.6rc4.tar.gz
+```
 1. proftpdをビルドする
-
- > ./configure --with-modules=mod_sql:mod_sql_mysql --with-includes=/usr/include/mysql/ \
-
- > --with-libraries=/usr/lib64/mysql/
-
- > ※proftpd-1.3.6rc4/配下で行う
-
- * mod_sqlはproftpdの認証機構のバックエンドとしてSQLデータベースを利用するためのモジュール
-
- * 今回はMySQLをproftpdの認証機構のバックエンドとして利用する
+```
+$ cd proftpd-1.3.6rc4
+$ ./configure --with-modules=mod_sql:mod_sql_mysql --with-includes=/usr/include/mysql/ \
+--with-libraries=/usr/lib64/mysql/
+```
+- mod_sqlはproftpdの認証機構のバックエンドとしてSQLデータベースを利用するためのモジュール
+- 今回はMySQLをproftpdの認証機構のバックエンドとして利用する
 
 1. proftpdをインストールする
-
- > make && make install
-
- > ※proftpd-1.3.6rc4/配下で行う
+```
+$ make && make install
+```
+※ proftpd-1.3.6rc4/配下で行う
 
 1. FTP用UNIXアカウントを作成する
-
- > groupadd -g 111 ftpgroup
-
- > useradd -u 111 -s /bin/false -d /bin/null -c "proftpd user" -g ftpgroup ftpuser
-
- * このアカウントをMySQLで管理するバーチャルユーザとマッピングする
+```
+# groupadd -g 111 ftpgroup
+# useradd -u 111 -s /bin/false -d /bin/null -c "proftpd user" -g ftpgroup ftpuser
+```
+* このアカウントをMySQLで管理するバーチャルユーザとマッピングする
 
 1. proftpd用データベースとdbユーザを作成する
-
- > create database proftpd;
-
- > GRANT SELECT ON proftpd.* TO proftpd@localhost IDENTIFIED BY 'secret';
-
- * proftpd用データベースを読み出し専用とし、ユーザ名を「proftpd」、パスワードを「secret」としてdbユーザを作成
+- 以前のチュートリアルで設定したパスワードでログイン
+```
+$ mysql -uroot -p
+```
+- proftpd用データベースを読み出し専用とし、ユーザ名を「proftpd」、パスワードを「secret」としてdbユーザを作成
+```
+mysql> create database proftpd;
+mysql> GRANT SELECT ON proftpd.* TO proftpd@localhost IDENTIFIED BY 'secret';
+```
 
 1. FTPグループの管理テーブル（ftpgroup）を作成する
-
- > CREATE TABLE ftpgroup (
-
- > groupname varchar(30) NOT NULL default '',
-
- > gid int(11) NOT NULL default '0',
-
- > members varchar(255) default NULL
-
- > ) TYPE=MyISAM;
+```
+mysql> CREATE TABLE ftpgroup (
+groupname varchar(30) NOT NULL default '',
+gid int(11) NOT NULL default '0',
+members varchar(255) default NULL
+) TYPE=MyISAM;
+```
 
 1. FTPユーザの管理テーブル（ftpuser）を作成する
-
- > CREATE TABLE ftpuser (
-
- > userid varchar(30) NOT NULL default '',
-
- > passwd varchar(30) NOT NULL default '',
-
- > uid int(11) default NULL,
-
- > gid int(11) default NULL,
-
- > homedir varchar(255) default NULL,
-
- > shell varchar(255) default NULL,
-
- > UNIQUE KEY uid (uid),
-
- > UNIQUE KEY userid (userid)
-
- > ) TYPE=MyISAM;
+```
+mysql> CREATE TABLE ftpuser (
+userid varchar(30) NOT NULL default '',
+passwd varchar(30) NOT NULL default '',
+uid int(11) default NULL,
+gid int(11) default NULL,
+homedir varchar(255) default NULL,
+shell varchar(255) default NULL,
+UNIQUE KEY uid (uid),
+UNIQUE KEY userid (userid)
+) TYPE=MyISAM;
+```
+bashに戻る
+```
+mysql> exit;
+```
 
 1. /usr/local/etc/proftpd.confを編集する
-
- > [追加]
-
- > SQLConnectInfo proftpd proftpd secret（データベースの接続情報）
-
- > SQLAuthTypes Plaintext Crypt（認証方式）
-
- > SQLAuthenticate users groups
-
- > SQLUserInfo ftpuser userid passwd uid gid homedir shell
-
- > SQLGroupInfo ftpgroup groupname gid members
-
- > SQLMinUserGID 111（ログインを許可するグループIDの最小値）
-
- > SQLMinUserUID 111（ログインを許可するユーザIDの最小値）
-
- > [編集]
-
- > 30行目付近 Group nogroup → Group nobody
-
+```
+$ vi /usr/local/etc/proftpd.conf
+```
+  - 以下の内容を追加
+```
+SQLConnectInfo proftpd proftpd secret #データベースの接続情報
+SQLAuthTypes Plaintext Crypt #認証方式
+SQLAuthenticate users groups
+SQLUserInfo ftpuser userid passwd uid gid homedir shell
+SQLGroupInfo ftpgroup groupname gid members
+SQLMinUserGID 111 #ログインを許可するグループIDの最小値
+SQLMinUserUID 111 #ログインを許可するユーザIDの最小値
+```
+  - 以下の内容を編集（30行目付近）
+```
+#Group nogroup 
+Group nobody
+```
 1. FTPグループの管理テーブル（ftpgroup）に実UID、実GIDをマッピングするデータを投入する
-
- > INSERT INTO `ftpgroup` (`groupname`, `gid`, `members`) VALUES ('ftpgroup', 111, 'ftpuser');
-
+```
+$ mysql -uroot-p
+mysql> INSERT INTO `ftpgroup` (`groupname`, `gid`, `members`) VALUES ('ftpgroup', 111, 'ftpuser');
+```
 1. FTPユーザの管理テーブル（ftpuser）にユーザーデータを投入する
-
- > INSERT INTO `ftpuser` (`userid`, `passwd`, `uid`, `gid`, `homedir`, `shell`) VALUES ('user1', 'secret', 111, 111, '/home/user1', '/sbin/nologin');
+```
+mysql> INSERT INTO `ftpuser` (`userid`, `passwd`, `uid`, `gid`, `homedir`, `shell`) VALUES ('user1', 'secret', 111, 111, '/home/user1', '/sbin/nologin');
+```
 
 1. FTPユーザのホームディレクトリを作成する
-
- > mkdir -p /home/user1
-
- > chown 111:111 /home/user1
-
+```
+mkdir -p /home/user1
+chown 111:111 /home/user1
+```
  * 所有者をMySQLのユーザとマッピングしているUNIXユーザの所有者とグループに変更する
 
 1. proftpdを起動する
-
- > /usr/local/sbin/proftpd
+```
+$ /usr/local/sbin/proftpd
+```
 
 1. ユーザ名「user1」、パスワード「secret」でftpクライアントからログインする
 
@@ -375,51 +472,50 @@ ex)
 ### 「LibSafe」でバッファーオーバーフローを防止する
 
 1. libsafeのソースアーカイブをダウンロードする
-
- > wget http://pkgs.fedoraproject.org/repo/pkgs/libsafe/libsafe-2.0-16.tgz/6b7b6e6df84d4afb469ccc66d04fc24d/libsafe-2.0-16.tgz
+```
+$ wget http://pkgs.fedoraproject.org/repo/pkgs/libsafe/libsafe-2.0-16.tgz/6b7b6e6df84d4afb469ccc66d04fc24d/libsafe-2.0-16.tgz
+```
 
 1. libsafeのソースアーカイブを展開してインストールする
-
- > tar xvzf libsafe-2.0-16.tgz
-
- > cd libsafe-2.0-16
-
- > make install
+```
+$ tar xvzf libsafe-2.0-16.tgz
+$ cd libsafe-2.0-16
+$ make install
+```
 
 1. 下記のサンプルプログラムを「sample.c」という名前で作成し、コンパイルする
+```
+# [サンプルプログラム]
+int main(int argc, char *argv[]) {
+  char buffer[512];
 
- > [サンプルプログラム]
-
- > int main(int argc, char *argv[]) {
-
- >  char buffer[512];
-
- > 
-
- >  gets(buffer);
-
- >  return 0;
-
- > }
+  gets(buffer);
+  return 0;
+}
+```
 
 1. libsafeをロードする
-
- > export LD_PRELOAD=libsafe.so.2
-
- * これで「ldd sample」で必要な共有ライブラリを表示すると、libsafeがロードされていることが分かる
-
+```
+export LD_PRELOAD=libsafe.so.2
+```
+* これで「ldd sample」で必要な共有ライブラリを表示すると、libsafeがロードされていることが分かる
 * libsafeを利用すると、gets()やstrcpy()などの危険性の高い関数を安全なものに置き換えてくれる
 
 # HACKS#13 コマンドバイナリの改ざんに備える
 ## 概要
 ## 実践
-1. https://busybox.net/downloads/から「busybox-1.4.1.tar.bz2」をダウンロード
 
-1. "bunzip2 busybox-1.4.1.tar.bz2"で「busybox-1.4.1.tar.bz2」を解凍
-
-1. "tar svf busybox-1.4.1.tar"で「busybox-1.4.1.tar」を展開
-
-1. "cd busybox-1.4.1"で展開されたフォルダ「busybox-1.4.1」に移動
+1. busyboxをダウンロード
+1. 「busybox-1.4.1.tar.bz2」を解凍
+1. 「busybox-1.4.1.tar」を展開
+1. 「busybox-1.4.1」のフォルダーに移動
+```
+# cd ~
+# wget https://busybox.net/downloads/busybox-1.4.1.tar.bz2
+# bunzip2 busybox-1.4.1.tar.bz2
+# tar xvf busybox-1.4.1.tar
+# cd busybox-1.4.1
+```
 
 1. make menuconfigでメニュー画面からBusyBoxの設定を行える
 
