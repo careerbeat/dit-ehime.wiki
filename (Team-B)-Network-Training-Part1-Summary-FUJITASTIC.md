@@ -31,9 +31,18 @@
  net.ipv4.ip_forward=0
  ↓以下に修正
  net.ipv4.ip_forward=1
+
+[]# service network restart
 ```
 
-# ３. デフォルトゲートウェイを追加する　〔HOST3〕
+# ３. ファイアウォール（FOWARD）でICMPパケットを許可する　〔HOST2〕
+```
+[]# iptables -D FORWARD -j REJECT --reject-with icmp-host-prohibited
+[]# iptables -A FORWARD -p icmp -j ACCEPT
+[]# iptables -A FORWARD -j REJECT --reject-with icmp-host-prohibited
+```
+
+# ４. デフォルトゲートウェイを追加する　〔HOST3〕
 ### デフォルトゲートウェイを追加
 ```
 []# route add default gw 192.168.2.200
@@ -41,8 +50,8 @@
 ```
 
 ---
-※上記「３. デフォルトゲートウェイを追加する」の代わりに下記の設定でも実現可能
-# ３. SNAT(NAPT)設定を追加　〔HOST2〕
+※上記「４. デフォルトゲートウェイを追加する」の代わりに下記の設定でも実現可能
+# ４. SNAT(NAPT)設定を追加　〔HOST2〕
 ### SNAT(NAPT)とは
 Network Address Translation を略したもので、文字通りアドレスの変換を行う。  
 NAT は SNAT/DNAT に分類され、  
