@@ -349,22 +349,66 @@ startx -- -nolisten tcp
 - 最新のパッチが適用されていてもコンピュータへの侵入は完全に防げない(新しい攻撃手法は対策前に流通する)
 
 ## 実践
-CentOSではchrootを使うことでサンドボックス環境が構築できる
+###  サンドボック環境でbashを使えるようにする
 
-chrootはあるプロセスとその子プロセスのルートディレクトリを変更してコンピュータとサンドボックス環境を隔離する
+- サンドボックスとするディレクトリ「chroot_test」を作成
+```
+# mkdir -p /chroot_test/bin
+```
+- サンドボックス上で実行したいコマンドを同じ構成でサンドボックスにコピー
+- 今回はbashを使用したいため、rootにあるbashを新しいサンドボックスにコピーする
+```
+cp /bin/bash /chroot_test/bin
+```
+-  サンドボックス環境でbashを動かしてみる
+```
+# chroot /chroot_test /bin/bash
+chroot: failed to run command `/bin/bash': No such file or directory
+```
+※エラーが出ると思います
+- 「bash」コマンドを実行する上で、ライブラリが足りてません。
+- 必要なライブラリを調べるために `ldd` というコマンドを使います。
+```
+# ldd /bin/bash
+	linux-vdso.so.1 =>  (0x00007ffddfdd8000)
+	libtinfo.so.5 => /lib64/libtinfo.so.5 (0x00007ff5b79f4000)
+	libdl.so.2 => /lib64/libdl.so.2 (0x00007ff5b77f0000)
+	libc.so.6 => /lib64/libc.so.6 (0x00007ff5b745b000)
+	/lib64/ld-linux-x86-64.so.2 (0x00007ff5b7c1d000)
+```
+- ここで、本とファイル構成が違うことがわかります。（僕の場合はlibではなくlib64、そしてtlsがない）
+- 本通りにやってしまうと、コマンド実行時に以下のようなエラーが出ると思います
+```
+cp: cannot stat `libtinfo.so.5': No such file or directory
+cp: cannot stat `libdl.so.2': No such file or directory
+cp: cannot stat `libc.so.6': No such file or directory
+cp: cannot stat `ld-linux-x86-64.so.2': No such file or directory
+```
+- よく見ると本と僕の `/bin/bash` の出力結果が違うことがわかります。
+- サンドボックスを設定する時には自分のマシンの/bin/bashと同じ構成でサンドボックスにコピーする必要があります。
+- 以下のように変更してみましょう。
+```
+# mkdir -p /chroot_test/lib64 && \
+(cd /lib64; \
+cp libtinfo.so.5 libdl.so.2 libc.so.6 ld-linux-x86-64.so.2 /chroot_test/lib64)
+```
+これは、以下を行っているのと、同じことです。
+```
+# mkdir -p /chroot_test/lib64
+# cd /lib64;
+# cp libtinfo.so.5 /chroot_test/lib64
+# cp libdl.so.2 /chroot_test/lib64
+# cp libc.so.6 /chroot_test/lib64
+# cp ld-linux-x86-64.so.2 /chroot_test/lib64
+```
+※ コピーしているファイルが上記で `ldd` した時のファイルと同じだということがわかります
 
-### chrootによるサンドボックス環境の構築
-1. サンドボックスのルートディレクトリ及びサブディレクトリ(binなど)を作成する
-
-1. 実環境からサブディレクトリへ必要なディレクトリ及びファイルをコピーする
-
-1. サンドボックス環境下でコマンドを実行するには下記のようにchrootコマンドを実行する(ルートディレクトリの変更)
-
-<pre>
-chroot サンドボックス環境のルートディレクトリ コマンドへのパス
-</pre>
-
-コマンドが実行できなかった場合は、lddコマンドで必要なライブラリを確認してサンドボックス環境にコピーする
+これでもう一度実行してみましょう
+```
+# chroot /chroot_test /bin/bash
+bash-4.1# 
+```
+これでサンドボックス環境でbashが使えることを確認できます。
 
 # HACK#11 ProFTPDの認証にMySQLを利用
 ## 概要
