@@ -183,11 +183,13 @@ find / \( -perm -4000 -o -perm -2000 \) -type f -exec ls -la {} \;
 -rwsr-xr-x 1 root root 6717  2月 21 16:46 2017 /usr/share/testrm/hello
 (略)
 --------------------------------------------------------
+</pre>
 
 また、以下コマンドにより実行型バイナリファイルを検索することができる
 <pre>
 find / \( -perm -4000 -o -perm -2000 \) -type f -exec file -i {} \; | grep binary
 </pre>
+
 ※本には以下の通りに記述されているが、バイナリ型のファイルに対して「file」コマンドを打っても結果が何も帰ってこないため、検索できない。
 そのため、「file」コマンドにオプション「-i」を付けることで、バイナリ型ファイルの識別ができるようになる。
 「find / \( -perm -4000 -o -perm -2000 \) -type f -exec file {} \; | grep ELF」
