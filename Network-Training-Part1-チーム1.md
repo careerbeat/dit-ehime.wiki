@@ -42,17 +42,17 @@ net.ipv4.ip_forward = 1
 ルーティングを追加する。
 「route」または「netstat -nr」でルーティングテーブルを表示して追加されていることを確認する。
 ```
-route add -net 192.168.2.0 netmask 255.255.255.0 eth0
-netstat -nr
-route
+# route add -net 192.168.2.0 netmask 255.255.255.0 eth0
+# netstat -nr
+# route
 ```
 
 ##### HOST2の設定
 HOST1同様に設定を行う。
 ```
-route add -net 192.168.1.0 netmask 255.255.255.0 eth0
-netstat -nr
-route
+# route add -net 192.168.1.0 netmask 255.255.255.0 eth0
+# netstat -nr
+# route
 ```
 
 #### 1-3. 動作確認
@@ -60,13 +60,13 @@ route
 1. HOST1で「tcpdump」を実行して待機
 2. HOST3で以下を実行
 ```
-ping 192.168.1.100
+# ping 192.168.1.100
 ```
 3. HOST1側のコンソールに192.168.2.100からの通信内容が表示されることを確認
 4. HOST3で「tcpdump」を実行して待機
 5. HOST1で以下を実行
 ```
-ping 192.168.2.100
+# ping 192.168.2.100
 ```
 6. HOST3側のコンソールに192.168.1.100からの通信内容が表示されることを確認。
 7. 双方ともに表示が確認できれば通信成功。
