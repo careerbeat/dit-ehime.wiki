@@ -1,6 +1,7 @@
 # ０. PINGとは
-[参考URL (Figure35-01:ICMP ECHO)](http://www5e.biglobe.ne.jp/aji/3min/35.html)
+[参考URL (「Figure35-01:ICMP ECHO」が分かりやすい)](http://www5e.biglobe.ne.jp/aji/3min/35.html)
 
+---
 
 # １. デフォルトゲートウェイを追加する　〔HOST1〕
 [参考URL](http://d.hatena.ne.jp/eco31/20110221/1298260941)
@@ -10,6 +11,7 @@
 []# route add default gw 192.168.1.200
 []# route
 ```
+---
 
 # ２. IPフォワーディングを有効にする　〔HOST2〕
 
