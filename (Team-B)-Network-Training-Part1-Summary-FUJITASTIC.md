@@ -60,9 +60,6 @@ NAT は SNAT/DNAT に分類され、
 
 ### SNAT(NAPT))設定を追加
 ```
-// IPテーブルの初期化
-[]# iptables -F
-
 // SNAT設定を追加
 []# iptables -t nat -A POSTROUTING -o eth1 -s 192.168.1.0/24  -j MASQUERADE
 
