@@ -16,3 +16,29 @@
 実際はvm02を経由してセグメントBにいるvm03へ届いている（青線）
 
 ![](http://livedoor.blogimg.jp/raccoonts/imgs/a/a/aa3bda8b.jpg)
+
+## 実践
+
+### 事前確認
+#### 1. iptablesをクリア
+iptablesに余計な設定があると誤動作の原因になるため。
+
+- 「-F」オプションは指定したチェインを削除する
+ - チェインを指定しなかった場合は全てのルールを削除<br>
+<br>
+- 「-t」オプションはテーブルを指定する
+ - デフォルト(指定しない場合)は「filter」テーブルを指定<br>
+<br>
+```
+#iptables -F
+#iptables -F -t nat
+```
+
+#### 2. IPフォワードを有効化
+仮想マシン vm02 はパケットを転送する必要があるため。
+
+```
+# vi /etc/sysctl.conf
+# net.ipv4.ip_forward=0
+net.ipv4.ip_forward=1   ← 追加
+```
