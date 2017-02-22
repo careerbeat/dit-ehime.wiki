@@ -42,4 +42,4 @@
 
 ---
 ## まとめ
-誰かまとめてください。
+[Lady Maki's sister Team](https://github.com/careerbeat/dit-ehime/wiki/NetworkTraining-Part.2)
