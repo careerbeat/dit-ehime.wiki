@@ -43,3 +43,7 @@
 ---
 ## まとめ
 [Lady Maki's sister Team](https://github.com/careerbeat/dit-ehime/wiki/NetworkTraining-Part.2)
+
+---
+## 追加課題
+![](https://raw.githubusercontent.com/wiki/careerbeat/dit-ehime/images/fujinaka/20170223_01.png)
