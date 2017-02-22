@@ -17,10 +17,9 @@
 
 ![](http://livedoor.blogimg.jp/raccoonts/imgs/a/a/aa3bda8b.jpg)
 
-## 実践
+# 実行手順
 
-### 事前確認
-#### 1. iptablesをクリア
+## 1. iptablesをクリア
 iptablesに余計な設定があると誤動作の原因になるため。
 
 - 「-F」オプションは指定したチェインを削除する
@@ -30,11 +29,17 @@ iptablesに余計な設定があると誤動作の原因になるため。
  - デフォルト(指定しない場合)は「filter」テーブルを指定<br>
 <br>
 ```
-#iptables -F
-#iptables -F -t nat
+# iptables クリア
+iptables -F
+iptables -F -t nat
+# iptables 確認
+iptables -L
+iptables -L -t nat
+# iptables 保存
+service iptables save
 ```
 
-#### 2. IPフォワードを有効化
+## 2. IPフォワードを有効化
 仮想マシン vm02 はパケットを転送する必要があるため。
 
 ```
@@ -42,3 +47,87 @@ iptablesに余計な設定があると誤動作の原因になるため。
 # net.ipv4.ip_forward=0
 net.ipv4.ip_forward=1   ← 追加
 ```
+
+## 3. vm01にルーティング追加
+### 3-1. vm01から存在しないIP **192.168.100.3** 宛にping
+vm01とvm02の両方でtcpdump使い、パケットをキャプチャして確認
+
+- vm01
+
+```
+# ping 192.168.100.3
+```
+
+- vm02
+
+```
+# tcpdump -i any src host 192.168.100.1 -n
+```
+
+|仮想マシン|インターフェイス|
+|:---:|:---|
+|vm01|192.168.100.1|
+|存在しない|192.168.100.3|
+
+それぞれIPを見ると、同一セグメント内であることが分かるので、ゲートウェイなどは経由せず直接通信する。<br>
+直接通信するためには相手のMACアドレスを知る必要があるので、<br>
+ARPリクエストをブロードキャストへ送信しMACアドレスを探している様子が確認できる
+
+### 3-2. vm01にスタティックルーティングを追加
+存在しないIP 192.168.100.3 へのパケットを無理やりvm02へ送るように設定
+
+- vm01
+
+```
+# ip route add 192.168.100.3 via 192.168.100.2 dev eth0
+# ip route show
+```
+
+再度、vm01から **192.168.100.3** へpingを実行
+
+- vm01
+
+```
+# ping 192.168.100.3
+```
+
+- vm02
+
+```
+# tcpdump -i any src host 192.168.100.1 -n
+```
+
+# 実践
+
+## ステップ 1 : vm01にルーティング追加
+
+## ステップ3 : vm02にSNAT(NAPT)設定を追加
+
+```
+# iptables -t nat -A POSTROUTING -o eth0 -j MASQUERADE
+```
+
+-t nat は NAT のルールを指定するために必要なオプション。<br>
+チェインには POSTROUTING を指定<br>
+-o eth0 でパケットの出ていくインターフェイスを指定。<br>
+ターゲットには -j MASQURADE を指定。<br>
+IP マスカレードは、パケットが出ていくインターフェイスの IP アドレスを使用するため送信元の IP アドレスを指定する必要がない。<br>
+しかし、外部インターフェイスに固定 IP アドレスが割り振られている場合は、送信元 NAT を使用して以下のように指定してもよい。
+
+```
+# iptables -t nat -A POSTROUTING -o eth0 -j SNAT --to-source 192.168.0.3
+```
+
+ターゲットの -j SNAT は送信元 NAT の指定。 --to-source オプションでインターフェイスカードに割り振られている IP アドレスを指定する。
+
+### 課題では・・・。
+
+```
+# iptables -t nat -A POSTROUTING -o eth1 -s 192.168.100.0/24  -j MASQUERADE
+```
+
+-o eth1 でパケットの出ていくインターフェイスを指定<br>
+-s 192.168.100.0/24で送信元のIPアドレスを指定<br>
+-j MASQUERADE 複数のパケットが1つの外部アドレスを共有
+
+試しに別のipアドレス192.168.0.4をvm1からvm2に送るように設定し、pingを送ったら、無事にpingが返ってくることが確認できた。
