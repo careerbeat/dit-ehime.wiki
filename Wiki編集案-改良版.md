@@ -11,8 +11,9 @@
 1. 新しい項目が増えるとページが増えていくため、サイトマップの管理が面倒<br>
 
 ### 履歴:
-1.　[案①](https://github.com/careerbeat/dit-ehime/wiki/Wiki%E7%B7%A8%E9%9B%86%E6%A1%88%E2%91%A0)
-2.　[案②](https://github.com/careerbeat/dit-ehime/wiki/Wiki%E7%B7%A8%E9%9B%86%E6%A1%88%E2%91%A1)
+1.[案①](https://github.com/careerbeat/dit-ehime/wiki/Wiki%E7%B7%A8%E9%9B%86%E6%A1%88%E2%91%A0)
+
+2.[案②](https://github.com/careerbeat/dit-ehime/wiki/Wiki%E7%B7%A8%E9%9B%86%E6%A1%88%E2%91%A1)
 
 ---
 
