@@ -36,7 +36,7 @@
 ## <a name="2">2.ハードウェア関連</a>
 ### 2-1. CPU関連
 
-### 2-2. HDD関連
+### 2-2. [HDD関連](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%84%E3%83%AA%E3%83%BC(%E5%AD%90)%E7%94%A8%E3%83%9A%E3%83%BC%E3%82%B8-%E6%94%B9%E8%89%AF%E7%89%882)
 
 ###
 
