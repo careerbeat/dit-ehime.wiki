@@ -1046,9 +1046,9 @@ export LD_PRELOAD=libsafe.so.2
 ## 実践
 
 1. busyboxをダウンロード
-1. 「busybox-1.4.1.tar.bz2」を解凍
-1. 「busybox-1.4.1.tar」を展開
-1. 「busybox-1.4.1」のフォルダーに移動
+2. 「busybox-1.4.1.tar.bz2」を解凍
+3. 「busybox-1.4.1.tar」を展開
+4. 「busybox-1.4.1」のフォルダーに移動
 ```
 # cd ~
 # wget https://busybox.net/downloads/busybox-1.4.1.tar.bz2
@@ -1057,31 +1057,39 @@ export LD_PRELOAD=libsafe.so.2
 # cd busybox-1.4.1
 ```
 
-1. make menuconfigでメニュー画面からBusyBoxの設定を行える
-
+5. make menuconfigでメニュー画面からBusyBoxの設定を行える
  > デフォルトで良い場合はしなくてよい
-
  > デフォルトのコマンドはhalt, mesg, poweroff, reboot, start-top-deamon, tr, watchdogの7つ
-
  > 今回は
-
  > 「Coreutils」からls,cat
-
  > 「Process Utilities」からps,top
 
- > を選択
+を選択
 
-1. "make"でコンパイルする
-
-1. "make CONFIG_PREFIX=ディレクトリ install"で指定したディレクトリにBusyBoxをインストールする
-
-1. "make install"カレントディレクトリ上の「_install」ディレクトリにBusyBoxをインストールする
-
-1. "busybox ls"でbusyboxのlsコマンドを実行する
-
-1. "rm /bin/ls"で「/bin/ls」を削除し、コマンドを使えないようにする
-
-1. "busybox ls"を実行すると、lsコマンドが削除されても「busybox」のlsコマンドが実行できる
+6. コンパイルする
+```
+$ make
+```
+7. 指定したディレクトリにBusyBoxをインストールする
+```
+$ make CONFIG_PREFIX=ディレクトリ install
+```
+8. カレントディレクトリ上の「_install」ディレクトリにBusyBoxをインストールする
+```
+$ make install
+```
+9. busyboxのlsコマンドを実行する
+```
+$ busybox ls
+```
+10. 「/bin/ls」を削除し、コマンドを使えないようにする
+```
+$ rm /bin/ls
+```
+11. lsコマンドが削除されても「busybox」のlsコマンドが実行できることを確認
+```
+$ busybox ls
+```
 
 # HACK#14 Systraceによるシステムコールの制限
 ## 概要
