@@ -73,23 +73,30 @@ routeコマンドを実行して、
 # 実行手順(サーバ ⇒ クライアント)
 
 ## <font color="#FF0000">①httpの待ち受けポートの変更</font>
-`example2# vim /etc/httpd/conf/httpd.conf`<br>
+`example2# vim /etc/httpd/conf/httpd.conf`
+
 HTTPの待ち受けポートを80から8080に変更する<br>
 `Listen 8080`
 
 ## <font color="#FF0000">②httpdの再起動</font>
 `example2# service httpd restart`
 
-## <font color="#00FF00">②NATルータのiptablesを設定
+## <font color="#00FF00">③NATルータのiptablesを設定
 サーバから80ポートで接続した場合に、<br>
 8080接続にNATルータが変換できるようにする
 
 `example# iptables -t nat -A PREROUTING -s 0.0.0.0/0.0.0.0 -d 192.168.1.0/24 -p tcp --dport 80 -j DNAT --to 192.168.1.2:8080`
 `example# iptables -t nat -A POSTROUTING -s 0.0.0.0/0.0.0.0 -d 192.168.1.0/24 -j MASQUERADE`<br>
 
-## <font color="#00FF00">③iptablesの設定を反映</font>
+## <font color="#00FF00">④iptablesの設定を反映</font>
 `example# service iptables save`
 
 ※一時的に設定を変更する場合には必要ではない
 
-## <font color="#0000FF">クライアントへのアクセス</font>
+## <font color="#0000FF">⑤クライアントへのアクセス</font>
+
+`example2# wget http://192.168.1.2/index.html`
+
+※サーバのブラウザから<br>
+"http://192.168.1.2/index.html"<br>
+アクセスして確認すると良い
