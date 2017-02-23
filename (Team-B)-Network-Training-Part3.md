@@ -1,8 +1,9 @@
-#トレーニングの内容
+##トレーニングの内容
 
 下記のネットワーク構成でクライアントからWebサーバへNATして繋げてみよう
 
-ネットワークの構成
+##ネットワークの構成
+![masquerade_verification_environment2](https://cloud.githubusercontent.com/assets/25141356/23239587/7fe4eeec-f9ab-11e6-9571-7ef2f1c5d183.jpg)
 
 |ホスト名|NIC|IPアドレス|
 |---|---|---|
@@ -10,9 +11,9 @@
 |example.local|eth1|192.168.1.1|
 ||eth0|192.168.0.30|
 |web.local|eth0|192.168.0.45|
-進め方について
 
-２人１組のチームで協力して課題解決を行ってください。
+##進め方について
+２人１組のチームで協力して課題解決を行ってください。<br>
 [URL](http://www.kurobuti.com/blog/?p=5112)の内容にそって実施してください
 NATルーターでMASQUERADE設定
 NATの設定を確認
