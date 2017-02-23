@@ -680,6 +680,7 @@ dojo    dojo.local=(sfs)       /usr/bin/yum,/sbin/shutdown
 - 不要なポートが開いているとそこから攻撃者が侵入を試みようとしてしまうため
 
 ## 実践
+### 確認方法
 ### リスン状態のポートとそれを利用しているプロセスの一覧を表示
 ```
 # netstat -luntp
@@ -804,6 +805,8 @@ SSHトンネルを使用した通信だとTCPの6000番ポートが必要なく�
 startx -- -nolisten tcp
 </pre>
 
+### 確認方法
+
 # HACK#10 サンドボックスによる実行環境の制限
 ## 概要
 - サービスをサンドボックス環境上で動作させることで、そのサービスが侵入を受けた場合にシステム全体へ影響が及ぶことを防ぐ
@@ -825,7 +828,7 @@ chrootによるサンドボックス環境の構築
 chroot サンドボックス環境のルートディレクトリ コマンドへのパス
 コマンドが実行できなかった場合は、lddコマンドで必要なライブラリを確認してサンドボックス環境にコピーする
 
-###  サンドボック環境でbashを使えるようにする
+### 確認方法(サンドボック環境でbashを使えるようにする)
 
 - サンドボックスとするディレクトリ「chroot_test」を作成
 ```
@@ -1044,31 +1047,38 @@ $ /usr/local/sbin/proftpd
 - IBM社が開発したバッファーオーバーフロー攻撃に対策するため、コンパイラに適用するパッチのこと
 - それが適用されコンパイラでコンパイルすることでバッファーオーバーフロー攻撃に強いコードが生成される
 
-###「LibSafe」とは？
+### 「LibSafe」とは？
 - 基本的なライブラリに，バッファーオーバーフローを抑制する機能を加える共有ライブラリのこと
 - 実行時にバッファーオーバーフロー攻撃の可能性がある関数を安全なものに置き換える
 
+### 確認方法
 ### 「ProPolice」でバッファオーバーフローを検出する
 
 1. gccにProPoliceのパッチを適用する
 
 1. コンパイルする
 
- > ex）gcc -fstack-ptotector -o sample sample.c
+<pre>
+ex）gcc -fstack-ptotector -o sample sample.c
+</pre>
 
 * ProPoliceが適用されている場合
 
  * バッファオーバーフローが検出されるとsyslogに以下のように記録される
 
- > ex）
+<pre>
+ex）
 
- > sample: stack overflow in function main
+sample: stack overflow in function main
 
- > /kernel: pid xxxxx (sample), uid xxxx: exited on signal 6 (core dumped) 
+/kernel: pid xxxxx (sample), uid xxxx: exited on signal 6 (core dumped) 
+</pre>
 
 * ProPoliceが適用されていない場合、下記のようなエラーが表示される
 
- > cc1: error: unrecognized command line option "-fstack-ptotector"
+<pre>
+cc1: error: unrecognized command line option "-fstack-ptotector"
+</pre>
 
 ※ProPoliceのパッチを提供しているサイトが見つかっていない（2017/02/20現在）
 
@@ -1110,6 +1120,8 @@ export LD_PRELOAD=libsafe.so.2
 - コマンドバイナリは悪意を持ったユーザーによって改ざんされる可能性がある
 
 ## 実践
+
+### 確認方法
 
 1. busyboxをダウンロード
 2. 「busybox-1.4.1.tar.bz2」を解凍
@@ -1214,9 +1226,6 @@ auth → account → password → session の順でユーザー認証を行う
 
 # HACK#17 SCPとSFTPのユーザーを制限する
 ## 概要
-
-## 実践
-
 ###  ファイル転送
 - ファイル転送を行いたい時には、FTPを使うと良いと言われます。ただし、FTPはセキュリティー上脆弱性だらけで、転送するファイルの内容、ユーザー名、パスワード等、暗号化されずに転送されています。ファイル転送を行なう上で、様々な手段がありますが、主に使われているものを下記のテーブルで比較しました。
 
@@ -1231,6 +1240,8 @@ auth → account → password → session の順でユーザー認証を行う
 - rsshはOpenSSHを用いった、機能をscpとsftpに限定したシェルです。
 - 現在はrdist, rsync, と cvsも利用可能です。
 - シェル権限を付与せず、scpのみを利用可能にし、ファイルのコピー等を行わせたい場合、rsshが便利です。
+
+## 実践
 
 ### 確認方法
 1. rsshをインストール
