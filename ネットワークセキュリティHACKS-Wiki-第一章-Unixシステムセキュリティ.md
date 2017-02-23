@@ -1231,7 +1231,7 @@ auth → account → password → session の順でユーザー認証を行う
 - rsshはOpenSSHを用いった、機能をscpとsftpに限定したシェルです。
 - 現在はrdist, rsync, と cvsも利用可能です。
 - シェル権限を付与せず、scpのみを利用可能にし、ファイルのコピー等を行わせたい場合、rsshが便利です。
-- 
+
 ### 確認方法
 1. rsshをインストール
 ```
