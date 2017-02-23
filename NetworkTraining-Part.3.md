@@ -19,6 +19,11 @@ example2からNATルーターを中継してWebサーバへ接続
 ![masquerade_verification_environment2](https://cloud.githubusercontent.com/assets/25141356/23239587/7fe4eeec-f9ab-11e6-9571-7ef2f1c5d183.jpg)
 
 # 実行手順(クライアント ⇒ サーバ)
+
+実行手順はNetworkTraining Part.2の知識でカバーできます。<br>
+そのため用語の解説等については<br>
+[NetworkTraining Part.2 まとめ](https://github.com/careerbeat/dit-ehime/wiki/NetworkTraining-Part.2)を参考にしてください。
+
 ## <font color="#00FF00">①NATルーターでMASQUERADE設定</font>
 `example# iptables -t nat -A POSTROUTING -s 192.168.1.0/24 -d 192.168.0.0/24 -j MASQUERADE`
 
@@ -41,7 +46,6 @@ example2からNATルーターを中継してWebサーバへ接続
 ### net.ipv4.ip_forwardのパラメータを1に変更する
 `net.ipv4.ip_forward = 1`<br>
 初期の状態ではパラメータが0になっている
-
 
 ### sysctl.confの設定を反映する
 `example# sysctl -p`
