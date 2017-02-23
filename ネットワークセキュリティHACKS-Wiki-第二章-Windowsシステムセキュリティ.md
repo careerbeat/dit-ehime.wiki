@@ -148,7 +148,7 @@ Autorunsは自動起動されるプログラムの一覧が取得でき、フィ
 
 ### 確認方法
 下記サイトより「Autoruns」をダウンロードします
-https://technet.microsoft.com/ja-jp/sysinternals/bb963902.aspx
+- https://technet.microsoft.com/ja-jp/sysinternals/bb963902.aspx
 
 ダウンロードしたファイルを解凍し、32bitなら「Autoruns.exe」、64bitなら「Autoruns64.exe」を起動します
 ※本では「autorunsc.exe」を実行すると記載されていますが、それはコマンドラインで行うためのexeファイルなので、間違えないようにしましょう。
