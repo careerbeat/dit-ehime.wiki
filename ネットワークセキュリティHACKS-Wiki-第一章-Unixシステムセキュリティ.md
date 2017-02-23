@@ -229,12 +229,12 @@ find / -type d ( -perm -g+w -o -perm -o+w ) -not -perm -a+t -exec ls -lad {} \;
 
 root権限になり、「/usr/share/」内で以下コマンドを実行する
 <pre>
-mkdir stickytest
-chmod 777 stickytest
-cd stickytest
-touch test1
-touch test2
-chmod 777 test*
+# mkdir stickytest
+# chmod 777 stickytest
+# cd stickytest
+# touch test1
+# touch test2
+# chmod 777 test*
 </pre>
 
 これでstickyビットをテストするための環境が整いました。
