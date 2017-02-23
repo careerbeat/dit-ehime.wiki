@@ -13,13 +13,13 @@
 |web.local|eth0|192.168.0.45|
 
 ## 進め方について
-２人１組のチームで協力して課題解決を行ってください。<br>
-[URL](http://www.kurobuti.com/blog/?p=5112)の内容にそって実施してください
-NATルーターでMASQUERADE設定
-NATの設定を確認
-IP転送の許可
-クライアントからWebサーバへアクセスし動作確認
-タイムスケジュール（仮）
++ ２人１組のチームで協力して課題解決を行ってください。
++ [URL](http://www.kurobuti.com/blog/?p=5112)の内容にそって実施してください
++ NATルーターでMASQUERADE設定
++ NATの設定を確認
++ IP転送の許可
++ クライアントからWebサーバへアクセスし動作確認
++ タイムスケジュール（仮）
 
 |時間|内容|
 |---|---|
@@ -30,10 +30,10 @@ IP転送の許可
 
 ## 環境の準備（インポート）
 
-\DOJO011\share\fujinaka\Network-Training-Part3
-example2.ova
-example.ova
-web.ova
++ \DOJO011\share\fujinaka\Network-Training-Part3
+ + example2.ova
+ + example.ova
+ + web.ova
 
 ## まとめ
 [Lady Maki Sister](https://github.com/careerbeat/dit-ehime/wiki/NetworkTraining-Part.3)
