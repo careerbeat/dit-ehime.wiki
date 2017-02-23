@@ -50,11 +50,15 @@ example2からNATルーターを中継してWebサーバへ接続
 `example2# route add default gw 192.168.1.1`
 
 routeコマンドを実行して、
-ルーティングテーブル内にdefaultがあれば成功
+ルーティングテーブル内にdefaultがあれば成功<br>
 `example2# route `
 
 ## <font color="#0000FF">⑥サーバのルーティングテーブルに経路を追加</font>
 `web# route add default gw 192.168.0.30`
+
+routeコマンドを実行して、
+ルーティングテーブル内にdefaultがあれば成功<br>
+`web# route `
 
 ## <font color="#0000FF">⑦Webサーバの立ち上げ</font>
 `web# service httpd start`
