@@ -12,8 +12,8 @@
 ## 実習の概要
 example2からNATルーターを中継してWebサーバへ接続
 
-クライアント:example2
-NATルータ:example
+クライアント:example2<br>
+NATルータ:example<br>
 サーバ:web
 
 
