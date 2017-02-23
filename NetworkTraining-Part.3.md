@@ -26,7 +26,7 @@ NATルータ:example<br>
 ## ②iptablesの設定を反映
 `# service iptables save`
 
-一時的に設定を変更する場合には必要ではない
+※一時的に設定を変更する場合には必要ではない
 
 ## ③NATの設定を確認
 `# iptables -t nat -nL -v`
@@ -35,7 +35,6 @@ NATルータ:example<br>
 
 `pkts bytes target     prot opt in     out     source               destination`<br>
 `    1    60 MASQUERADE  all  --  *      *       192.168.1.0/24       192.168.0.0/24`
- 
 
 ## ④IP転送の許可
 `# vim /etc/sysctl.conf`
@@ -47,7 +46,6 @@ NATルータ:example<br>
 
 ### sysctl.confの設定を反映する
 `# sysctl -p`
-
 
 ## ⑤クライアントとサーバのルーティングテーブルに経路を追加
 クライアント<br>
@@ -61,6 +59,10 @@ NATルータ:example<br>
 
 ## ⑦Webサーバーへのアクセス
 `# wget http://192.168.0.45/index.html`
+
+※クライアントのブラウザから<br>
+"http://192.168.0.45/index.html"<br>
+アクセスして確認すると良い
 
 # 実行手順(サーバ ⇒ クライアント)
 
