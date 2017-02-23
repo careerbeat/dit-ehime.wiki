@@ -37,4 +37,4 @@
  + web.ova
 
 ## まとめ
-[Lady Maki Sister](https://github.com/careerbeat/dit-ehime/wiki/NetworkTraining-Part.3)
+[Lady Maki's sister Team](https://github.com/careerbeat/dit-ehime/wiki/NetworkTraining-Part.3)
