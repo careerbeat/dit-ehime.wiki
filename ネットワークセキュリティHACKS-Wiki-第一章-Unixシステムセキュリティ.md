@@ -1177,14 +1177,136 @@ $ busybox ls
 - 通常のUNIX認証ではログインユーザーの権限を制限する方法が限られており、柔軟に設定できない
 
 ## 実践
+PAMでは各種ログイン制限の方法をモジュールで提供している
 
+PAMの設定は/etc/pam.d/下の設定ファイルに記述して行う
+
+### PAMのタイプ
+PAMにはモジュールの利用方法を指定するいくつかのタイプがある
+
+| タイプ名 | 説明 |
+| --- | --- |
+| auth | 認証の許可、認証の方法などに関するモジュール |
+| account | アカウントの有効期間や有効性などに関するモジュール |
+| password | パスワードの設定、確認などに関するモジュール |
+| session | ユーザーセッションの設定、管理などに関するモジュール |
+
+auth → account → password → session の順でユーザー認証を行う
+
+### PAMの制御フラグ
+各モジュールが「失敗」「成功」した場合の処理の指定を行う
+
+| 制御フラグ | 説明 |
+| --- | --- |
+| required | このモジュールが成功しないと全体は失敗<br>失敗しても後の参照は行う |
+| requisite | このモジュールが成功しないと全体は失敗<br>失敗したときは後の参照を行わない |
+| sufficient | 他のモジュールが成功してこのモジュールも成功すると、以降のモジュールは参照せず認証される |
+| optional | 他に参照すべきモジュールがない場合だけ、成功すると認証される<br>その他のモジュールがある場合は無視される |
+
+### PAMの設定
+/etc/pam.d下の該当するサービス設定ファイルに、「PAMのタイプ」と「制御フラグ」を用いて下記のように記述する
+
+<pre>
+タイプ 制御フラグ モジュール
+</pre>
+
+タイプや制御フラグの特徴によって正しい順番で記述しないと、意図したログイン制限ができないので注意が必要
 
 # HACK#17 SCPとSFTPのユーザーを制限する
 ## 概要
-- SCPやSFTPを用いてFTPサーバーを立ち上げずにファイル転送サービスを提供する
-- FTPはすべての通信内容を暗号化せずに転送するなどのセキュリティ上の脆弱性がある
 
 ## 実践
+
+###  ファイル転送
+- ファイル転送を行いたい時には、FTPを使うと良いと言われます。ただし、FTPはセキュリティー上脆弱性だらけで、転送するファイルの内容、ユーザー名、パスワード等、暗号化されずに転送されています。ファイル転送を行なう上で、様々な手段がありますが、主に使われているものを下記のテーブルで比較しました。
+
+| プロトコール名 | 説明 |
+|---|---|
+| FTP | - 転送されるデータを一切暗号化しない |
+| SCP | - インタラクティブ性のないコマンドラインのツールで</br>-（FTPのようなGUIもなく、コマンドを叩いて実行、ファイル転送するという機能しかない）<br>- スクリプトやcronなど、属人的ではないファイル転送を行なう時に有効 |
+| SFTP | - FTP/Sとは異なる。FTP/SはFTPをセキュアなチャンネルを通して転送する手段 <br>- SFTPはSSHの拡張機能として、転送する前に全てのデータが暗号化されているのが特徴 <br>- 一般的なネットワークセキュリティーリスクから効率的に制御する役割を果たす<br>- GUIも存在する |
+| FTPS | FTPS (FTP-SSL) は暗号化に TSL/SSL を使用している <br> コントロールセッションんはかならず暗号化されているが、データセッションはそうとも限らない。なぜなら、普段の操作中（ログイン情報など）は常に暗号化されている必要がある <br> が、データ転送を行なう際に、事前に暗号化されているファイルを転送する場合もある。その場合、転送時に再度暗号化すると不要なオーバーヘッド（負荷）がかかる |
+
+###  rssh
+- rsshはOpenSSHを用いった、機能をscpとsftpに限定したシェルです。
+- 現在はrdist, rsync, と cvsも利用可能です。
+- シェル権限を付与せず、scpのみを利用可能にし、ファイルのコピー等を行わせたい場合、rsshが便利です。
+- 
+### 確認方法
+1. rsshをインストール
+```
+# yum -y install rssh
+...
+No package rssh available.
+```
+※上記エラーが出た場合は[EPELリポジトリを追加](http://qiita.com/muniere/items/6c4923a070cbbd824f39)を試してから再度実行してみてください
+```
+# yum -y install yum-priorities
+# vi /etc/yum.repos.d/CentOS-Base.repo
+```
+- サイトの通りに `CentOS-Base.repo` を編集
+- サイトの続きを実行・・・
+```
+# cd ~
+# wget http://ftp-srv2.kddilabs.jp/Linux/distributions/fedora/epel/6/x86_64/epel-release-6-8.noarch.rpm
+# rpm -ivh epel-release-6-8.noarch.rpm
+# vi /etc/yum.repos.d/epel.repo
+```
+- サイト通りに `epel.repo` を編集
+- rsshを再インストール
+```
+# yum install rssh --enablerepo=epel
+```
+
+#### rsshの設定
+
+- 参考URL: http://qiita.com/bsdhack/items/8459b4a5b8aebdb95d5b
+
+1. rssh.confを以下のように編集する
+
+```
+# vi /etc/rssh.conf
+```
+
+```
+allowscp       (←コメントアウト scpを許可) 
+allowsftp      (←コメントアウト sftpを許可)
+
+chrootpath = /path/to/chroot    (←修正 chrootの設定)
+```
+
+2. chrootの構築
+
+```
+# sh /usr/share/doc/rssh-2.3.4/mkchroot.sh /path/to/chroot
+```
+
+3．以下コマンドでchroot環境に「/dev/null」を作る
+
+```
+# mknod /path/to/chroot/dev/null c 1 3
+# chmod 666 /path/to/chroot/dev/null
+```
+
+上のchroot環境を構築するコマンドでコピーしきれなかったライブラリをコピー
+
+```
+# cp /lib64/ld-linux-x86-64.so.2 /path/to/chroot/lib64
+# cp -p /lib64/libnss_files.so.2 /path/to/chroot/lib64
+```
+
+ログインシェルを変更して、試してみる
+
+```
+# chsh -s /usr/bin/rssh root
+# sftp root@localhost
+Connecting to localhost...
+root@localhost's password:
+sftp> ls
+dev    etc    lib64  usr
+```
+
+このように、chroot環境下でログインされている
 
 # HACK#18 ワンタイムパスワードによる認証を行う
 ## 概要
@@ -1192,6 +1314,116 @@ $ busybox ls
 - サーバーへのアクセスに信用できないコンピュータからのアクセスを全て遮断するのは不可能
 
 ## 実践
+テキストでは、FreeBSDでOPIEを用いる方法及びOpenBSDでS/Keyを用いる方法が記載されているが、ここではCentOS上で利用可能なGoogle Authenticatorを用いる方法を紹介する
+
+### Google Authenticatorとは
+- OATH(Initiative for Open Authentication)に対応している<br>※OATHはオープンソースの認証技術である
+- LinuxのPAMに対応しており、HACK#16のように設定ができる
+
+### 確認方法
+「Google Authenticator」を使うための準備を行います。
+
+<pre>
+# yum -y install mercurial pam-devel (必要なパッケージのインストール)
+# yum -y groupinstall "Development Tools" (開発ツールのインストール)
+# cd /usr/local/src (Google Authenticatorのgitレポジトリの置き場所)
+# git clone https://github.com/google/google-authenticator-libpam.git (Google Authenticatorのgitのクローン)
+# cd google-authenticator-libpam (クローンしたディレクトリへ移動)
+# ./bootstrap.sh (環境設定)
+# ./configure (環境設定)
+# make dist (Google Authenticatorのrpmパッケージを生成)
+# mkdir -p ~/rpmbuild/SOURCES/ (rpmbuildを実行するためのディレクトリを作成)
+# cp google-authenticator-1.03.tar.gz ~/rpmbuild/SOURCES/ (rpmパッケージを作成したディレクトリにコピー)
+# rpmbuild -ba contrib/rpm.spec (rpmファイルの作成)
+# rpm -Uvh ~/rpmbuild/RPMS/x86_64/google-authenticator-X.XX-1.el7.centos.x86_64.rpm (作成したrpmファイルをインストール)
+# rpm -ql google-authenticator (インストールした内容の確認)
+/lib64/security/pam_google_authenticator.so
+/usr/bin/google-authenticator
+/usr/share/doc/google-authenticator/FILEFORMAT
+/usr/share/doc/google-authenticator/README.md
+/usr/share/doc/google-authenticator/totp.html
+</pre>
+
+これで「Google Authenticator」を実行するための準備が整いました。
+
+実行をする前に、ワンタイムパスワードを受信するためのアプリ「Google Autenticator」をスマホにインストールしておきましょう。
+
+そして、以下のコマンドを実行すると「Google Authenticator」のセットアップが行われます。
+
+途中、何度か聞かれる(y/n)については全て(y)でOKです。
+
+<pre>
+# google-authenticator
+Do you want authentication tokens to be time-based (y/n) y
+Warning: pasting the following URL into your browser exposes the OTP secret to Google:
+  https://www.google.com/chart?chs=200x200&chld=M|0&cht=qr&chl=otpauth://totp/root@localhost.localdomain%3Fsecret%3D5VAAPZ7SEA4WIXTC5RAA3PKXHA%26issuer%3Dlocalhost.localdomain
+Failed to use libqrencode to show QR code visually for scanning.
+Consider typing the OTP secret into your app manually.
+Your new secret key is: 5VAAPZ7SEA4WIXTC5RAA3PKXHA
+Your verification code is 286963
+Your emergency scratch codes are:
+  22921581
+  21238297
+  30949500
+  83210465
+  34601615
+
+Do you want me to update your "/root/.google_authenticator" file? (y/n) y
+
+Do you want to disallow multiple uses of the same authentication
+token? This restricts you to one login about every 30s, but it increases
+your chances to notice or even prevent man-in-the-middle attacks (y/n) y
+
+By default, a new token is generated every 30 seconds by the mobile app.
+In order to compensate for possible time-skew between the client and the server,
+we allow an extra token before and after the current time. This allows for a
+time skew of up to 30 seconds between authentication server and client. If you
+experience problems with poor time synchronization, you can increase the window
+from its default size of 3 permitted codes (one previous code, the current
+code, the next code) to 17 permitted codes (the 8 previous codes, the current
+code, and the 8 next codes). This will permit for a time skew of up to 4 minutes
+between client and server.
+Do you want to do so? (y/n) y
+
+If the computer that you are logging into isn't hardened against brute-force
+login attempts, you can enable rate-limiting for the authentication module.
+By default, this limits attackers to no more than 3 login attempts every 30s.
+Do you want to enable rate-limiting? (y/n) y
+</pre>
+
+これでワンタイムパスワードが生成されるようになりました。これを閲覧するには一番最初の(y/n)に答えたあとに標準出力されるURLにアクセスするとQRコードが表示されるので、アプリで読み取ります。
+
+それにより、アプリの方でワンタイムパスワードを確認することができるようになります。
+
+あとは、この「Google Authenticator」を適用させる必要があります。
+
+今回はsshで試してみましょう。
+
+<pre>
+# vi /etc/ssh/sshd_config
+ChallengeResponseAuthentication yes (ワンタイムパスワード認証を有効にする)
+# vi /etc/pam.d/sshd
+#%PAM-1.0
+auth       required     pam_sepermit.so
+auth       required     pam_google_authenticator.so (←追加)
+auth       include      password-auth
+account    required     pam_nologin.so
+(以下略)
+# /etc/init.d/sshd restart
+</pre>
+
+これにより、sshをするときにワンタイムパスワードを求められるようになります。
+
+<pre>
+# ssh localhost
+Verification code: (←ワンタイムパスワードを入力)
+Password:  (←Unixのパスワードを入力)
+Last login: Wed Feb 22 18:04:02 2017 from localhost
+</pre>
+
+上記のようになれば設定は完了です。
+
+これを活用して、公開鍵暗号方式を適用できていないコンピュータとの通信をより安全なものになるようにしましょう。
 
 # HACK#19 制限シェルの利用
 ## 概要
@@ -1200,17 +1432,214 @@ $ busybox ls
 - サンドボックス環境でもユーザーの権限を制限できるが、ユーザごとにサンドボックス環境を構築しなければならない
 
 ## 実践
+### bashの制限シェル
+- 「bash -r」コマンドで制限シェルに切り替えることができる(CentOS6.8ではbashの-rオプションがなくなっているもよう)
+- アクセスできるディレクトリが制限されることで、安易にコマンドを実行できなくできる
+- コマンドを実行するためにはコマンド実体へのパスのシンボリックリンクを作成しておかなければならない
+
+### cshの制限シェル
+- 「ksh -r」コマンドで制限シェルに切り替えることができる
+- 環境変数PATHにコマンド実体へのパスが登録されているとコマンドの実行が可能である
+- bashの制限シェルと同じく、コマンド実体へのパスのシンボリックリンクを作成することでも実行可能になる
+
+上記2例のような制限シェルをログインシェルとして指定しておくことで、ユーザーに対して強力な制限をかけることができる
+
+### 確認方法
+[bashの制限シェル]
+
+「bash -r」コマンドは使えなかったので、bashへのシンボリックリンクを作成して制限シェルを実現する
+
+<pre>
+ln -s /bin/bash /opt/rbash
+</pre>
+
+制限シェル「rbash」をログインシェルとして適用するユーザーを作成する
+
+<pre>
+useradd user1 -s /opt/rbash(-sオプションはログインシェルの指定)
+passwd user1
+mkdir /home/user1/bin(実行を許すコマンドの実体へのシンボリックリンクの格納場所)
+</pre>
+
+環境変数PATHを変更してコマンドの実体へのパスを通さない
+
+<pre>
+vi /home/user1/.bash_profile
+→ PATH=$HOME/bin
+</pre>
+
+上記の設定後、user1としてログインしてコマンドを実行すると下記のようになる
+
+<pre>
+[user1@dojo ~]$ cd ..
+-rbash: cd: restricted　(コマンド実行の拒否)
+[user1@dojo ~]$ ls
+-rbash: ls: コマンドが見つかりません (コマンドが見つからない)
+</pre>
+
+lsコマンドの実体へのシンボリックリンクを作成する
+
+<pre>
+ln -s /bin/ls /home/user1/bin/ls
+</pre>
+
+もう一度user1としてログインしてコマンドを実行すると下記のようになる
+
+<pre>
+[user1@dojo ~]$ ls
+bin　(コマンドを実行した結果が表示される)
+</pre>
+
+[kshの制限シェル]
+まず、CentOSにはデフォルトでkshがインストールされていないのでインストールする
+
+<pre>
+yum install -y ksh
+</pre>
+
+「ksh -r」コマンドでkshの制限シェルに切り替えるてコマンドを実行すると上で示したbashの制限シェルと同じ結果になる
+
+- 環境変数PATHにコマンドの実体へのPATHが登録されていない場合は実行できない
+- コマンドの実体へのシンボリックリンクを作成するとコマンドがじっこうできるようになる
+
+ここで示した方法ではbashの制限シェルもkshの制限シェルの仕組みと同じになる
 
 # HACK#20 ユーザーやグループへのリソース制限
 ## 概要
 - ユーザーやグループへのリソース割り当てを適切に行って、システムの性能が過度に低下するのを防ぐ
-- 悪意の有無に関わらず、メモリやCPU時間などのリソースをまったく気にせずに使っていると、システムの性能が過度に低下
+- 悪意の有無に関わらず、メモリやCPU時間などのリソースをまったく気にせずに使っていると、リソースが専有されてシステムの性能が過度に低下することがある
 
 ## 実践
+リソース制限は、PAMモジュールの1つであるpam_limitsを利用する
+
+pam_limitsはPAMシステムがインストール済みだと初期設定がほぼ完了している
+
+なので/etc/security/limits.confに下記の形式でユーザーやグループごとの設定を記述していけば良い
+
+<pre>
+ユーザー名orグループ名 制限の方式 リソース 値
+</pre>
+
+| 制限の方式 | 説明 |
+| --- | --- |
+| soft | 制限の上限値を一般ユーザーが変更できる |
+| hard | 制限の上限値はrootユーザーしか変更できない |
+
+| リソース | 説明 |
+| --- | --- |
+| nofile | オープンできる最大ファイル数 |
+| noproc | 最大プロセス数 |
+| fsize | 最大ファイルサイズ |
+| as | 最大メモリ空間サイズ |
+※一部
+
+上限値が変更可能な場合、下記コマンドで上限値を変更できる
+
+<pre>
+ulimit -n 上限値
+</pre>
+
+また、設定中の上限値は「ulimit -a」コマンドで確認できる
+
+### 確認方法
+まず試しに開けるファイル数を0にしてみましょう。
+
+<pre>
+# vi /etc/security/limits.conf
+dojo             soft    nofile          0
+</pre>
+
+そして、dojoにログインしてみます
+<pre>
+# su dojo
+could not open session
+</pre>
+
+上記のようなメッセージが表示され、ログインできなくなっています。
+
+これは単純にログインするためのファイルを開くことができなくなっていることが原因です。これで開けるファイル数の制限がけられていることが確認できました。
+
+あとは、制限の方式について確認してみましょう。
+
+<pre> 
+# vi /etc/security/limits.conf
+dojo             hard    nofile          1000
+# su dojo
+# ulimit -n 1001
+bash: ulimit: open files: cannot modify limit: 許可されていない操作です
+# ulimit -n 800
+# ulimit -n 
+800
+</pre>
+
+このように、1000を超えた数値には設定できず、それ未満の場合は設定可能となっています。softにすると変更できるようになっています。
+
+ここで注意するべきは一度上限値を下げた場合、元には戻せなくなっているということです。
+
+<pre>
+# ulimit -n 801
+bash: ulimit: open files: cannot modify limit: 許可されていない操作です
+</pre>
+
+あまりに下げすぎると、操作不能になる場合もあるので、注意しながら上限値を設定しましょう。
 
 # HACK#21 システムのアップデートの自動化
 ## 概要
-- 
-- 
+- ソフトウェアのアップデートやパッチ適用を自動化して常にシステムを最新の状態に保つ
+- 攻撃者は脆弱性を発見してそこを狙って攻撃してくる
+- 脆弱性が発見されるたびにソフトウェアは修正されているので、ユーザーはそれを随時適用しなければならない
 
 ## 実践
+手動でアップデートしていくこともできるが、膨大な数なので現実的でない
+
+テキストでは、最新のパッケージをダウンロード・インストールしてくれるPerlスクリプト「AutoRPM」を用いる方法とyumコマンドを用いる方法が記載されている。
+
+「AutoRPM」は配布が終了しているので、ここではyumコマンドを用いる方法を紹介する
+
+※テキストの訳注にRedHat系はup2dateコマンドを利用すると良いと記載されているが、CentOS5以降はup2dateコマンドが廃止されている
+
+### yumコマンドを用いたアップデートの自動化
+yumコマンドはデフォルトでアップデートとダウンロードとインストールを同時に行うことしかできない
+
+これだと所定のメンテナンス時間内でアップデートしか終わらなかったりする事象も発生する
+
+そこで、yumコマンドにdownloadonlyというプラグインを適用することで下記コマンドでダウンロードのみが行えるようになる
+
+<pre>
+yum --downloadonly -y update
+</pre>
+
+このコマンドをcrontabに登録しておくと、メンテナンス時間外でも自動でアップデートのダウンロードが行われる
+
+あとは「yum update」コマンドを実行するとアップデートをインストールできる
+
+### 確認方法
+「crontab」を編集して、定期的にアップデートパッケージのダウンロードが自動で実行されるようにします。
+
+<pre>
+# crontab -e
+*/1 * * * * /usr/bin/yum --downloadonly -y update
+</pre>
+
+上記の設定は1分毎に「yum --downloadonly -y update」を実行するという設定になっています。
+本来はこんな短い間隔ではしないのですが、きちんとcrontabが動作しているかチェックするためにこの間隔で設定しました。
+
+動作しているかどうかは「/var/log/cron」のログファイルを見ることで確認ができます。
+
+<pre>
+tail /var/log/cron
+Feb 22 16:18:25 localhost crontab[3250]: (root) REPLACE (root)
+Feb 22 16:18:25 localhost crontab[3250]: (root) END EDIT (root)
+Feb 22 16:19:01 localhost crond[2285]: (root) RELOAD (/var/spool/cron/root)
+Feb 22 16:20:01 localhost CROND[3264]: (root) CMD (/usr/lib64/sa/sa1 1 1)
+Feb 22 16:20:01 localhost CROND[3265]: (root) CMD (/usr/bin/yum --downloadonly -y update)
+Feb 22 16:22:01 localhost CROND[3289]: (root) CMD (/usr/bin/yum --downloadonly -y update)
+Feb 22 16:22:13 localhost crontab[3298]: (root) BEGIN EDIT (root)
+Feb 22 16:22:16 localhost crontab[3298]: (root) REPLACE (root)
+Feb 22 16:22:16 localhost crontab[3298]: (root) END EDIT (root)
+Feb 22 16:23:01 localhost crond[2285]: (root) RELOAD (/var/spool/cron/root)
+</pre>
+
+これでcrontabの設定は確認できたので、crontab適切に設定しましょう。
+
+そして、更新されているパッケージがあれば、確認してインストールを行うようにしましょう。
