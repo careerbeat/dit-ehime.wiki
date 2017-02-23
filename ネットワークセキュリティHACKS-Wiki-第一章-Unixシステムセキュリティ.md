@@ -241,24 +241,23 @@ root権限になり、「/usr/share/」内で以下コマンドを実行する
 
 まずは所有者(root)以外のユーザーになって、今の状態でtest1が削除できることを確認しましょう。
 <pre>
-su {root以外}
-rm test1
+# su {root以外}
+$ rm test1
 </pre>
 
 何もエラーが出ず、削除できればOK
 
 次にstickyビットを設定して、所有者(root)以外のユーザーでは削除できないことを確認しましょう。
 <pre>
-exit (ログアウトしてrootに戻る)
-chmod 1777 /usr/share/stickytest (stickyビットの設定)
+# chmod 1777 /usr/share/stickytest (stickyビットの設定)
 </pre>
 
 chmodで「1000」か「-a+t」と指定すればstickyビットを設定することができます。
 
 では実際に正しく設定されているか試してみましょう。
 <pre>
-su {root以外}
-rm test2
+# su {root以外}
+$ rm test2
 </pre>
 
 test2は書き込み権限あるにも関わらず、削除が行えなくなっていると思います。
@@ -267,13 +266,13 @@ test2は書き込み権限あるにも関わらず、削除が行えなくなっ
 
 では、findコマンドで確認しましょう。
 <pre>
-find / -type d \( -perm -g+w -o -perm -o+w \) -exec ls -lad {} \;
+# find / -type d \( -perm -g+w -o -perm -o+w \) -exec ls -lad {} \;
 </pre>
 
 このコマンドは「書き込み権限が付与されているディレクトリ」を抽出するので、「stickytest」は検索にヒットします。
 
 <pre>
-find / -type d \( -perm -g+w -o -perm -o+w \) -not -perm -a+t -exec ls -lad {} \;
+# find / -type d \( -perm -g+w -o -perm -o+w \) -not -perm -a+t -exec ls -lad {} \;
 </pre>
 
 このコマンドは「書き込み権限が付与されているが、stickyビットが付与されていないディレクトリ」を抽出するので、「stickytest」は検索にヒットしないはずです。
