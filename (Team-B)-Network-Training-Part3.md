@@ -1,40 +1,92 @@
-## トレーニングの内容
-下記のネットワーク構成でクライアントからWebサーバへNATして繋げてみよう
+# iptablesを利用してNATサーバーを構築
+
+クライアントからWebサーバへNATして接続できるか検証
+
+## 事前準備
+|仮想マシン|インターフェイス|
+|:---:|:---|
+|example2.local|eth0：192.168.1.2|
+|example.local|eth0：192.168.1.1<br>eth1：192.168.0.30|
+|web.local|eth0：192.168.0.45|
+
+## 実習の概要
+example2からNATルーターを中継してWebサーバへ接続
+
+&color(red){クライアント}:example2<br>
+<font color="#00FF00">NATルータ</font>:example<br>
+<font color="#0000FF">サーバ</font>:web
 
 
-## ネットワークの構成
-![](http://www.kurobuti.com/blog/wp-content/uploads/2011/12/MASQUERADE_Verification_environment2.jpg)
+![masquerade_verification_environment2](https://cloud.githubusercontent.com/assets/25141356/23239587/7fe4eeec-f9ab-11e6-9571-7ef2f1c5d183.jpg)
 
-|ホスト名|NIC|IPアドレス|
-|---|---|---|
-|example2.local|eth0|192.168.1.2|
-|example.local|eth1|192.168.1.1|
-||eth0|192.168.0.30|
-|web.local|eth0|192.168.0.45|
+# 実行手順(クライアント ⇒ サーバ)
+## <font color="#00FF00">①NATルーターでMASQUERADE設定</font>
+`# iptables -t nat -A POSTROUTING -s 192.168.1.0/24 -d 192.168.0.0/24 -j MASQUERADE`
 
-## 進め方について
-+ ２人１組のチームで協力して課題解決を行ってください。
-+ [URL](http://www.kurobuti.com/blog/?p=5112)の内容にそって実施してください
- 1. NATルーターでMASQUERADE設定
- 2. NATの設定を確認
- 3. IP転送の許可
- 4. クライアントからWebサーバへアクセスし動作確認
+## <font color="#00FF00">②iptablesの設定を反映</font>
+`# service iptables save`
 
-## タイムスケジュール（仮）
-|時間|内容|
-|---|---|---|
-|09:00〜16:00|実習|
-|16:00〜17:00|答え合わせ|
-|18:00〜|Wikiにまとめる|
+※一時的に設定を変更する場合には必要ではない
 
-<br>
+## <font color="#00FF00">③NATの設定を確認</font>
+`# iptables -t nat -nL -v`
 
-## 環境の準備（インポート）
-+ \\DOJO011\share\fujinaka\Network-Training-Part3
- + example2.ova
- + example.ova
- + web.ova
+以下のように記載されていれば成功
 
----
-## まとめ
-誰かまとめてください。
+`pkts bytes target     prot opt in     out     source               destination`<br>
+`    1    60 MASQUERADE  all  --  *      *       192.168.1.0/24       192.168.0.0/24`
+
+## <font color="#00FF00"> ④IP転送の許可 </font>
+`# vim /etc/sysctl.conf`
+
+### net.ipv4.ip_forwardのパラメータを1に変更する
+`net.ipv4.ip_forward = 1`<br>
+初期の状態ではパラメータが0になっている
+
+
+### sysctl.confの設定を反映する
+`# sysctl -p`
+
+## <font color="#FF0000">⑤クライアントのルーティングテーブルに経路を追加</font>
+`# route add default gw 192.168.1.1`
+
+routeコマンドを実行して、
+ルーティングテーブル内にdefaultがあれば成功
+`# route `
+
+## <font color="#0000FF">⑥サーバのルーティングテーブルに経路を追加</font>
+`# route add default gw 192.168.0.30`
+
+## <font color="#0000FF">⑦Webサーバの立ち上げ</font>
+`# service httpd start`
+
+## <font color="#FF0000">⑧Webサーバーへのアクセス</font>
+`# wget http://192.168.0.45/index.html`
+
+※クライアントのブラウザから<br>
+"http://192.168.0.45/index.html"<br>
+アクセスして確認すると良い
+
+# 実行手順(サーバ ⇒ クライアント)
+
+## <font color="#FF0000">①httpの待ち受けポートの変更</font>
+`vim /etc/httpd/conf/httpd.conf`<br>
+HTTPの待ち受けポートを80から8080に変更する<br>
+`Listen 8080`
+
+## <font color="#FF0000">②httpdの再起動</font>
+`# service httpd restart"
+
+## <font color="#00FF00">②NATルータのiptablesを設定
+サーバから80ポートで接続した場合に、<br>
+8080接続にNATルータが変換できるようにする
+
+`iptables -t nat -A POSTROUTING -s 0.0.0.0/0.0.0.0 -d 192.168.1.0/24 -j MASQUERADE`<br>
+`iptables -t nat -A PREROUTING -s 0.0.0.0/0.0.0.0 -d 192.168.1.0/24 -p tcp --dport 80 -j DNAT --to 192.168.1.2:8080`
+
+## <font color="#00FF00">③iptablesの設定を反映</font>
+`# service iptables save`
+
+## <font color="#0000FF">クライアントへのアクセス</font>
+
+※一時的に設定を変更する場合には必要ではない
