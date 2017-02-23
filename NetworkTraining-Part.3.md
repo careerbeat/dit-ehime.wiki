@@ -45,7 +45,7 @@ example# iptables -t nat -nL -v
 
 ```
 pkts bytes target     prot opt in     out     source               destination
-    1    60 MASQUERADE  all  --  *      *       192.168.1.0/24       192.168.0.0/24
+  1    60 MASQUERADE  all  --  *      *       192.168.1.0/24       192.168.0.0/24
 ```
 
 ## <font color="#00FF00"> ④IP転送の許可 </font>
