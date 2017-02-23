@@ -12,7 +12,7 @@
 ## 実習の概要
 example2からNATルーターを中継してWebサーバへ接続
 
-&color(red){クライアント}:example2<br>
+<font color="#FF0000">クライアント</font>:example2<br>
 <font color="#00FF00">NATルータ</font>:example<br>
 <font color="#0000FF">サーバ</font>:web
 
