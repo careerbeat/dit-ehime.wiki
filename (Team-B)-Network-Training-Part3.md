@@ -1,8 +1,8 @@
-##トレーニングの内容
+## トレーニングの内容
 
 下記のネットワーク構成でクライアントからWebサーバへNATして繋げてみよう
 
-##ネットワークの構成
+## ネットワークの構成
 ![masquerade_verification_environment2](https://cloud.githubusercontent.com/assets/25141356/23239587/7fe4eeec-f9ab-11e6-9571-7ef2f1c5d183.jpg)
 
 |ホスト名|NIC|IPアドレス|
@@ -12,7 +12,7 @@
 ||eth0|192.168.0.30|
 |web.local|eth0|192.168.0.45|
 
-##進め方について
+## 進め方について
 ２人１組のチームで協力して課題解決を行ってください。<br>
 [URL](http://www.kurobuti.com/blog/?p=5112)の内容にそって実施してください
 NATルーターでMASQUERADE設定
@@ -28,12 +28,12 @@ IP転送の許可
 |18:00〜|Wikiにまとめる|
 
 
-#環境の準備（インポート）
+## 環境の準備（インポート）
 
 \DOJO011\share\fujinaka\Network-Training-Part3
 example2.ova
 example.ova
 web.ova
-まとめ
 
+## まとめ
 [Lady Maki Sister](https://github.com/careerbeat/dit-ehime/wiki/NetworkTraining-Part.3)
