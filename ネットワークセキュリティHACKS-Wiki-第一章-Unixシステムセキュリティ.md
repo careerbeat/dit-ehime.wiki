@@ -78,7 +78,7 @@ E45: 'readonly' option is set (add ! to override)
 上記のようにエラーが表示されればマウントオプション「ro」は適切に設定されている
 ことになる。
 
-# HACK#2 SUIDおよびSGIDプログラム (未検証)
+# HACK#2 SUIDおよびSGIDプログラム
 ## 概要
 
 - root権限で実行できてしまう「SUID」「SGID」が付与されたプログラムを発見する
