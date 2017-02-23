@@ -214,25 +214,7 @@ find / -type d ( -perm -g+w -o -perm -o+w ) -exec ls -lad {} \;
 find / -type d ( -perm -g+w -o -perm -o+w ) -not -perm -a+t -exec ls -lad {} \;
 </pre>
 
-書き込み権限があり、stickyビットが設定されてないディレクトリを抽出する
-
 なお、stickyビットはファイルに設定しても意味がないので、検索する場合はディレクトリを対象にすること
-
-以下コマンドで「グループ」と「その他ユーザー」に書き込み権限があるディレクトリを調査する
-
-<pre>
-find / -type d ( -perm -g+w -o -perm -o+w ) -exec ls -lad {} \;
-</pre>
-
-| オプション名 | 意味 |
-|------|-------|
-| -g+w | グループの書き込み権限を指定 |
-| -o+w | その他ユーザーの書き込み権限を指定 |
-
-以下のコマンドで「グループ」と「その他ユーザ」に書き込み権限があり、stickyビットが設定されていないディレクトリを調査する
-<pre>
-find / -type d ( -perm -g+w -o -perm -o+w ) -not -perm -a+t -exec ls -lad {} \;
-</pre>
 
 | オプション名 | 意味 |
 |------|-------|
