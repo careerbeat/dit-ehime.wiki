@@ -107,7 +107,7 @@ slack.exe          pid: 2952   type: File           448: C:\Windows\Fonts\meiryo
 FPortを実行すると、リスンしているしていないに関わらず、現在システムがオープンしている全てのポートリストを取得できる
 
 ### 確認方法
-下記のOSしかサポートしていないので、省略させて頂きます。
+下記のOSしかサポートしておらず、用意することが難しいので、省略させて頂きます。
 - Windows NT4
 - Windows 2000 and Windows XP
 
