@@ -33,8 +33,8 @@ NATルータ:example<br>
 
 以下のように記載されていれば成功
 
-`pkts bytes target     prot opt in     out     source               destination<br>
-    1    60 MASQUERADE  all  --  *      *       192.168.1.0/24       192.168.0.0/24`
+`pkts bytes target     prot opt in     out     source               destination`<br>
+`    1    60 MASQUERADE  all  --  *      *       192.168.1.0/24       192.168.0.0/24`
  
 
 ## ④IP転送の許可
