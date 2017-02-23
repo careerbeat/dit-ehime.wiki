@@ -1627,7 +1627,7 @@ yum --downloadonly -y update
 動作しているかどうかは「/var/log/cron」のログファイルを見ることで確認ができます。
 
 <pre>
-tail /var/log/cron
+# tail /var/log/cron
 Feb 22 16:18:25 localhost crontab[3250]: (root) REPLACE (root)
 Feb 22 16:18:25 localhost crontab[3250]: (root) END EDIT (root)
 Feb 22 16:19:01 localhost crond[2285]: (root) RELOAD (/var/spool/cron/root)
