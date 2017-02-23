@@ -348,23 +348,19 @@ acl はマウントオプションとして指定する
 
 まずはmountコマンドでマウント状況を確認
 <pre>
-mount
---------------------------------------------------------
-(略)
+# mount
+(中略)
 /dev/sda1 on /boot type ext4 (rw)
---------------------------------------------------------
 </pre>
 
 では実際にaclを付与してみる。
 
 マウントオプション「acl」を指定してマウントし、mountコマンドで確認
 <pre>
-mount -o acl /dev/sda1 /boot
-mount
---------------------------------------------------------
-(略)
+# mount -o acl /dev/sda1 /boot
+# mount
+(中略)
 /dev/sda1 on /boot type ext4 (rw,acl)
---------------------------------------------------------
 </pre>
 
 マウントオプションの所に(acl)が表示されればOK。
@@ -373,17 +369,13 @@ mount
 
 では試しにaclを設定してみましょう。
 <pre>
-cd /boot
-touch test
-ll test
---------------------------------------------------------
+# cd /boot
+# touch test
+# ll test
 -rw-r--r-- 1 root root 0  2月 21 14:09 2017 test
---------------------------------------------------------
-setfacl -m u:dojo:rwx,g::---,o:--- test
-ll test
---------------------------------------------------------
+# setfacl -m u:dojo:rwx,g::---,o:--- test
+# ll test
 -rwxrwx---+ 1 root root 14  2月 21 14:20 2017 test
---------------------------------------------------------
 </pre>
 
 権限の最後尾に「+」があると思います。これでaclを設定することができました。
@@ -392,8 +384,8 @@ ll test
 
 aclの設定は以下で確認できます。
 <pre>
-getfacl test
---------------------------------------------------------
+# getfacl test
+
 # file: test
 # owner: root
 # group: root
@@ -402,34 +394,34 @@ user:dojo:rwx
 group::---
 mask::rwx
 other::---
---------------------------------------------------------
+
 </pre>
 
 では実際に確認してみましょう。
 
 <pre>
-su {root,dojo以外}
-vi test
+# su {root,dojo以外}
+$ vi test
 --------------------------------------------------------
 "test" [認可がありません]
 --------------------------------------------------------
-exit
-su dojo
-vi test (正常に開くことができ、書き込み保存ができる)
+$ exit
+# su dojo
+$ vi test (正常に開くことができ、書き込み保存ができる)
 </pre>
 
 これで「dojo」にだけ「rwx」を付与するということが確認できました。
 
 今度はディレクトリのaclの設定をします。
 <pre>
-mkdir acltest
-setfacl -m d:u:sfs:rwx,g::---,o:--- acltest
+# mkdir acltest
+# setfacl -m d:u:sfs:rwx,g::---,o:--- acltest
 </pre>
 
 aclの確認方法もファイルと同様、getfaclで確認できます
 <pre>
-getfacl acltest
---------------------------------------------------------
+# getfacl acltest
+
 # file: acltest
 # owner: root
 # group: root
@@ -441,15 +433,15 @@ default:user:sfs:rwx
 default:group::---
 default:mask::rwx
 default:other::---
---------------------------------------------------------
+
 </pre>
 
 これにより、ディレクトリ「acltest」内で自動的に作成されるファイルは自動的に「acltest」のdefaultのaclが設定されますが、注意すべき点があります。
 <pre>
-cd acltest
-touch test
-getfacl test
---------------------------------------------------------
+# cd acltest
+# touch test
+# getfacl test
+
 # file: test
 # owner: root
 # group: root
@@ -458,18 +450,14 @@ user:sfs:rwx			#effective:rw-
 group::---
 mask::rw-
 other::---
---------------------------------------------------------
-su {root,sfs以外}
-vi test
---------------------------------------------------------
+
+# su {root,sfs以外}
+$ vi test
 "test" [認可がありません]
---------------------------------------------------------
-exit
-su sfs
-vi test
---------------------------------------------------------
+# exit
+# su sfs
+$ vi test
 "test" [認可がありません]
---------------------------------------------------------
 </pre>
 
 上記のようにaclが適用されているはずなのですが権限がないと言われてしまいます。
@@ -478,9 +466,9 @@ vi test
 
 なので、「acltest」自体にもaclを設定する必要があるので、注意しましょう。
 <pre>
-setfacl -m u:sfs:rwx,g::---,o:--- acltest
-getfacl acltest
---------------------------------------------------------
+# setfacl -m u:sfs:rwx,g::---,o:--- acltest
+# getfacl acltest
+
 # file: acltest/
 # owner: root
 # group: root
@@ -494,7 +482,6 @@ default:user:sfs:rwx
 default:group::---
 default:mask::rwx
 default:other::---
---------------------------------------------------------
 </pre>
 
 これにより、「acltest」内のtestファイルを「sfs」ユーザーが書き換えられるようになっていると思います。
@@ -510,8 +497,7 @@ tune2fs -o acl デバイス名
 
 また、デフォルトでaclが設定されているかを以下で確認することができます。
 <pre>
-tune2fs -l デバイス名
---------------------------------------------------------
+# tune2fs -l /dev/sda1
 tune2fs 1.41.12 (17-May-2010)
 Filesystem volume name:   <none>
 Last mounted on:          /boot
@@ -554,7 +540,6 @@ Journal inode:            8
 Default directory hash:   half_md4
 Directory Hash Seed:      4342a120-53aa-4c0e-b111-52a4f4b59265
 Journal backup:           inode blocks
---------------------------------------------------------
 </pre>
 
 # HACK#5 ログの改ざん防止
@@ -591,29 +576,25 @@ capabilityの設定変更にはlcapなどのユーティリティツールを用
 
 適当なファイルを作成して「追加のみ許可」属性を設定します。
 <pre>
-touch chattrtest
-chattr +a chattrtest
+# touch chattrtest
+# chattr +a chattrtest
 </pre>
 
 これで設定することができました。
 
 では実際にその属性が適用されているか確認してみましょう
 <pre>
-echo "This is test" > chattrtest
---------------------------------------------------------
+# echo "This is test" > chattrtest
 bash: chattrtest: 許可されていない操作です
---------------------------------------------------------
 </pre>
 
 「chattrtest」を上書きに失敗しました。
 
 では今度は追記してみましょう。
 <pre>
-echo "This is test" >> chattrtest
-cat chattrtest
---------------------------------------------------------
+# echo "This is test" >> chattrtest
+# cat chattrtest
 This is test
---------------------------------------------------------
 </pre>
 
 追記は成功したので、これで正常に「追加のみ許可」属性を設定することができました。
@@ -639,38 +620,35 @@ sudoコマンドを実行できるユーザーを制限するためには/usr/sb
 
 sudoの権限はデフォルトで以下の通りとなっている
 <pre>
-visudo
---------------------------------------------------------
+# visudo
+(中略)
 # Allow root to run any commands anywhere
 root    ALL=(ALL)       ALL
---------------------------------------------------------
+(以下略)
 </pre>
 
 この設定は「rootが全てのコマンドをsudo（root権限）で実行できる」という設定になっています。
 
 そのため、その他のユーザーは現在sudoコマンドが使えない状況になっていると思います。
 <pre>
-su dojo
-sudo yum install nmap
---------------------------------------------------------
+# su dojo
+$ sudo yum install nmap
 [sudo] password for dojo: (←正しいパスワードの入力)
 dojo は sudoers ファイル内にありません。この事象は記録・報告されます。
---------------------------------------------------------
 </pre>
 
 このように正しいパスワードを入力しても、実行することはできません。
 
 dojoに管理者権限で実行することを許可した場合は以下のようにして追加します。
 <pre>
-visudo
---------------------------------------------------------
+# visudo
+(中略)
 # Allow root to run any commands anywhere
 root    ALL=(ALL)       ALL
 dojo    ALL=(ALL)       ALL
---------------------------------------------------------
-su dojo
-sudo yum install nmap
---------------------------------------------------------
+(以下略)
+# su dojo
+$ sudo yum install nmap
 [sudo] password for dojo: (←正しいパスワードの入力)
 読み込んだプラグイン:fastestmirror, refresh-packagekit, security
 インストール処理の設定をしています
@@ -680,31 +658,30 @@ Loading mirror speeds from cached hostfile
  * updates: centos.usonyx.net
 パッケージ 2:nmap-5.51-4.el6.x86_64 はインストール済みか最新バージョンです
 何もしません
---------------------------------------------------------
 </pre>
 
 このようにユーザー「dojo」で管理者権限で実行することができていると思います。
 
 ただし、これではユーザー「dojo」は全てのコマンドを管理者権限で実行できてしまいます。管理者権限で実行させたいコマンドのみに絞りたい場合は以下のように記述します。
 <pre>
-visudo
---------------------------------------------------------
+# visudo
+(中略)
 # Allow root to run any commands anywhere
 root    ALL=(ALL)       ALL
 dojo    ALL=(ALL)       /usr/bin/yum,/sbin/shutdown
---------------------------------------------------------
+(以下略)
 </pre>
 
 これにより、ユーザー「dojo」はコマンド「yum」と「shutdown」のみ管理者権限で実行できるようになります。
 
 また、以下のようにすることで実行するホストを制限したり、実行権限を指定できる
 <pre>
-visudo
---------------------------------------------------------
+# visudo
+(中略)
 # Allow root to run any commands anywhere
 root    ALL=(ALL)       ALL
 dojo    dojo.local=(sfs)       /usr/bin/yum,/sbin/shutdown
---------------------------------------------------------
+(以下略)
 </pre>
 
 # HACK#7 暗号シグネチャの自動検証
