@@ -775,11 +775,11 @@ Listen IPアドレス:ポート番号
 
 また、バーチャルホストを利用する場合は下記のように記述する
 
-<pre>
+```
 <VirtualHost IPアドレス>
 …
 </VirtualHost>
-</pre>
+```
 
 ### MySQLでTCPソケットをリスンさせない場合
 MySQLとApacheが連携したシステムの場合、MySQLとApacheはネットワークを介さずに通信を行うためTCPソケットをリスンする必要がない
