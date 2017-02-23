@@ -64,7 +64,7 @@ Linuxでいうとlsofコマンドのようなものである
 
 ### 確認方法
 下記サイトより「Handle」をダウンロードする
-https://technet.microsoft.com/ja-jp/handle
+- https://technet.microsoft.com/ja-jp/handle
 
 ダウンロードしたファイルを解凍したら、コマンドプロンプトを立ち上げます。
 
