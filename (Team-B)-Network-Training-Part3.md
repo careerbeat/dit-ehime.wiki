@@ -35,4 +35,4 @@ example.ova
 web.ova
 まとめ
 
-誰かまとめてください。
+[Lady Maki Sister](https://github.com/careerbeat/dit-ehime/wiki/NetworkTraining-Part.3)
