@@ -90,6 +90,7 @@ HTTPの待ち受けポートを80から8080に変更する<br>
 8080接続にNATルータが変換できるようにする
 
 `example# iptables -t nat -A PREROUTING -s 0.0.0.0/0.0.0.0 -d 192.168.1.0/24 -p tcp --dport 80 -j DNAT --to 192.168.1.2:8080`<br>
+
 `example# iptables -t nat -A POSTROUTING -s 0.0.0.0/0.0.0.0 -d 192.168.1.0/24 -j MASQUERADE`<br>
 
 ## <font color="#00FF00">④iptablesの設定を反映</font>
