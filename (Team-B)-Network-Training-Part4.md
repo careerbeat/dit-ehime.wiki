@@ -38,4 +38,4 @@
 
 ---
 ## まとめ
-![FUJITASTIC](https://github.com/careerbeat/dit-ehime/wiki/(Team-B)-Network-Training-Part4-Summary-FUJITASTIC)
+[FUJITASTIC](https://github.com/careerbeat/dit-ehime/wiki/(Team-B)-Network-Training-Part4-Summary-FUJITASTIC)
