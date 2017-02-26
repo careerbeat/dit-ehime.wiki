@@ -1267,6 +1267,115 @@ auth → account → password → session の順でユーザー認証を行う
 
 タイプや制御フラグの特徴によって正しい順番で記述しないと、意図したログイン制限ができないので注意が必要
 
+### 確認方法
+
+まずはPAMを使うための準備をします。
+
+以下コマンドでPAMをインストールできます。(「CentOS 6.8」の場合はデフォルトでインストールされているので必要ありません)
+<pre>
+# yum -y install pam
+</pre>
+
+次に、PAMを適用するサービスの設定をします。「/etc/pam.d/」の配下に各サービスのファイルが存在するので、今回はsshにアクセス制限を掛けてみます。
+
+<pre>
+# vi /etc/pam.d/sshd
+#%PAM-1.0
+auth       required     pam_sepermit.so
+auth       include      password-auth
+account    required     pam_access.so (←追記)
+account    required     pam_nologin.so
+account    include      password-auth
+password   include      password-auth
+session    required     pam_selinux.so close
+session    required     pam_loginuid.so
+# pam_selinux.so open should only be followed by sessions to be executed in the user context
+session    required     pam_selinux.so open env_params
+session    required     pam_namespace.so
+session    optional     pam_keyinit.so force revoke
+session    include      password-auth
+</pre>
+
+これでsshにアクセス制御を適用することができました。
+
+あとは、どう制御するのかを以下で設定します。
+
+<pre>
+# vi /etc/security/access.conf
+(前略)
+# User "john" should get access from ipv6 net/mask
+#+ : john : 2001:4ca0:0:101::/64
+#
+# All other users should be denied to get access from all sources.
+#- : ALL : ALL
+- : vagrant : 192.168.1.XXX (←追記)
+</pre>
+
+これでアクセス元が「192.168.1.XXX」でユーザーが「vagrant」の場合は拒否する、という設定ができました。
+
+実際にアクセスが拒否されるか試してみましょう
+
+<pre>
+# ssh vagrant@192.168.1.XXX
+vagrant@192.168.11.18's password:  (←正しいパスワード)
+Connection closed by 192.168.11.18
+</pre>
+
+このようにsshでのログインが拒否されればOKです。
+
+あとは、アクセス時間でも制御できるので、試してみましょう。それには、アクセス時間で制御する用の設定があるので、そちらもsshに適用させてあげましょう。
+
+<pre>
+# vi /etc/pam.d/sshd
+#%PAM-1.0
+auth       required     pam_sepermit.so
+auth       include      password-auth
+account    required     pam_time.so (←追記)
+account    required     pam_nologin.so
+account    include      password-auth
+password   include      password-auth
+# pam_selinux.so close should be the first session rule
+session    required     pam_selinux.so close
+session    required     pam_loginuid.so
+# pam_selinux.so open should only be followed by sessions to be executed in the user context
+session    required     pam_selinux.so open env_params
+session    required     pam_namespace.so
+session    optional     pam_keyinit.so force revoke
+session    include      password-auth
+</pre>
+
+これで適用されます。次の、どの時間はアクセスを制限するのかを設定しましょう。
+
+<pre>
+# vi /etc/security/time.conf
+(前略)
+# Another silly example, user 'root' is denied xsh access
+# from pseudo terminals at the weekend and on mondays.
+
+#xsh;ttyp*;root;!WdMo0000-2400
+
+#
+# End of example file.
+#
+sshd;*;*;AL2200-2300 (←追記)
+</pre>
+
+この設定は「22:00 ~ 23;00」の間のみ「全ての」ユーザーは「全ての」ターミナルコンソールからsshができるという設定になっています。
+
+つまり、22:00 - 23:00以外はsshができないという設定です。
+
+実際にアクセス制御できるか設定を書き換えて試してみましょう。
+
+<pre>
+# vi /etc/security/time.conf
+sshd;*;*;AL0000-0600 (0時 ~ 6時の間ログインできる)
+# ssh 192.168.1.XXX
+root@192.168.1.XXX's password: 
+Connection closed by 192.168.1.XXX
+</pre>
+
+このようにsshが拒否されればOKです。
+
 # HACK#17 SCPとSFTPのユーザーを制限する
 ## 概要
 ###  ファイル転送
