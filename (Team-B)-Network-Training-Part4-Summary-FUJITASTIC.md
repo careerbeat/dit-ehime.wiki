@@ -170,7 +170,6 @@ target     prot opt source               destination
 Chain POSTROUTING (policy ACCEPT)
 target     prot opt source               destination         
 MASQUERADE  all  --  192.168.200.0/24     0.0.0.0/0           
-MASQUERADE  all  --  192.168.1.0/24      0.0.0.0/0   
 
 Chain OUTPUT (policy ACCEPT)
 target     prot opt source               destination
