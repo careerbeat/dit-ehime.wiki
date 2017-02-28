@@ -160,10 +160,10 @@ root権限になり、「/usr/share/」内で以下コマンドを実行する
 # mkdir testSuid (ディレクトリ作成)
 # cd testSuid (ディレクトリ移動)
 # vi suid.c (C言語ファイルの作成)
-#include \<stdio.h\>
-#include \<unistd.h\>
-#include \<sys/types.h\>
-#include \<pwd.h\>
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/types.h>
+#include <pwd.h>
 
 int main()
 {
