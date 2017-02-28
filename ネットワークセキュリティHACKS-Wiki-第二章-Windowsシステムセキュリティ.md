@@ -16,6 +16,8 @@
 
 [HACK#30 イベントログのバックアップ](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3HACKS-Wiki-%E7%AC%AC%E4%BA%8C%E7%AB%A0-Windows%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3#hack30-%E3%82%A4%E3%83%99%E3%83%B3%E3%83%88%E3%83%AD%E3%82%B0%E3%81%AE%E3%83%90%E3%83%83%E3%82%AF%E3%82%A2%E3%83%83%E3%83%97)
 
+[HACK#31 デフォルト共有の解除](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3HACKS-Wiki-%E7%AC%AC%E4%BA%8C%E7%AB%A0-Windows%E3%82%B7%E3%82%B9%E3%83%86%E3%83%A0%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3/_edit#hack31-%E3%83%87%E3%83%95%E3%82%A9%E3%83%AB%E3%83%88%E5%85%B1%E6%9C%89%E3%81%AE%E8%A7%A3%E9%99%A4)
+
 # HACK#22 パッチ適用状況のチェック
 ## 概要
 - HTNetChkを用いてWindowsサーバーに最新のパッチが適用されているかを確認する
@@ -338,7 +340,7 @@ Windows8のテンポラリファイルは下記に格納されている
 C:\Users\ユーザー名\AppData\Local\Temp
 </pre>
 
-```Temp```フォルダのプロパティから暗号化属性を設定してテンポラリファイルを暗号化する
+「Temp」フォルダのプロパティから暗号化属性を設定してテンポラリファイルを暗号化する
 
 ### 確認方法
 
