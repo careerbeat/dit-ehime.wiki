@@ -1,28 +1,30 @@
 [{キーワードのアンカーリンク}]()
+[dfコマンド](https://github.com/careerbeat/dit-ehime/wiki/Wiki%E3%81%AB%E5%87%BA%E3%81%A6%E3%81%8F%E3%82%8B%E6%9C%AC%E3%81%A7%E3%81%AF%E3%82%AB%E3%83%90%E3%83%BC%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84%E5%BF%85%E8%A6%81%E6%83%85%E5%A0%B1/_edit#df%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89)
+[fdiskコマンド]()
 
 # {キーワード}
-## 概要
+### 概要
 - 
 
-## 実践
+### 実践
 
 
-# df
-## 概要
+# dfコマンド
+### 概要
 - 
 
-## 実践
+### 実践
 ```
 # df
 Filesystem    1K-blocks    Used    Available    Use%    Mounted    on
 /dev/sda1     487652       66880   395172       15%     /boot
 ```
 
-# fdisk
-## 概要
+# fdiskコマンド
+### 概要
 - 
 
-## 実践
+### 実践
 ```
 # fdisk -l
 ディスク /dev/sda: 8589 MB, 8589934592 バイト
