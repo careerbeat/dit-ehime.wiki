@@ -22,7 +22,4 @@
 + [Training Part3] (https://github.com/careerbeat/dit-ehime/wiki/(Team-B)-Network-Training-Part3)
 + [Training Part4] (https://github.com/careerbeat/dit-ehime/wiki/(Team-B)-Network-Training-Part4)
 
-
-
-
-
+### ・[ネットワークセキュリティHACKS](https://github.com/careerbeat/dit-ehime/wiki/ネットワークセキュリティHACKS-Wiki)
