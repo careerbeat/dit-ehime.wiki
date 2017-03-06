@@ -1,2 +1,2 @@
-・Wikiへ記載する時は[ネットワークセキュリティHACKS Wiki 見本](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3HACKS-Wiki-%E8%A6%8B%E6%9C%AC)
-tmp
+### Wikiへ記載する時は以下を参考にして記載する
+- [ネットワークセキュリティHACKS Wiki 見本](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3HACKS-Wiki-%E8%A6%8B%E6%9C%AC)
