@@ -964,7 +964,7 @@ mod_sqlというモジュールはProFTPDの認証にSQLデータベースを使
 
 ### 確認方法
 
-1. "https://centossrv.com/mysql.shtml"を参考にMySQLをインストールする（下記ステップができればオッケー）
+1. https://centossrv.com/mysql.shtml を参考にMySQLをインストールする（下記ステップができればオッケー）
   - MySQLインストール
   - MySQL設定
   - MySQL起動
