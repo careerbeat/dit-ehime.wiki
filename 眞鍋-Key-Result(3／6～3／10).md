@@ -4,7 +4,7 @@
 
 [3／8](https://github.com/careerbeat/dit-ehime/wiki/%E7%9C%9E%E9%8D%8B-Key-Result(3%EF%BC%8F6%EF%BD%9E3%EF%BC%8F10)#38)
 
-[3／9]()
+[3／9](https://github.com/careerbeat/dit-ehime/wiki/%E7%9C%9E%E9%8D%8B-Key-Result(3%EF%BC%8F6%EF%BD%9E3%EF%BC%8F10)#39)
 
 # 3／6
 ## Key Result 1
