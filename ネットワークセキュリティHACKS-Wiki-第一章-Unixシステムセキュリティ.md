@@ -1552,7 +1552,7 @@ chroot サンドボックス環境のルートディレクトリ コマンドへ
 - サンドボックス上で実行したいコマンドを同じ構成でサンドボックスにコピー
 - 今回はbashを使用したいため、rootにあるbashを新しいサンドボックスにコピーする
 ```
-cp /bin/bash /chroot_test/bin
+# cp /bin/bash /chroot_test/bin
 ```
 -  サンドボックス環境でbashを動かしてみる
 ```
@@ -1750,8 +1750,8 @@ mysql> INSERT INTO `ftpuser` (`userid`, `passwd`, `uid`, `gid`, `homedir`, `shel
 
 1. FTPユーザのホームディレクトリを作成する
 ```
-mkdir -p /home/user1
-chown 111:111 /home/user1
+# mkdir -p /home/user1
+# chown 111:111 /home/user1
 ```
  * 所有者をMySQLのユーザとマッピングしているUNIXユーザの所有者とグループに変更する
 
@@ -1889,7 +1889,7 @@ int main(int argc, char *argv[]) {
 
 1. libsafeをロードする
 ```
-export LD_PRELOAD=libsafe.so.2
+# export LD_PRELOAD=libsafe.so.2
 ```
 * これで「ldd sample」で必要な共有ライブラリを表示すると、libsafeがロードされていることが分かる
 * libsafeを利用すると、gets()やstrcpy()などの危険性の高い関数を安全なものに置き換えてくれる
@@ -2534,7 +2534,7 @@ PATH=$HOME/bin
 許可したいコマンドの実体へのシンボリックリンクを作成する(今回は例でlsコマンド)
 
 <pre>
-ln -s /bin/ls /home/user1/bin/ls
+# ln -s /bin/ls /home/user1/bin/ls
 </pre>
 
 もう一度user1としてログインしてコマンドを実行すると下記のようになる
@@ -2548,7 +2548,7 @@ bin　(コマンドを実行した結果が表示される)
 まず、CentOSにはデフォルトでkshがインストールされていないのでインストールする
 
 <pre>
-yum install -y ksh
+# yum install -y ksh
 </pre>
 
 「ksh -r」コマンドでkshの制限シェルに切り替えてコマンドを実行すると上で示したbashの制限シェルと同じ結果になる
