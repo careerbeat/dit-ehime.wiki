@@ -18,9 +18,7 @@
 ---
 ## よく使う項目
 
-### [wiki共有編集ページ(1章)](https://hackmd.io/CwQwjATMDsCsCcBaYAjNyCmpEA4MGMdF5gdIAzFDEAE3nyA=?both)
-
-### [wiki共有編集ページ(4章)](https://hackmd.io/BwBgjAZgbALFDMBaAJlAxgVkTGB2ATIgEbz5SICcY+GApmiFBfCUA===)
+### [wiki共有編集ページ(6章)](https://hackmd.io/GzDMwEwgWBWBaApqADAM3tNB2AxvATgCNsAOeFUARhW2yICY1cDcg===)
 
 ### [疑問点管理表(3/6更新)](https://docs.google.com/spreadsheets/d/18z_vYps_PVt_iv0W3FYSfIi9Q-jRfZbeqPz7AIIAx7o/edit#gid=1797178051)
 
