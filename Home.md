@@ -11,12 +11,10 @@
 
 ### [チーム藤山スケジュール](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%81%E3%83%BC%E3%83%A0%E8%97%A4%E5%B1%B1-%E3%80%8CLinux-network-security-%E3%81%AB%E7%B2%BE%E9%80%9A%E3%80%8D-%E3%83%97%E3%83%A9%E3%83%B3#%E3%82%B9%E3%82%B1%E3%82%B8%E3%83%A5%E3%83%BC%E3%83%AB)
 
-### [HACKS第六章 ネットワークセキュリティ](https://github.com/careerbeat/dit-ehime/wiki/%E7%AC%AC%E5%85%AD%E7%AB%A0-%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3)
-
 ---
 ## よく使う項目
 
-### [共同編集wikiまとめページ](https://github.com/careerbeat/dit-ehime/wiki/%E5%85%B1%E6%9C%89wiki%E3%81%BE%E3%81%A8%E3%82%81%E3%83%9A%E3%83%BC%E3%82%B8)
+### [共同編集wikiまとめページ](https://github.com/careerbeat/dit-ehime/wiki/%E5%85%B1%E5%90%8C%E7%B7%A8%E9%9B%86wiki%E3%81%BE%E3%81%A8%E3%82%81%E3%83%9A%E3%83%BC%E3%82%B8)
 
 ### [疑問点管理表(3/14更新)](https://docs.google.com/spreadsheets/d/1YPuMOaOMsJR_qtxod_8Fj4KHcyIE4jb8fGV2eY2Y5_8/edit#gid=1797178051)
 
