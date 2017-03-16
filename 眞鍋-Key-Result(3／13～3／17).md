@@ -91,3 +91,41 @@ X Window Systemの標準ウィンドウマネージャ：twm
   - /etc/X11/xdm/Xsetup_0：xdm-configから参照され、壁紙など設定
 - /etc/X11/xdm/Xresources：ログイン画面の背景色やグリーティングメッセージ(ログイン画面に表示するメッセージ)の設定
 - /etc/X11/xdm/Xsession：ログイン後に起動するプログラムの設定
+
+# 3／15
+## cronについて
+- 決められた時刻に特定のコマンドを定期的に実行する機能
+- crontabコマンドによって定期的に実行するコマンドと時刻を設定する
+- crontabコマンドはデーモンcrond(/usr/sbin/crond,RedHat)またはcron(/usr/sbin/cron,Deiban)によって実行される
+- cronから起動されるanacron(/usr/sbin/anacron)によって、システム保守ための定期なコマンド実行が行われる
+
+### crontabコマンド
+- システムの設定ファイルは/etc/crontab、ユーザーの設定ファイルは/var/spool/cronの下のユーザー名ファイルである
+  <pre>
+  [/etc/crontabの書式]
+  分 時 日 月 曜日 (ユーザー名) コマンド
+　・分：0-59
+　・時：0-23
+　・日：1-31
+　・月：1-12
+　・曜日：0-6(0が日曜)
+  </pre>
+
+- 数字指定以外に特殊なフィールド表記も使用できる
+  - *：全範囲
+  - -：指定範囲
+  - ,：リスト
+  - /：間隔
+- 設定ファイルの設定はcrontabコマンドで行う
+  - -eオプション：編集
+  - -lオプション：表示
+  - -rオプション：削除
+- /etc/cron.allowと/etc/cron.denyによってユーザーのcrontabコマンドの実行を制限できる
+
+### at、batchコマンド
+- 指定したコマンドを1回だけ実行する(atは指定した時刻、batchはシステム負荷が低くなったとき)
+  <pre>
+  at オプション 時間
+  batch オプション
+- /etc/at.allowと/etc/at.denyによってユーザーのat、batchコマンドの実行を制限できる
+  </pre>
