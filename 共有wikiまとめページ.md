@@ -14,4 +14,4 @@
 
 ## 7. [第七章 ログの取得](https://hackmd.io/OwTgjAhgDAzFCmBaATBAbBRAWN8uIhAGNlF54BWAIxCggBMqKAOIoA==)
 
-## 8. [第八章 監視と傾向分析]
+## 8. [第八章 監視と傾向分析]()
