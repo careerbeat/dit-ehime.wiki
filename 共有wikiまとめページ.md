@@ -1,4 +1,4 @@
-# 共有wikiのまとめページです。
+# 共有wikiのまとめページ
 
 ### 1. [第一章 Unixシステムセキュリティ](https://hackmd.io/CwQwjATMDsCsCcBaYAjNyCmpEA4MGMdF5gdIAzFDEAE3nyA=)
 
