@@ -16,7 +16,7 @@
 ---
 ## よく使う項目
 
-### [wiki共有編集まとめ](https://github.com/careerbeat/dit-ehime/wiki/%E5%85%B1%E6%9C%89wiki%E3%81%BE%E3%81%A8%E3%82%81%E3%83%9A%E3%83%BC%E3%82%B8)
+### [共同編集wikiまとめページ](https://github.com/careerbeat/dit-ehime/wiki/%E5%85%B1%E6%9C%89wiki%E3%81%BE%E3%81%A8%E3%82%81%E3%83%9A%E3%83%BC%E3%82%B8)
 
 ### [疑問点管理表(3/14更新)](https://docs.google.com/spreadsheets/d/1YPuMOaOMsJR_qtxod_8Fj4KHcyIE4jb8fGV2eY2Y5_8/edit#gid=1797178051)
 
