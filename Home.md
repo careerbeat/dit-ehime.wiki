@@ -14,6 +14,8 @@
 ---
 ## よく使う項目
 
+### [Bチーム作業スケジュール(リスケ)](https://docs.google.com/spreadsheets/d/1z4pg1GeC-Vvt4UYnSWhqolsrP3ZAWNBw00spaNXuDKw/edit#gid=1926435030)
+
 ### [共同編集wikiまとめページ](https://github.com/careerbeat/dit-ehime/wiki/%E5%85%B1%E5%90%8C%E7%B7%A8%E9%9B%86wiki%E3%81%BE%E3%81%A8%E3%82%81%E3%83%9A%E3%83%BC%E3%82%B8)
 
 ### [疑問点管理表(3/21更新)](https://docs.google.com/spreadsheets/d/1hGGLGwIxxIGjDsG6WFGBrCCCmPJII66G8rXn_GnkJW4/edit#gid=1797178051)
