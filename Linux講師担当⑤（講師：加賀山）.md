@@ -34,6 +34,7 @@ vi /etc/xinetd.d/telnet<br>
 1. server = /usr/sbin/tcpd<br>
 2. server_flags = /usr/sbin/in.telnetd<br>
 /etc/init.d/xinetd restart<br>
+
 ④allowの設定変更<br>
 vi /etc/hosts.allow<br>
 in.telnetd : ALL : spawn (/usr/bin/logger -i -p auth.info \%d\: connected from %h) &<br>
