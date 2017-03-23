@@ -15,3 +15,4 @@
 ### 7. [第七章 ログの取得](https://hackmd.io/OwTgjAhgDAzFCmBaATBAbBRAWN8uIhAGNlF54BWAIxCggBMqKAOIoA==)
 
 ### 8. [第八章 監視と傾向分析](https://hackmd.io/OwFgjAzAZgDARnAtAEwsAHIkzhIJxRwCGiecIEMApssgGwgJA===)
+### 11. [第十一章 復旧と対応](https://hackmd.io/IYYwLAHADAnGCsBaARgUwgdkWAjMgbIsPgEyooDM8AZqsBgCb4b4VA==)
