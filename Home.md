@@ -18,6 +18,6 @@
 
 ### [共同編集wikiまとめページ](https://github.com/careerbeat/dit-ehime/wiki/%E5%85%B1%E5%90%8C%E7%B7%A8%E9%9B%86wiki%E3%81%BE%E3%81%A8%E3%82%81%E3%83%9A%E3%83%BC%E3%82%B8)
 
-### [疑問点管理表(3/21更新)](https://docs.google.com/spreadsheets/d/1hGGLGwIxxIGjDsG6WFGBrCCCmPJII66G8rXn_GnkJW4/edit#gid=1797178051)
+### [疑問点管理表(3/27更新)](https://docs.google.com/spreadsheets/d/1Cm2yBU_MhTLK09ohKBtWyFzI4B5wUqwWEZAJX4MVxjQ/edit)
 
-### [進捗管理表(3/21更新)](https://docs.google.com/spreadsheets/d/1lW7Wc6FCo6u2fjzZ717wq56T8ONRME4vgvXrHHkwfok/edit#gid=1141791916)
+### [進捗管理表(3/27更新)](https://docs.google.com/spreadsheets/d/1poIfp0w05kVCv4m-guLk_GiI-gsvK1Jl8nwNI1alr70/edit#gid=441296618)
