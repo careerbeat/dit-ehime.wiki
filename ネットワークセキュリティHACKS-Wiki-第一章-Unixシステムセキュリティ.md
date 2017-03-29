@@ -1030,6 +1030,30 @@ charttr +拡張属性 対象
 
 capabilityの設定変更にはlcapなどのユーティリティツールを用いると良い
 
+### capabilityとは
+rootの権限を細かく分けて、その細かい権限を必要最小限だけ与えることで、
+セキュリティを向上しようというもの。<br>
+つまりrootか非rootかではなく、もっと細かい単位で権限を与えることが可能。
+
+### capbilityの設定確認方法
+<pre>
+cat /usr/include/linux/capability.h | grep CAP
+</pre>
+
+### capabilityの設定ステータス
+- permitted (許可)
+  - 実行したときに許可されるケーパビリティセット。
+  - 実行前のプロセスの permitted と関係なく、プロセスに設定される。
+- inheritable (継承可能)
+  - 実行したときに継承されるケーパビリティセット。
+- effective (実効)
+  - これは、1ビットの情報で集合ではない。
+  - これが設定されていないと、実行したときにプロセスの permitted が設定されない。
+詳しくは下記ページの「スレッドケーパビリティセット」、「ファイルケーパビリティ」を参照<br>
+[Man page of CAPABILITIES](https://linuxjm.osdn.jp/html/LDP_man-pages/man7/capabilities.7.html)
+設定時はこれらの頭文字をとって「p」「i」「e」を各capabilityに設定します。<br>
+<br>
+
 ## 確認方法
 
 適当なファイルを作成して「追加のみ許可」属性を設定します。
@@ -1056,6 +1080,57 @@ This is test
 </pre>
 
 追記は成功したので、これで正常に「追加のみ許可」属性を設定することができました。
+
+### 確認方法(その２)
+rootでないと`cat`することができない`/etc/shadow`ファイルをユーザーで`cat`できるようにする<br>
+※この設定は百害あって一利なしなので確認が終わり次第削除しましょう。
+<br>
+ユーザー`dojo`用に `/bin/cat` をコピー
+<pre>
+# su - dojo
+$ cp /bin/cat ./mycat
+</pre>
+ファイルの読み出し権限のチェックとディレクトリの読み出しと実行の権限チェックを行うcapabilityを設定します。<br>
+詳しいcapabilityの説明は [Man page of CAPABILITIES](https://linuxjm.osdn.jp/html/LDP_man-pages/man7/capabilities.7.html) を参照してください。<br>
+capabilityの設定には`setcap`コマンドを使用します。
+<pre>
+$ sudo setcap cap_dac_read_search=eip ./mycat
+</pre>
+※ここで、`dojoはsudoersファイル内にありません`と出た方は、<br>
+sudo設定ファイル内の`wheel  ALL=(ALL)  ALL`設定が無効になっているからだと思います。<br>
+設定変更が面倒であれば、rootユーザーで`/home/dojo/mycat`に設定してください。<br>
+<br>
+設定できたら確認します。<br>
+設定の確認には`getcap`コマンドを使用します。
+<pre>
+$ getcap ./mycat
+./mycat = cap_dac_read_search+eip
+</pre>
+上記のようになっていれば設定完了です。確認します。<br>
+まず、通常の`cat`コマンドで`/etc/shadow`ファイルが実行できないことを確認。
+<pre>
+$ cat /etc/shadow
+cat: /etc/shadow: 許可がありません
+</pre>
+設定した`./mycat`を使用して実行できることを確認します。
+<pre>
+./mycat /etc/shadow
+(略)
+bin:*:15980:0:99999:7:::
+daemon:*:15980:0:99999:7:::
+adm:*:15980:0:99999:7:::
+(以下略)
+</pre>
+capabilityの削除には`setcap`コマンドに`-r`オプションを指定します。<br>
+設定を削除して、`./mycat`で`/etc/shadow`を実行できないことを確認します。
+<pre>
+$ sudo setcap -r ./mycat
+$ getcap ./mycat
+$ ./mycat /etc/shadow
+./mycat: /etc/shadow: 許可がありません
+</pre>
+大まかな流れとしては、設定したいcapabilityを調べて、`setcap`コマンドで「permitted」「effective」を設定すれば、<br>
+capabilityの設定ができます。
 
 # HACK#6 管理権限の分担化
 ## 概要
