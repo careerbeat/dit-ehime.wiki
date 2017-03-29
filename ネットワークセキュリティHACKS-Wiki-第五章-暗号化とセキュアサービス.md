@@ -74,7 +74,88 @@ DovecotやPostfixで電子メールを送受信メールを暗号化するには
 
 下記で証明書と鍵の作成方法も合わせて詳しく解説する
 
-## 確認方法：TODO
+## 確認方法
+#### DNSの設定
+- 「XXXXX.XXX」のドメインを指定して、自ホストで名前解決を行うように設定します<br>
+例：kubota.soc → 192.168.1.125<br>
+例：mail.kubota.soc → 192.168.1.125
+
+#### sendmail の無効化
+- Postfixを使用するので、下記コマンドでsendmailを停止させ、自動起動しないようにします
+
+ <pre>
+ /etc/rc.d/init.d/sendmail stop
+ chkconfig --del sendmail
+ </pre>
+
+#### Postfix(メール転送エージェント)とDovecot(POP/IMAPサーバソフトウェア)のインストール
+
+<pre>
+yum -y install postfix
+yum -y install dovecot
+</pre>
+
+#### 秘密鍵・自己証明書の作成(TLS/SSL用)
+<b>※ホスト名やドメイン名はDNSで設定したものにしてください(今回はkubota.socを使用します)</b>
+
+1. まず、秘密鍵・自己証明書の作成用ディレクトリに移動します
+
+ <pre>
+ cd /etc/pki/tls/certs/
+ </pre>
+
+1. 次に、オリジナルのMakeファイルをバックアップします
+
+ <pre>
+ cp -ip Makefile Makefile.org
+ </pre>
+
+1. 次に、サーバー用証明書有効期限を1年から10年に変更します
+
+ <pre>
+ sed -i 's/365/3650/g' Makefile
+ </pre>
+
+1. 次に、サーバー用秘密鍵・自己証明書を作成します
+
+ <pre>
+ make mail.kubota.soc.crt
+ </pre>
+ 
+ 以下のような質問がされるので、適切に入力します
+
+ <pre>
+ Enter pass phrase:1234（← 入力内容は表示されません）
+ Verifying – Enter pass phrase:1234（← 入力内容は表示されません）
+ Enter pass phrase for server.key:1234（← 入力内容は表示されません）
+ Country Name (2 letter code) [GB]:JP
+ State or Province Name (full name) [Berkshire]:＜空エンター＞
+ Locality Name (eg, city) [Newbury]:＜空エンター＞
+ Organization Name (eg, company) [My Company Ltd]:＜空エンター＞
+ Organizational Unit Name (eg, section) []:＜空エンター＞
+ Common Name (eg, your name or your server’s hostname) []:mail.kubota.soc
+ Email Address []:＜空エンター＞
+ </pre>
+
+1. 次に下記コマンドでサーバー用秘密鍵からパスワードを削除します
+
+ <pre>
+ # openssl rsa -in mail.apar.jp.key -out mail.apar.jp.key
+ Enter pass phrase for server.key:1234（← 入力内容は表示されません）
+ </pre>
+
+1. 最後にサーバー用秘密鍵の場所を変更します
+
+ <pre>
+ mv /etc/pki/tls/certs/mail.kubota.soc.key /etc/pki/tls/private/
+ </pre>
+ 
+ 最終的に秘密鍵と証明書は下記に格納されています
+ 
+ <pre>
+ /etc/pki/tls/certs/mail.kubota.soc.crt
+ /etc/pki/tls/private/mail.kubota.soc.key
+ </pre>
 
 # HACK#55 ApacheでのSSLとsuEXECの利用
 ## 概要
@@ -87,7 +168,9 @@ DovecotやPostfixで電子メールを送受信メールを暗号化するには
 → 複数のユーザーが共有しているWebサーバーでは、SSIの実行で悪影響が及ぶ可能性がある<br>
 (アカウント情報へのアクセスが許されるなど)
 
-## 実践
+## 背景
+
+## 前提知識
 CentOS6.8にインストール済みのApacheはバージョン2.2.15なので、Apache 2.X系について解説していく
 
 Apache 2.X系ではSSL機能がデフォルトで実装されているので、設定のみで機能が利用できる
