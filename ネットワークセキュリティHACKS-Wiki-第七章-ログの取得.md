@@ -246,7 +246,96 @@ HACK#73のようにサービスごとにログを分類したとしても、監�
 
 下記でLogwatchのインストール、利用方法を解説する
 
-## 確認方法:TODO
+### 確認方法
+
+まずはLogwatchのインストールを行います。
+
+本にはソースをダウンロードしてコンパイルをしてますが、現在はyumコマンドでインストールすることができます。
+
+```
+# yum install logwatch
+```
+
+インストールが完了すると`logwatch`コマンドが使えるようになります。
+
+<pre>
+# logwatch
+</pre>
+
+logwatchコマンドのみを打つと画面にはなにも出力されず、メールのみが送信されます。デフォルトの設定ではrootに対して送信されるようになっています。
+
+<pre>
+# mail
+(前略)
+>N 14 logwatch@localhost.l  Tue Mar 21 14:28  42/1508  "Logwatch for localhost.localdomain (Linux)"
+& 14
+Message 14:
+From root@localhost.localdomain  Tue Mar 21 14:28:38 2017
+Return-Path: <root@localhost.localdomain>
+X-Original-To: root
+Delivered-To: root@localhost.localdomain
+To: root@localhost.localdomain
+From: logwatch@localhost.localdomain
+Subject: Logwatch for localhost.localdomain (Linux)
+Content-Type: text/plain; charset="iso-8859-1"
+Date: Tue, 21 Mar 2017 14:28:38 +0900 (JST)
+Status: R
+
+
+ ################### Logwatch 7.3.6 (05/19/07) #################### 
+        Processing Initiated: Tue Mar 21 14:28:38 2017
+        Date Range Processed: yesterday
+                              ( 2017-Mar-20 )
+                              Period is day.
+      Detail Level of Output: 0
+              Type of Output: unformatted
+           Logfiles for Host: localhost.localdomain
+  ################################################################## 
+ 
+ --------------------- Disk Space Begin ------------------------ 
+(以下略)
+</pre>
+
+このように、メールでログのレポートが届けられます。
+
+標準出力として画面に出力したい場合はオプションに「--print」と付けることでできます。
+
+その他、logwatchのオプションには以下のようなものがあります。
+
+|オプション|説明|
+|-----|-----|
+|--print|結果を画面出力する|
+|--save|指定したファイルに出力する|
+|--mailto|指定したメールアドレスにメールが届く|
+|--range|対象期間を設定する|
+|--detail|ログの詳細レベルを変更する|
+|--service|指定したサービスのログのみを表示する|
+|--logfile|指定したログファイルのみをチェックする|
+
+また、これらのデフォルトの設定は「/usr/share/logwatch/default.conf/logwatch.conf」に記述されています。
+
+設定内容を変更したい場合は、デフォルトのファイルを変更するのではなく、「/etc/logwatch/conf/logwatch.conf」に変更したい内容を記述することで設定できます。
+
+ただ、一つ一つ設定項目を記述していくのが面倒な場合はデフォルトの設定を全てコピーし、その上で変更したい箇所を修正しても良いです。
+
+#### 主な設定内容
+
+|オプション|設定例|説明|
+|-----|-----|-----|
+|LogDir|/var/log|ログの格納先|
+|MailTo|hoge@hoge.jp|メールの送信先|
+|Detail|Med|ログの詳細レベル。0～10の整数、または「Low」「Med」「High」で指定|
+|Archives|Yes|アーカイブも参照するか|
+|HostLimit|Yes|転送されてきたログも対象に含めるか|
+|Range|yesterday|いつのログファイルをチェックするか。「All」「Today」「Yesterday」から選んで設定|
+
+\(詳しくは[こちら](http://www.server-memo.net/tips/server-operation/logwatch.html)を参照\)
+
+また、本に書かれている通り、`cron`で定期的に1日1回メールが送信されるようにすると日毎にログを管理できるので良いでしょう。
+
+なおこの設定は、yumでlogwatchをインストールすると、自動的にcronに登録されて毎日logwatchが実行されるようになるので、確認しておきましょう。（設定ファイルは「/etc/cron.daily/0logwatch」）
+
+これらの設定を適切に行って、効果的にログのレポートが見れるようにし、重要なログを見逃さないようにしましょう。
 
 # HACK#76 ログの自動監視
 ## 概要
@@ -457,7 +546,7 @@ sshでのログインをクライアント側で失敗した際のログが暗�
 0x0000:  4500 00f9 b00a 4000 4006 059e c0a8 014d  E.....@.@......M
 0x0010:  c0a8 01b9 8a22 0202 8891 91fa bc16 9392  ....."..........
 0x0020:  8018 013c 40d6 0000 0101 080a 0055 79d0  ...<@........Uy.
-0x0030:  0068 c05b 1703 0200 c0bf a094 a727 b3b7  .h.[.........'..
+0x0030:  0068 c05b 1703 0200 c0bf a094 a727 b3b7  .h.[.........''..
 0x0040:  e469 21e5 a17a 11ce 0d56 cd7b 878a c688  .i!..z...V.{....
 0x0050:  c3a9 0da0 8aa8 a9e2 5949 34ac 1543 9c35  ........YI4..C.5
 0x0060:  ab7f 8c3d 5bb5 4a96 f779 b367 3bd8 f11f  ...=[.J..y.g;...
@@ -471,7 +560,7 @@ sshでのログインをクライアント側で失敗した際のログが暗�
 0x00e0:  4d0d 9d38 568e efcf 0fe8 7447 653c 7b78  M..8V.....tGe<{x
 0x00f0:  1fbd 2be5 214f c1d4 86                   ..+.!O...
 ```
-  
+
 設定前ではログの内容が見えてしまっているが、設定後には暗号化されており盗聴することができないようになっている。
 
 # HACK#78 プロセス監視によるユーザーの行動記録
@@ -511,8 +600,8 @@ http://www.usupi.org/sysad/140.html
 
 ## 確認方法
 
-まず、プロセスアカウンティングを行うpsacctパッケージをインストールしましょう
-(CentOS 6.8 の場合はデフォルトでインストールされています)
+まず、プロセスアカウンティングを行うpsacctパッケージをインストールしましょう。
+(CentOS 6.8 の場合はデフォルトでインストールされているので、この操作は必要ないです)
 
  <pre>
  # yum install -y psacct
@@ -684,7 +773,7 @@ Linuxの理解が深まった時、役に立てる時が来るのではないで
 
 # HACK#79 コンピュータの集中監視
 ## 概要
-- ossec HIDSを用いてネットワーク上に接続されたシステムの状態を詳細に監視して、不正アクセスの兆候を発見できるようになる
+- IDSツールを用いてネットワーク上に接続されたシステムの状態を詳細に監視して、不正アクセスの兆候を発見できるようになる
 - コンピュータを単に強固にするだけでは未知の脅威から防御することができない
 - 防御できないものに関しては即座に発見して、迅速な対応をとらなければならない
 
@@ -700,96 +789,365 @@ Linuxの理解が深まった時、役に立てる時が来るのではないで
 つまり、不正アクセスを完全に防御することは不可能なので、不正アクセスされたときに以下に早く気付いて対策をとれるかということが重要になってくる
 
 ## 前提知識
-ossec HIDSは統合監視ツールで、下記のような特徴を持つ
+本で紹介されている「ossec HIDS」は統合監視ツールで、下記のような特徴を持つ
 - 多種多様な形態のログファイルの相関分析を行うことができる
 - Windows、Unix等様々なOSに対応しており、クライアント-サーバ方式で大規模なネットワークシステムの監視も行える
 
 ※Windowsではクライアント側のossecのみ提供されている
 
-下記でCentOS6.8とWindows8におけるossec HIDSを用いた監視方法について解説する
+だが、2016年8月18日に[JVN](https://jvn.jp/nav/jvn.html)より「OSSEC」にはXSSの脆弱性があることが公表された。
+
+以下引用(サイト: http://www.security-next.com/072863)
+
+> # オープンソースIDS「OSSEC」向けウェブUIに脆弱性 - 利用は非推奨
+
+>オープンソースのIDS「Open Source HIDS Security（OSSEC）」向けに提供されているウェブユーザーインターフェースに脆弱性が含まれていることがわかった。修正版が公開されているものの、メンテナンスは中断しており、利用は非推奨とされている。
+
+>脆弱性情報のポータルサイトであるJVNによれば、「OSSEC Web UI」にクロスサイトスクリプティング（XSS）の脆弱性「CVE-2016-4847」が含まれていることが判明したもの。ウェブブラウザ上で任意のスクリプトを実行されるおそれがある。
+
+>同脆弱性は、馬場将次氏が情報処理推進機構（IPA）へ報告したもので、修正にあたりJPCERTコーディネーションセンターが調整を行った。
+
+>同ソフトは、「同0.8」の段階ですでにメンテナンスが行われていない状況だが、OSSECの開発チームでは、今回の報告を受けて2015年12月末に同脆弱性を解消するパッチ「OSSEC Web UI 0.9」を公開している。
+
+>しかしながら、メンテナンスを実施していないことを理由に開発チームでは同ソフトの利用を避け、他製品を利用するよう推奨。同プロジェクトのメンテナンスに興味がある開発者を募集している。
+
+内容を簡単に要約すると、この報告の脆弱性の修正は行ったが、開発団体はそれ以降メンテナンスを実施していないため「OSSEC」を利用するのは非推奨としている。
+
+つまり、「OSSEC」をメンテナンスする企業や団体が現れない限り、脆弱性に対する対策は行われないので、利用するにはリスクを伴うことになる。
+
+一応これからメンテナンスを行う企業や団体が現れた時のために、「ossec HIDS」を用いた監視方法について解説するが、実務では使用しないように。使うとしても、「IDS」を理解することを目的として使うこと。
+
+ちなみに、OSSECの代わりになるHIDSとしては以下のようなものがある。
+
+## Tripwire
+> ## Tripwireとは？
+> Tripwireとは、コンピュータに保存された情報の変更管理や改竄検知などができるソフトウェア。同名のTripwire社が開発しており、無償で公開されているオープンソース版と、同社が販売している商用版がある。
+
+> ファイルやフォルダ/ディレクトリの変更を監視し、いつどのように変更されたかを知ることができる。不正に改竄されたり意図せず破損してしまった場合には以前の状態に戻すことができる。
+
+> 外部からの不正なアクセスによりシステムが改変されたり重要なファイルが改竄されたりした場合にこれを知ることができることから、ホスト型IDS(Intrusion Detection System：侵入検知システム)の一種として分類されることもある。
+
+>また、システムファイルやプログラムファイルを監視させることで、システムの管理や更新が正常に実施されたか確認し、異常がある場合は元の状態に復旧したり原因を調べたりすることもできるため、システム管理ソフトとして紹介されることもある。
+
+(引用: http://e-words.jp/w/Tripwire.html)
+
+また、Tripwireにおいてはこのような記述もあります。
+
+> 変更検知のデファクトスタンダードTripwire
+
+>またクレジットカードの国際カードブランド5社 (American Express、Discover、JCB、MasterCard、VISA) 共同で策定した情報セキュリティ標準の PCI DSS に要求されるセキュリティ・コンプライアンスの遵守のために Tripwire 製品の使用が事実上必須となりました。
+
+(引用: https://www.tripwire.co.jp/about/)
+
+## AIDE
+> ## AIDEとは？
+>AIDEとはAdvanced Intrusion Detection Environment の略で、オープンソースの改ざん・侵入検知システムです。
+
+>おもにサーバホストのファイル改ざん・侵入検知の機能を有しています。
+
+>この分野では『Tripwire』が最も有名です。
+
+>AIDEの魅力としては、CentOSやRedhatであれば、外部レポジトリを用いることなく、オリジナルのパッケージが使えることです。
+
+(引用: http://techblog.clara.jp/2015/04/aide_install_and_setting/)
+
+>Tripwire
+　Tripwireには、OSS（GPLv2）のものと有償のものがあります。
+　OSS版であれば、すぐに使いはじめることが可能ですし、歴史も長いので情報も多いです。
+　しかし、2000年ごろに有償化され、現在OSSとして入手できるのはLinux版だけです。
+　CentOS 6では、EPELリポジトリから入手することが出来ます。
+AIDE
+　AIDEは、OSS（GPL）です。
+　Tripwireが有償化されたため、代替品として使われることが多くなりました。
+　CentOS 6では、標準リポジトリ（base）に含まれています。
+
+(引用: https://www.fl-ops.com/mori-dojo/archives/53)
+
+これらを考慮すると、実運用で使用する場合はデファクトスタンダードにもなっている「Trip wire」を利用するのが良いでしょう。
 
 ## 確認方法
-#### CentOS6.8の場合
-1. まず、ossecのソースアーカイブを入手して展開しましょう
 
- <pre>
- wget https://bintray.com/artifact/download/ossec/ossec-hids/ossec-hids-2.8.3.tar.gz
- tar xvzf ossec-hids-2.8.3.tar.gz
- </pre>
+### OSSEC
 
-1. 展開したディレクトリ内の```install.sh```を実行してossecをインストールしましょう
+これから記載するのは「CentOS6.8」の場合です。他のバージョンを利用している場合は適宜そのバージョンに置き換えてください。
 
- <pre>
- cd ossec-hids-2.8.3
- . install.sh
- </pre>
+まず、ossecのソースアーカイブを入手して展開しましょう
 
-1. インストール中の問い合わせには主に下記のものがあります
+下記サイトより[Server/Agent]と[Web UI]の最新のバージョンを入手します。
+(現在2017/03/21の時点で、[Server/Agent]は2.9、[Web UI]は0.9)
+[\[Server/Agent\]](https://github.com/ossec/ossec-hids/releases)
+[\[Web UI\]](https://github.com/ossec/ossec-wui/releases)
+(元サイト: http://ossec.github.io/downloads.html)
 
- * 「どの種類のインストールを選択しますか」<br>
- local：1台のコンピュータ上でossecすべてを実行する場合、agent,server：クライアント-サーバ方式にする場合<br>
- 今回はクライアント-サーバ方式で構成します<br>
- 先にサーバーにインストール(server)して、あとでクライアントにインストール(agent)します
- * 「整合性検査を行うデーモンを実行させますか?」<br>
- 整合性検査：ファイルが改ざんされていないかを定期的にチェックします
- * 「rootkit 検知エンジンを実行させますか?」<br>
- rootkit：侵入(攻撃)者がコンピュータへのアクセスに成功したあとで実行するソフトウェアツールのセット
- * 「アクティブレスポンスを有効にしますか?」<br>
- アクティブレスポンス：既知の侵入者のIPアドレスを一定時間、自動的に遮断する機能
- * 「OSSEC HIDS サーバの IP/hostname アドレスは何ですか?」(agentを選択した場合)<br>
- serverをインストールしたコンピュータのIPアドレスを指定します
+左側にある「Latest release」をクリックすることで最新のバージョンのリンクに飛べます。下の方にスクロールして「Downloads」から「Source code(tar.gz)」を入手しましょう。
 
-1. 下記の操作をserver上で行い、serverで管理するagentを登録します
+ダウンロードしたら任意の場所に解凍します。
 
- <pre>
- \# /var/ossec/bin/manage_agents
- ：
- Choose your actions: A,E,L,R or Q: a ← agentを登録する場合はaを入力します
- ： A name for the new agent: dojo.local ← agentの名前を入力します
- The IP Address of the new agent: 192.168.1.80 ← agentのIPアドレスを入力します
- ：
- Confirm adding it?(y/n) : y ← yを入力してagentを登録します
- </pre>
+<pre>
+# tar xf ossec-hids-2.9.0.tar.gz 
+# tar xf ossec-wui-0.9.tar.gz 
+</pre>
 
-1. agentの登録に続いて、agentに与える鍵を生成します<br>
-生成した鍵をagentがインポートするとserverと通信できます
+それではまず、HIDSの方からインストールしましょう。
 
- <pre>
- ：
- Choose your actions: A,E,L,R or Q: e ← 鍵を生成する場合はeを入力します
- ：
- Provide the ID of the agent to extract the key (or '\q' to quit): 001 ← agentのIDを入力します
- </pre>
+展開したディレクトリ「ossec-hids-2.9.0」内に移動し、```install.sh```を実行してossecをインストールしましょう
 
-1. 下記の操作をagent上で行い、server上で生成した鍵をagentにインポートします
+インストール中の問い合わせには主に下記のものがあります
 
- \# /var/ossec/bin/manage_agents
- ：
- Choose your action: I or Q: i ← 鍵をインポートする場合はiを入力します
- ：
- Paste it here (or '\q' to quit): ← ここにserver上で生成した鍵をペーストします
- ：
- Confirm adding it?(y/n) : y ← yを入力してagentに鍵をインポートします
- </pre>
+* 「どの言語にしますか」
+  * 「jp」と入力すると日本語になる
+  
+* 「どの種類のインストールを選択しますか」
+  * local：1台のコンピュータ上でossecすべてを実行する場合
+  * agent,server：クライアント-サーバ方式にする場合 (← 今回はこれ)
 
-1. server上およびagent上でossecを起動して監視を開始します
+* OSSEC HIDS のインストール先を選択してください [/var/ossec]:
+  * 特に指定がなければ「空Enter」で「/var/ossec」にインストールします。
 
- <pre>
- /var/ossec/bin/ossec-control start
- </pre>
+* 「整合性検査を行うデーモンを実行させますか?」
+  * 整合性検査：ファイルが改ざんされていないかを定期的にチェックします
+* 「rootkit 検知エンジンを実行させますか?」
+  * rootkit：侵入(攻撃)者がコンピュータへのアクセスに成功したあとで実行するソフトウェアツールのセット
+* 「アクティブレスポンスを有効にしますか?」
+  * アクティブレスポンス：既知の侵入者のIPアドレスを一定時間、自動的に遮断する機能
+* 「OSSEC HIDS サーバの IP/hostname アドレスは何ですか?」(agentを選択した場合)
+  * serverをインストールしたコンピュータのIPアドレスを指定します
 
-#### Windows8の場合
+今回はクライアント-サーバ方式で構成します。
+実務では1台のコンピュータでIDSを構成することは業務形態上(SOCなど)、あまり考えにくいため、こちらを採用します。
 
-1. まず、```http://ossec.github.io/downloads.html```からossec agentのexeファイルダウンロードします
+では先にサーバーにインストール(server)して、あとでクライアントにインストール(agent)します。
 
-1. 上記でダウンロードしたexeファイルを実行してインストールします
+<pre>
+# cd ossec-hids-2.9.0
+# . install.sh
+  ** Para instalação em português, escolha [br].
+  ** 要使用中文进行安装, 请选择 [cn].
+  ** Fur eine deutsche Installation wohlen Sie [de].
+  ** Για εγκατάσταση στα Ελληνικά, επιλέξτε [el].
+  ** For installation in English, choose [en].
+  ** Para instalar en Español , eliga [es].
+  ** Pour une installation en français, choisissez [fr]
+  ** A Magyar nyelvű telepítéshez válassza [hu].
+  ** Per l'installazione in Italiano, scegli [it].
+  ** 日本語でインストールします．選択して下さい．[jp].
+  ** Voor installatie in het Nederlands, kies [nl].
+  ** Aby instalować w języku Polskim, wybierz [pl].
+  ** Для инструкций по установке на русском ,введите [ru].
+  ** Za instalaciju na srpskom, izaberi [sr].
+  ** Türkçe kurulum için seçin [tr].
+  (en/br/cn/de/el/es/fr/hu/it/jp/nl/pl/ru/sr/tr) [en]: (← jpと入力)
+ OSSEC HIDS v2.9.0 インストールスクリプト - http://www.ossec.net
 
-1. CentOS6.8の場合と同様にserverにagentを登録して鍵を生成します
+ OSSEC HIDS のインストール作業を始めます．
+ 事前に C コンパイラがシステムにインストールされてる必要があります．
 
-1. ossec agentを初回起動すると、serverのIPアドレスと鍵を問われるので入力して```Save```しておきます<br>
+  - システム: Linux localhost.localdomain 2.6.32-642.13.1.el6.x86_64
+  - ユーザ: root
+  - ホスト: localhost.localdomain
 
-1. 下記の操作でossec agentを起動して監視を開始します
 
- <pre>
- コンピュータの管理 -> サービスとアプリケーション -> サービス -> OSSEC HIDS -> サービスの開始
- </pre>
+  -- 続けるには ENTER を押してください．また，Ctrl-C で中止します． --
+
+
+1- どの種類のインストールを選択しますか (server，agent，local または help)? server
+
+  - Server インストールを選択しました.
+
+2- インストール環境を設定しています.
+
+ - OSSEC HIDS のインストール先を選択してください [/var/ossec]: 
+
+    - インストール先を以下に作成します  /var/ossec .
+
+3- 設定 OSSEC HIDS.
+
+  3.1- メール通知を希望しますか? (y/n) [y]: n
+
+   --- メール通知を無効にしました.
+
+  3.2- 整合性検査を行うデーモンを実行させますか? (y/n) [y]: n
+
+   - syscheck (整合性検査デーモン) は実行させません.
+
+  3.3- rootkit 検知エンジンを実行させますか? (y/n) [y]: n
+
+   - rootcheck (rootkit 検知) は実行させません.
+
+  3.4- アクティブレスポンスによりイベントが発生した際に特定の
+       コマンドを実行することができます．
+       例えば，ある IP アドレスを遮断することや特定のユーザ
+       に対してアクセスを無効にすることができます．
+       詳細な情報は以下にあります:
+       http://www.ossec.net/en/manual.html#active-response
+
+   - アクティブレスポンスを有効にしますか? (y/n) [y]: n
+
+     - アクティブレスポンスを無効にしました.
+
+  3.5- リモート syslog (port 514 udp) を有効にしますか? (y/n) [y]: y
+
+   - リモート syslog を有効にしました.
+
+  3.6- 以下のログを解析するための設定を準備しています:
+    -- /var/log/messages
+    -- /var/log/secure
+    -- /var/log/maillog
+
+ - 他のファイルを監視したい場合は，ossec.conf を変更し
+   新しいエントリーを追加してください．
+   設定に関するどんな質問にも我々の Web サイト http://www.ossec.net
+   を訪れることで答えることができます．
+</pre>
+
+上記画面まで表示されると、Enterの入力を求められ、入力するとインストールが始まります。
+
+そして、下記のメッセージが表示され、Enterを更に入力すると完了です。
+
+<pre>
+
+ - システムは Redhat Linux.
+ - 初期スクリプトはブート中に OSSEC HIDS を起動するよう修正しました．
+
+ - 設定が完全に終了しました.
+
+ - OSSEC HIDS を開始させます:
+      /var/ossec/bin/ossec-control start
+
+ - OSSEC HIDS を停止させます:
+      /var/ossec/bin/ossec-control stop
+
+ - 以下のファイルで設定についての確認と変更ができます /var/ossec/etc/ossec.conf
+
+
+	OSSEC HIDS の使用に感謝します．
+	あなたが何らかの質問，提案したいときや，バグを発見したときは，
+	contact@ossec.net まで連絡するか ossec-list@ossec.net にある
+	我々の公開メーリングリストを使ってください．
+    (http://www.ossec.net/main/support/)．
+
+	詳細な情報は http://www.ossec.net にあります．
+
+	---  ENTER を押すと終了します (以下，詳細な情報が続きます)．---
+
+ - エージェントを追加する前にアクセスするための認証が必要になります．
+   エージェントを追加するか削除する際は 'manage_agents' を実行してください:
+
+   /var/ossec/bin/manage_agents
+
+   詳細な情報は以下にあります: 
+   http://www.ossec.net/en/manual.html#ma
+
+</pre>
+
+上記画面のメッセージにもある通り、serverのインストールが完了したら「manage_agents」を実行するように求められます。
+
+下記の操作をserver上で行い、serverで管理するagentを登録しましょう。
+
+<pre>
+# /var/ossec/bin/manage_agents
+：
+Choose your actions: A,E,L,R or Q: a ← agentを登録する場合はaを入力します
+： A name for the new agent: dojo.local ← agentの名前を入力します
+The IP Address of the new agent: 192.168.1.80 ← agentのIPアドレスを入力します
+：
+Confirm adding it?(y/n) : y ← yを入力してagentを登録します
+</pre>
+
+agentの登録が完了したら、続いてagentに与える鍵を生成します。
+
+生成した鍵をagentがインポートするとserverと通信できます。
+
+<pre>
+：
+Choose your actions: A,E,L,R or Q: e ← 鍵を生成する場合はeを入力します
+：
+Provide the ID of the agent to extract the key (or '\q' to quit): 001 ← agentのIDを入力します
+
+Available agents: 
+   ID: 001, Name: ossec_client, IP: 192.168.1.125
+Provide the ID of the agent to extract the key (or '\q' to quit): 001
+
+Agent key information for '001' is: 
+MDAxIG9zc2VjX2NsaWVudCAxOTIuMTY4LjEuMTI1IGY2ZTdkY2U4MzhiNzY4NzQzZDIyZmZjMmRmOTIwZDNlOTEyMDhiY2RlOGY0MDcxMzg1M2VhODNlOWEyYzMwZjY=
+
+** Press ENTER to return to the main menu.
+(Enterを入力して完了)
+</pre>
+
+この時表示された「Agent key」の部分をコピーしておきましょう。後程必要になります。
+
+これでserverの設定は完了です。では次に、agentの設定を行いましょう。
+
+まずはserverと同様の手順で「OSSEC」をインストールします。
+
+差異がある部分のみ記述します。
+
+<pre>
+(前略)
+
+1- どの種類のインストールを選択しますか (server，agent，local または help)? agent
+
+  - Agent(client) インストールを選択しました.
+
+(中略)
+
+3- 設定 OSSEC HIDS.
+
+  3.1- OSSEC HIDS サーバの IP/hostname アドレスは何ですか?: 192.168.1.32
+
+   - サーバの IP を加えています 192.168.1.32
+
+(以下略)
+
+</pre>
+
+これでインストールは完了です。
+
+次に、下記の操作をagent上で行い、server上で生成した鍵をagentにインポートします
+
+<pre>
+# /var/ossec/bin/manage_agents
+：
+Choose your action: I or Q: i ← 鍵をインポートする場合はiを入力します
+：
+Paste it here (or '\q' to quit): ← ここにserver上で生成した鍵をペーストします
+：
+Confirm adding it?(y/n) : y ← yを入力してagentに鍵をインポートします
+Added.
+** Press ENTER to return to the main menu.
+(Enterを入力して終了する)
+</pre>
+
+これでagent側の設定が完了しました。
+
+あとは、server上およびagent上でossecを起動して監視を開始しましょう。
+
+設定が正しく行われていた場合、/var/ossec/logs/alertsの配下にアラートが書き出されます。
+アラートは発生年、付きで名前を付けられたディレクトリに、発生日のファイル名で格納されます。ここでは「/var/ossec/logs/alerts/2017/Mar/ossec-alerts-17.log」(2017/3/17)
+
+アラートファイルを参照すれば、クライアント側からの警告が書き込まれていることを確認できます。（以下の例はsshでの接続に失敗した時）
+
+<pre>
+    tail -f /var/ossec/logs/alerts/2017/Mar/ossec-alerts-17.log
+
+    ** Alert 1489725748.4720: - syslog,sshd,authentication_failed,
+    2017 Mar 17 13:42:28 (dojo.local) 192.168.1.80->/var/log/secure
+    Rule: 5716 (level 5) -> 'SSHD authentication failed.'
+    Src IP: ::1
+    User: root
+    Mar 17 13:42:30 dojo sshd[11508]: Failed password for root from ::1 port 42358 ssh2
+</pre>
+
+<pre>
+# /var/ossec/bin/ossec-control start
+</pre>
+
+以上でOSSECの説明は終わりです。
+
+冒頭にも説明しましたが、OSSECはメンテナンスがされておらず、脆弱性が晒される危険性は少なからずあるので、実運用では使用しないようにしましょう。
+
+### AIDEとTripwire
+導入方法についてはそれぞれ下記を参考にしてください。
+- AIDE (http://techblog.clara.jp/2015/04/aide_install_and_setting/)
+- Tripwire (http://www.itmedia.co.jp/enterprise/0209/11/n13.html)
