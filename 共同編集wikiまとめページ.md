@@ -16,4 +16,6 @@
 
 ### 08. [第八章 監視と傾向分析](https://hackmd.io/OwFgjAzAZgDARnAtAEwsAHIkzhIJxRwCGiecIEMApssgGwgJA===)
 
+### 09. [第九章 セキュアトンネル](https://hackmd.io/MYUwHAhgnDCMC0BWADAZgGbwCxQgJngCMA2dKeVLQqQiAE2HTWCA)
+
 ### 11. [第十一章 復旧と対応](https://hackmd.io/IYYwLAHADAnGCsBaARgUwgdkWAjMgbIsPgEyooDM8AZqsBgCb4b4VA==)
