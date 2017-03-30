@@ -627,7 +627,7 @@ ntopはネットワーク上でどのコンピュータがどこと通信して�
 
 ただし、ntopは様々な機能追加がされ、2013年にntopngに変わっているので、ntopngを用いた監視方法を解説する
 
-## 確認方法:TODO
+## 確認方法
 ### ntopngインストール
 書籍に記載されている`ntop`は2013年に`ntopng`へ変わりました。<br>
 [ntopはntopngへ変わっている](http://designetwork.hatenablog.com/entry/2016/01/25/ntop%E3%81%AFntopng%E3%81%AB%E5%A4%89%E3%82%8F%E3%81%A3%E3%81%A6%E3%81%84%E3%82%8B)
