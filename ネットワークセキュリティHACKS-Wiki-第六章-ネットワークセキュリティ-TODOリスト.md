@@ -67,6 +67,7 @@
 ## HACK#63 脆弱性のスキャン
 - [ ] 実践 → 前提知識へ修正(その際内容も確認)
 - [ ] 確認方法の整理、ブラッシュアップ
+- [ ] 詳しい使用方法を記載　参考：[Nessusスタートガイド](https://www.slideshare.net/RyuichiTomita/nessus-start-guidejprev1)
 
 ## HACK#64 時刻同期の確保
 - [ ] 実践 → 前提知識へ修正(その際内容も確認)
