@@ -28,6 +28,7 @@
 - [ ] chkconfigコマンド
 - [ ] root
 - [ ] IDS
+- [ ] HIDS
 - [ ] ファイアウォール
 - [ ] Windows
 - [ ] Unix
