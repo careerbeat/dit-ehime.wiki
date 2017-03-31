@@ -10,6 +10,8 @@
 
 [fdiskコマンド](https://github.com/careerbeat/dit-ehime/wiki/Wiki%E3%81%AB%E5%87%BA%E3%81%A6%E3%81%8F%E3%82%8B%E6%9C%AC%E3%81%A7%E3%81%AF%E3%82%AB%E3%83%90%E3%83%BC%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84%E5%BF%85%E8%A6%81%E6%83%85%E5%A0%B1#fdisk%E3%82%B3%E3%83%9E%E3%83%B3%E3%83%89)
 
+[Sendmail設定](https://github.com/careerbeat/dit-ehime/wiki/Wiki%E3%81%AB%E5%87%BA%E3%81%A6%E3%81%8F%E3%82%8B%E6%9C%AC%E3%81%A7%E3%81%AF%E3%82%AB%E3%83%90%E3%83%BC%E3%81%95%E3%82%8C%E3%81%AA%E3%81%84%E5%BF%85%E8%A6%81%E6%83%85%E5%A0%B1#sendmail%E8%A8%AD%E5%AE%9A)
+
 # {キーワード}
 ### 概要
 - 
