@@ -64,3 +64,34 @@ I/O size (minimum/optimal): 512 bytes / 512 bytes
 パーティション 1 は、シリンダ境界で終わっていません。
 /dev/sda2              64        1045     7875584   8e  Linux LVM
 ```
+
+# Sendmail設定
+### 概要
+- メールを送信するときに使用するプロトコルである、SMTPの認証機能を有効にします。
+- デフォルトではループバックアドレスからのアドレスのみ有効にしていますが、<br>
+他のネットワークインタフェースのアドレスからのアクセスを許可できるようにするためにこの設定を無効にします。
+
+```
+# cd /etc/mail
+# vim sendmail.mc
+...
+＜変更前＞
+dnl TRUST_AUTH_MECH(`EXTERNAL DIGEST-MD5 CRAM-MD5 LOGIN PLAIN')dnl
+dnl define(`confAUTH_MECHANISMS', `EXTERNAL GSSAPI DIGEST-MD5 CRAM-MD5 LOGIN PLAIN')
+
+↓ 先頭のdnlを外します
+
+＜変更後＞
+TRUST_AUTH_MECH(`EXTERNAL DIGEST-MD5 CRAM-MD5 LOGIN PLAIN')dnl
+define(`confAUTH_MECHANISMS', `EXTERNAL GSSAPI DIGEST-MD5 CRAM-MD5 LOGIN PLAIN')
+...
+
+...
+＜変更前＞
+DAEMON_OPTIONS(`Port=smtp,Addr=127.0.0.1, Name=MTA')dnl
+
+↓ 先頭にdnlをつけます
+
+＜変更後＞
+dnl DAEMON_OPTIONS(`Port=smtp,Addr=127.0.0.1, Name=MTA')dnl
+```
