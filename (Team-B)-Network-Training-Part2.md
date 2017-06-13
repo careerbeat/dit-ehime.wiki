@@ -44,6 +44,8 @@
 ---
 ## まとめ
 [Lady Maki's sister Team](https://github.com/careerbeat/dit-ehime/wiki/NetworkTraining-Part.2)
+[麻生太郎](https://github.com/careerbeat/dit-ehime/wiki/NetworkTraining2_aso)
+[サイキック☆YA](https://github.com/careerbeat/dit-ehime/wiki/NetworkTraining2_saiki)
 
 ---
 ## 追加課題
