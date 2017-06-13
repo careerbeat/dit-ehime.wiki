@@ -61,3 +61,19 @@ vm02のiptablesにSNATの設定を追加する。
 設定した後にvm01から ***192.168.100.3*** へpingを飛ばすと、
 vm03からの応答が帰ってきていることが確認できる。
 
+### 4. 結果
+vm01から ***192.168.100.3*** へpingを飛ばした際の結果を表示する。
+
+#### vm01
+***192.168.100.3*** にpingを飛ばす  
+<img src="https://user-images.githubusercontent.com/29361768/27070396-ce593b92-5053-11e7-82b1-1ebb9624a64f.PNG">
+
+#### vm02
+tcpdumpにより通信状況を確認する  
+<img src="https://user-images.githubusercontent.com/29361768/27070314-7c31bea2-5053-11e7-86fb-62734fb0bed8.PNG">
+
+<img src="https://user-images.githubusercontent.com/29361768/27070319-7f453830-5053-11e7-9692-9ef3d5e65b37.PNG">
+
+#### vm03
+tcpdumpにより通信状況を確認する  
+<img src="https://user-images.githubusercontent.com/29361768/27070322-81f3f206-5053-11e7-840e-2c3541cc1aed.PNG">
