@@ -33,7 +33,7 @@ vm02は他ホストへパケットを飛ばす必要があるため、/etc/sysct
 
 <img src ="https://user-images.githubusercontent.com/29361768/27067148-3a15a934-5044-11e7-8ba9-6b84be4bad92.PNG">
 
-ここで、vm01から*** 192.168.200.3 ***へパケットは送ることができないため、  
+ここで、vm01から ***192.168.200.3*** へパケットは送ることができないため、  
 vm01にスタックルーティングを追加し、vm02へ送るようにする。
 
 <img src ="https://user-images.githubusercontent.com/29361768/27067455-f7ec5d12-5045-11e7-959c-c5b96f47ce7d.PNG">
