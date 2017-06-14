@@ -37,3 +37,4 @@
 
 ## まとめ
 [Lady Maki's sister Team](https://github.com/careerbeat/dit-ehime/wiki/NetworkTraining-Part.3)
+[サイキック☆太郎](https://github.com/careerbeat/dit-ehime/wiki/NetworkTraining-Part.3)
