@@ -50,3 +50,6 @@ Non-authoritative answer:
 Name:		test.jp
 Address:	x.x.x.48
 ```
+
+
+[まとめページに戻る](https://github.com/careerbeat/dit-ehime/wiki/aso_saiki_Week3)
