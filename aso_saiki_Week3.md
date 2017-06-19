@@ -2,7 +2,7 @@
 ---
 
 ### 1.　DNSサーバ
-#### 1.1 DNSサーバの再帰的な問い合わせ
+#### 1.1 [DNSサーバの再帰的な問い合わせ](https://github.com/careerbeat/dit-ehime/wiki/Week3_day1_aso)
 
 名前解決出来なかった場合、他のDNSに問い合わせを行う。
 
