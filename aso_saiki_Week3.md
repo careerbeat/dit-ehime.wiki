@@ -2,11 +2,11 @@
 ---
 
 ### 1.　DNSサーバ
-#### [1.1 DNSサーバの再帰的な問い合わせ](https://github.com/careerbeat/dit-ehime/wiki/DNS%E3%82%B5%E3%83%BC%E3%83%90%E3%81%AE%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B)
+#### 1.1 [DNSサーバの再帰的な問い合わせ](https://github.com/careerbeat/dit-ehime/wiki/DNS%E3%82%B5%E3%83%BC%E3%83%90%E3%81%AE%E5%86%8D%E5%B8%B0%E7%9A%84%E3%81%AA%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B)
 
 名前解決出来なかった場合、他のDNSに問い合わせを行う。
 
-#### [1.2 バージョン番号を隠す](https://github.com/careerbeat/dit-ehime/wiki/1.3%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E7%95%AA%E5%8F%B7%E3%82%92%E9%9A%A0%E3%81%99)
+#### 1.2 [バージョン番号を隠す](https://github.com/careerbeat/dit-ehime/wiki/1.3%E3%83%90%E3%83%BC%E3%82%B8%E3%83%A7%E3%83%B3%E7%95%AA%E5%8F%B7%E3%82%92%E9%9A%A0%E3%81%99)
 バージョン情報を隠蔽し、攻撃に対するセキュリティを高める。
 
 #### 1.3 ゾーン転送の制限
