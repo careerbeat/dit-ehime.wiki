@@ -86,3 +86,7 @@ Webサーバ上に乗せるWebコンテンツをNode.jsを用いて作成する�
 
 ---
 
+Week2に考えた内容<br>
+[サイキック☆YA](https://github.com/careerbeat/dit-ehime/wiki/saiki_week3)<br/>
+[麻生太郎](https://github.com/careerbeat/dit-ehime/wiki/aso_Week3)<br/>
+
