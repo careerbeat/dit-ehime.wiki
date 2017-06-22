@@ -1,7 +1,7 @@
 
 ### Webサーバのポート番号の変更
 
-①Webサーバの設定ファイルを編集
+①Webサーバの設定ファイルを編集する。
 
 	vim /etc/httpd/conf/httpd.conf
 
