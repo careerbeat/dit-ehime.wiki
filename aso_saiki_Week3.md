@@ -66,7 +66,7 @@ Webサイトの改ざん
 ---
 
 ### 5. Sambaを利用したファイル共有
-#### 5.1 sambaサーバの構築
+#### 5.1 [sambaサーバの構築](https://github.com/careerbeat/dit-ehime/wiki/Samba)
 作成した異なるサーバ間でファイル共有を行う。
 
 ---
