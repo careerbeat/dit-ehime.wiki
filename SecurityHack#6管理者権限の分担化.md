@@ -1,5 +1,6 @@
 # \# 6 管理権限の分担化
 ##### ～sudoを使ってroot権限を引き渡すことなく管理作業を分担化する～
+[もどる](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86)
 
 >sudoはシステムのメンテナンス作業を分業化する際に役に立つ<br>
 sudoコマンドにより、root権限が必要なシステムコマンドの実行を一般のユーザに許可することが可能<br>
@@ -218,3 +219,5 @@ visudo内に次のように記述することで、毎回パスワードの入�
 ### 注意点
 
 sudoコマンドは管理者権限で実行するものであるため、root ALL=(ALL) ALL が確実に設定してあることを確認する<br>
+
+[もどる](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86)
