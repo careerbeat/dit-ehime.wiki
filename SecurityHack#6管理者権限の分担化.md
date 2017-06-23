@@ -1,0 +1,220 @@
+# \# 6 管理権限の分担化
+##### ～sudoを使ってroot権限を引き渡すことなく管理作業を分担化する～
+
+>sudoはシステムのメンテナンス作業を分業化する際に役に立つ<br>
+sudoコマンドにより、root権限が必要なシステムコマンドの実行を一般のユーザに許可することが可能<br>
+sudoコマンドが許可されたユーザは、rootのパスワードを知らなくてもroot権限でコマンド実行することができる<br>
+
+>sudoコマンドの環境を設定するには、rootユーザがvisudoコマンドを実行する<br>
+デフォルト設定のまま使用すると、リストに記述されたユーザすべてに無制限の権限を持たせることになる
+
+	root ALL=(ALL) ALL
+	yamada ALL=(ALL) ALL
+	nabeta ALL=(ALL) ALL
+
+>上記設定ではリストに記述されたユーザすべてがrootのパスワードを知らなくてもroot権限を持てる<br>
+本当に信頼できるユーザであれば問題ないが、ユーザごとに適切に設定することで、システムコマンドへのアクセス許可を個別に行うことが可能となる
+
+ユーザリストの書式は以下のようになる<br>
+
+>ユーザ名 ホスト = (権限) コマンド
+
+|パラメータ|詳細|
+|:--|:--|
+|ユーザ名|sudoを利用できるようにユーザ名を指定<br>グループ指定の場合は%を付ける|
+|ホスト|ホストに対する許可|
+|権限|suduされるユーザ名,ALLならすべてのユーザ権限|
+|コマンド|利用できるコマンドの制限(ALLならすべてのコマンドを利用できる)<br>/sbin/とすれば、/sbin/以下のコマンドとなる<br>複数指定する場合はカンマで区切る|
+
+### 実装
+
+### 1. ユーザ追加
+groupadd、useraddでグループとユーザ(パスワード)を追加する
+
+	[root@dojo ~]# groupadd soc2
+	[root@dojo ~]# useradd aso -g soc2
+	[root@dojo ~]# useradd saiki -g soc2
+	[root@dojo ~]# passwd aso
+	[root@dojo ~]# passwd saiki
+
+ユーザが追加できていることの確認
+
+	[root@dojo ~]# cat /etc/passwd
+	aso:x:501:501::/home/aso:/bin/bash
+	saiki:x:502:501::/home/saiki:/bin/bash
+
+### 2. visudo の設定(失敗)
+visudoで各ユーザに権限を与える<br>
+rootのホスト名を確認する
+
+	[root@dojo ~]# hostname
+	dojo.local
+
+rootのホスト名はdojo.localであることが確認できたので、visudoの設定を行っていく
+
+	[root@dojo ~]# visudo
+
+	## Allow root to run any commands anywhere
+	root    ALL=(ALL)       ALL
+	aso     dojo.local=(root)        /usr/bin/sudo
+
+設定後、asoユーザにログインし、sudoコマンドを実行してみる
+
+	[root@dojo ~]# su - aso
+	[aso@dojo ~]$ sudo visudo
+	[sudo] password for aso: 
+	ユーザー aso は'/usr/sbin/visudo' を root として dojo.local 上で実行することは許可されていません。すみません。
+
+実行できない
+
+visudoで設定変更したことの意味が分かっていなかった<br>
+visudoで変更した内容は、 **sudoコマンドにより、管理者と同様の権限でコマンドを実行できる** <br>
+上記の設定では、**sudoコマンドを管理者権限で実行できる**ようにする<br>なので、何がしたいか理解できないものになっている<br>
+
+### 3. visudo の設定
+visudoの記述を変更する<br>
+lsコマンドを管理者権限で実行できるようにする
+
+	[root@dojo ~]# visudo
+
+	## Allow root to run any commands anywhere
+	root    ALL=(ALL)       ALL
+	aso     dojo.local=(root)       /bin/ls
+
+>visudo編集中に、コマンドのパスを確認したいときは、コマンドモードで<br>
+:! which (コマンド)<br>
+と入力する
+
+	:! which ls
+
+	/bin/ls
+
+	Press ENTER or type command to continue
+
+設定保存後、asoにログインし、sudoコマンドで実行してみる<br>
+また、設定したコマンド以外は実行できないことを確認する
+
+	[root@dojo ~]# su - aso
+	[aso@dojo ~]$ sudo ls -a
+	.   .bash_history  .bash_profile  .emacs   .mozilla
+	..  .bash_logout   .bashrc	  .gnome2
+
+	[aso@dojo ~]$ sudo echo $0
+	ユーザー aso は'/bin/echo -bash' を root として dojo.local 上で実行することは許可されていませんすみません
+
+実行を許可できるコマンドは、カンマ区切りで複数個指定できる
+
+	[root@dojo ~]# visudo
+
+	## Allow root to run any commands anywhere
+	root    ALL=(ALL)       ALL
+	aso     dojo.local=(root)       /bin/ls,/bin/echo
+
+	[root@dojo ~]# su - aso
+	[aso@dojo ~]$ sudo echo $0
+	[sudo] password for aso: 
+	-bash
+
+### エイリアスによる記述の簡略化
+
+指定するコマンドやユーザ、コンピュータの数が多い場合はエイリアスを使用する<br>
+また、**%グループ名** とすることで、ユーザの代わりにグループを指定することもできる<br>
+
+
+	[root@dojo ~]# visudo
+
+	User_Alias SOC2MEMBERS = aso, saiki
+	Cmnd_Alias PROCS = /bin/kill,/bin/killall,/usr/bin/skill,/usr/bin/top
+
+	## Allow root to run any commands anywhere
+	root    ALL=(ALL)       ALL
+	aso             dojo.local=(root)       /bin/ls,/bin/echo
+	SOC2MEMBERS     dojo.local=(root)       /bin/mkdir
+	%soc2           dojo.local=(root)       PROCS
+
+設定後、asoが実行することのできるコマンドを確認する<br>
+mkdirとtopがsudo権限で実行できていることが分かる
+
+	[root@dojo ~]# su - aso
+	[aso@dojo ~]$ sudo mkdir test
+	[sudo] password for aso: 
+	[aso@dojo ~]$ ll
+	合計 4
+	drwxr-xr-x 2 root root 4096  6月 23 15:47 2017 test
+	[aso@dojo ~]$ sudo top
+	[sudo] password for aso: 
+	top - 15:52:12 up  4:52,  2 users,  load average: 0.36, 0.36, 0.38
+	Tasks: 172 total,   1 running, 171 sleeping,   0 stopped,   0 zombie
+	Cpu(s):  0.5%us,  1.1%sy,  0.5%ni, 93.6%id,  4.2%wa,  0.1%hi,  0.0%si,  0.0
+	Mem:    501948k total,   494728k used,     7220k free,    21300k buffers
+	Swap:  4128764k total,    59668k used,  4069096k free,   213148k cached
+	
+	  PID USER      PR  NI  VIRT  RES  SHR S %CPU %MEM    TIME+  COMMAND       
+	32668 root      20   0 15028 1172  832 R  2.0  0.2   0:00.01 top           
+	    1 root      20   0 19344  648  424 S  0.0  0.1   0:00.66 init          
+	    2 root      20   0     0    0    0 S  0.0  0.0   0:00.00 kthreadd      
+
+同様に、saikiが実行することのできるコマンドを確認する<br>
+lsは実行することができないが、mkdirとtopコマンドは実行できることがわかる
+
+	[saiki@dojo ~]$ sudo ls
+	[sudo] password for saiki: 
+	ユーザー saiki は'/bin/ls' を root として dojo.local 上で実行することは許可されていません。すみません。
+	[saiki@dojo ~]$ sudo mkdir test
+	[sudo] password for saiki: 
+	[saiki@dojo ~]$ ll
+	合計 4
+	drwxr-xr-x 2 root root 4096  6月 23 15:55 2017 test
+	[saiki@dojo ~]$ sudo top
+	[sudo] password for saiki: 
+	top - 15:56:16 up  4:56,  2 users,  load average: 0.50, 0.49, 0.43
+	Tasks: 172 total,   1 running, 171 sleeping,   0 stopped,   0 zombie
+	Cpu(s):  0.6%us,  1.1%sy,  0.5%ni, 93.6%id,  4.2%wa,  0.1%hi,  0.0%si,  0.0
+	Mem:    501948k total,   494960k used,     6988k free,    21468k buffers
+	Swap:  4128764k total,    59668k used,  4069096k free,   213184k cached
+	
+	  PID USER      PR  NI  VIRT  RES  SHR S %CPU %MEM    TIME+  COMMAND       
+	 2541 root      20   0  184m  17m 5760 S  2.0  3.5   0:30.71 Xorg          
+	    1 root      20   0 19344  648  424 S  0.0  0.1   0:00.66 init          
+	    2 root      20   0     0    0    0 S  0.0  0.0   0:00.00 kthreadd      
+
+### パスワード入力の有無
+
+コマンド実行の際にパスワードを聞かれないように設定をする<br>
+NOPASSWD:をセットしておくと、コマンドを実行する際にパスワードなしで実行できる<br>
+ユーザasoがPROCSに含まれるコマンド実行時にパスワードを聞かれないことを確認する
+
+	# visudo
+	## Allow root to run any commands anywhere
+	root    ALL=(ALL)       ALL
+	aso             dojo.local=(root)       /bin/ls,/bin/echo
+	aso             dojo.local=(root)       NOPASSWD: PROCS
+	SOC2MEMBERS     dojo.local=(root)       /bin/mkdir
+	%soc2           dojo.local=(root)       PROCS
+
+	[root@dojo ~]# su - aso
+	[aso@dojo ~]$ sudo ls
+	[sudo] password for aso: 
+	test
+	[aso@dojo ~]$ sudo top
+	top - 16:02:41 up  5:02,  2 users,  load average: 0.37, 0.41, 0.40
+	Tasks: 173 total,   1 running, 172 sleeping,   0 stopped,   0 zombie
+	Cpu(s):  0.6%us,  1.1%sy,  0.4%ni, 93.7%id,  4.1%wa,  0.1%hi,  0.0%si,  0.0
+	Mem:    501948k total,   495844k used,     6104k free,    21612k buffers
+	Swap:  4128764k total,    59668k used,  4069096k free,   213196k cached
+
+	  PID USER      PR  NI  VIRT  RES  SHR S %CPU %MEM    TIME+  COMMAND       
+	    1 root      20   0 19344  648  424 S  0.0  0.1   0:00.66 init          
+	    2 root      20   0     0    0    0 S  0.0  0.0   0:00.00 kthreadd      
+
+>sudoコマンドを使用すると、一定期間の間パスワードの再入力が不要になるため、上記の確認が難しい<br>
+visudo内に次のように記述することで、毎回パスワードの入力を求められる<br>
+
+>>Defaults timestamp_timeout = 0
+
+>設定時間は"分"単位である<br>
+負の値を設定するとパスワードを要求されなくなる
+
+### 注意点
+
+sudoコマンドは管理者権限で実行するものであるため、root ALL=(ALL) ALL が確実に設定してあることを確認する<br>
