@@ -220,8 +220,6 @@ visudo内に次のように記述することで、毎回パスワードの入�
 
 sudoコマンドは管理者権限で実行するものであるため、root ALL=(ALL) ALL が確実に設定してあることを確認する<br>
 
-[もどる](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86)
-
 # HACK#51 NetfilterによるMACフィルタリング
 ##### ～ホワイトリストに登録していないMACアドレスを持つマシンを遮断する～
 [もどる](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86)
