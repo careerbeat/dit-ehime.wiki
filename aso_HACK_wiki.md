@@ -415,4 +415,101 @@ iptablesを初期化とpolicyの設定を変更した後、アクセス許可の
 
 [もどる](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86)
 
+#　Syslogサーバによるログの集中管理
+##### ～ログをリモートサーバに保存することで攻撃者から保護する～
+～ゲーセン行きたさ溢れる今日この頃～
 
+## 背景
+
+攻撃者にコンピュータ内へ侵入された際の結果を知る方法として、ログを調査することが一つの手法として存在する<br>
+しかし、そのログが攻撃者により改ざんされていた場合は確認することができない<br>
+そこで、専用のログサーバを構築し、全てのログを集中的に管理することができればこの問題を解決することができる<br>
+
+## 概要
+
+- ログサーバを構築し、コンピュータの監視を行う
+
+## 前提知識
+
+- syslogはシステムメッセージの送受信やファイル記録を行ったりする仕組みのこと
+- rsyslogとはreliable syslogのことであり、信頼性のあるログ転送を実現したものである
+- CentOS6.X以降は、デフォルトでrsyslogdがインストールされている
+
+
+
+## 実践
+
+#### 受信側の設定
+rsyslogの確認
+
+	[root@dojo sh]# chkconfig --list rsyslog
+	rsyslog        	0:off	1:off	2:on	3:on	4:on	5:on	6:off
+	[root@dojo sh]# which rsyslogd
+	/sbin/rsyslogd
+	[root@dojo sh]# cat /etc/sysconfig/rsyslog 
+	# Options for rsyslogd
+	# Syslogd options are deprecated since rsyslog v3.
+	# If you want to use them, switch to compatibility mode 2 by "-c 2"
+	# See rsyslogd(8) for more details
+	SYSLOGD_OPTIONS="-c 5"
+
+rsyslog.conf の編集<br>
+Provides TCP syslog reception下のコメントアウトを外すことで、TCP514でlistenするようになる<br>
+
+	[root@dojo sh]# vim /etc/rsyslog.conf
+	# Provides TCP syslog reception
+	$ModLoad imtcp
+	$InputTCPServerRun 514
+
+	# Allow src host
+	$AllowdSender TCP, ***.***.***.101
+
+rsyslogの再起動
+
+	[root@dojo sh]# service rsyslog restart
+	システムロガーを停止中:                                    [  OK  ]
+	システムロガーを起動中:                                    [  OK  ]
+
+
+#### 送信側の設定
+
+受信側同様にrsyslogの確認を行った後、rsyslog.confの編集をする<br>
+@がひとつならUDPを、@がふたつならTCPによる通信を行う<br>
+ポート番号を省略した場合は514が適用される
+
+	[root@dojo sh]# vim /etc/rsyslog.conf
+	*.* @@***.***.***.100:514
+
+rsyslogの再起動
+
+	[root@dojo sh]# service rsyslog restart
+	システムロガーを停止中:                                    [  OK  ]
+	システムロガーを起動中:                                    [  OK  ]
+
+#### 確認
+
+受信側でログファイルを確認する
+
+	[root@dojo sh]# tail -f /var/log/messages
+
+その間に送信側でrsyslogの再起動をする
+
+	[root@dojo sh]# service rsyslog restart
+	システムロガーを停止中:                                    [  OK  ]
+	システムロガーを起動中:                                    [  OK  ]
+
+受信側でログを確認できる
+
+	[root@dojo sh]# tail -f /var/log/messages
+	Jun 26 15:20:26 dojo kernel: Kernel logging (proc) stopped.
+	Jun 26 15:20:26 dojo rsyslogd: [origin software="rsyslogd" swVersion="5.8.10" x-pid="4454" x-info="http://www.rsyslog.com"] exiting on signal 15.
+	Jun 26 15:20:26 dojo kernel: imklog 5.8.10, log source = /proc/kmsg started.
+	Jun 26 15:20:26 dojo rsyslogd: [origin software="rsyslogd" swVersion="5.8.10" x-pid="4524" x-info="http://www.rsyslog.com"] start
+
+以上の設定で、ログの送受信が可能となる
+
+### 参考
+[GOISBLOG システムログ管理サーバの設定手順](https://genchan.net/it/server/3960/)<br>
+[Server World リモートホストにログを転送する](https://www.server-world.info/query?os=CentOS_6&p=rsyslog)
+
+[もどる](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86)
