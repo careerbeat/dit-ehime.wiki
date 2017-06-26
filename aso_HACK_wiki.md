@@ -6,6 +6,7 @@
 ---
 # \# 6 管理権限の分担化
 ##### ～sudoを使ってroot権限を引き渡すことなく管理作業を分担化する～
+[Listにもどる](https://github.com/careerbeat/dit-ehime/wiki/aso_HACK_wiki#hacklist)
 
 >sudoはシステムのメンテナンス作業を分業化する際に役に立つ<br>
 sudoコマンドにより、root権限が必要なシステムコマンドの実行を一般のユーザに許可することが可能<br>
@@ -227,6 +228,7 @@ sudoコマンドは管理者権限で実行するものであるため、root AL
 
 # HACK#51 NetfilterによるMACフィルタリング
 ##### ～ホワイトリストに登録していないMACアドレスを持つマシンを遮断する～
+[Listにもどる](https://github.com/careerbeat/dit-ehime/wiki/aso_HACK_wiki#hacklist)
 
 ## 概要
 - MACアドレスによりアクセスできるマシンのフィルタリングを行う
@@ -415,8 +417,9 @@ iptablesを初期化とpolicyの設定を変更した後、アクセス許可の
 ・[CentOS iptablesによるパケットフィルタ](http://www.unix-power.net/linux/iptables.html)
 ・[OXY NOTES コピペから脱出！iptablesの仕組みを理解して環境に合わせた設定をしよう](http://oxynotes.com/?p=6361)
 
-# Syslogサーバによるログの集中管理
+# #72 Syslogサーバによるログの集中管理
 ##### ～ログをリモートサーバに保存することで攻撃者から保護する～
+[Listにもどる](https://github.com/careerbeat/dit-ehime/wiki/aso_HACK_wiki#hacklist)
 
 ## 背景
 
