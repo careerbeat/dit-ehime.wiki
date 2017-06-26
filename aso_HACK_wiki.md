@@ -1,3 +1,7 @@
+- [#6 管理者権限の分担化](https://github.com/careerbeat/dit-ehime/wiki/aso_HACK_wiki#-6-%E7%AE%A1%E7%90%86%E6%A8%A9%E9%99%90%E3%81%AE%E5%88%86%E6%8B%85%E5%8C%96)
+- [#]
+
+---
 # \# 6 管理権限の分担化
 ##### ～sudoを使ってroot権限を引き渡すことなく管理作業を分担化する～
 [もどる](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86)
