@@ -1,10 +1,10 @@
 - [#6 管理者権限の分担化](https://github.com/careerbeat/dit-ehime/wiki/aso_HACK_wiki#-6-%E7%AE%A1%E7%90%86%E6%A8%A9%E9%99%90%E3%81%AE%E5%88%86%E6%8B%85%E5%8C%96)
-- [#]
+- [#51 NetfilterによるMACフィルタリング](https://github.com/careerbeat/dit-ehime/wiki/aso_HACK_wiki#hack51-netfilter%E3%81%AB%E3%82%88%E3%82%8Bmac%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0)
+-[#72Syslogサーバによるログの集中管理]()
 
 ---
 # \# 6 管理権限の分担化
 ##### ～sudoを使ってroot権限を引き渡すことなく管理作業を分担化する～
-[もどる](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86)
 
 >sudoはシステムのメンテナンス作業を分業化する際に役に立つ<br>
 sudoコマンドにより、root権限が必要なシステムコマンドの実行を一般のユーザに許可することが可能<br>
@@ -226,7 +226,7 @@ sudoコマンドは管理者権限で実行するものであるため、root AL
 
 # HACK#51 NetfilterによるMACフィルタリング
 ##### ～ホワイトリストに登録していないMACアドレスを持つマシンを遮断する～
-[もどる](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86)
+
 ## 概要
 - MACアドレスによりアクセスできるマシンのフィルタリングを行う
 
@@ -414,9 +414,6 @@ iptablesを初期化とpolicyの設定を変更した後、アクセス許可の
 ・[CentOS iptablesによるパケットフィルタ](http://www.unix-power.net/linux/iptables.html)
 ・[OXY NOTES コピペから脱出！iptablesの仕組みを理解して環境に合わせた設定をしよう](http://oxynotes.com/?p=6361)
 
-
-[もどる](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86)
-
 # Syslogサーバによるログの集中管理
 ##### ～ログをリモートサーバに保存することで攻撃者から保護する～
 
@@ -513,4 +510,4 @@ rsyslogの再起動
 [GOISBLOG システムログ管理サーバの設定手順](https://genchan.net/it/server/3960/)<br>
 [Server World リモートホストにログを転送する](https://www.server-world.info/query?os=CentOS_6&p=rsyslog)
 
-[もどる](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86)
+[前ページへもどる](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86)
