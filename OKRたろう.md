@@ -5,6 +5,7 @@
 
 [other](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86#other)
 
+<!-- **************************************** -->
 ## 「チャレンジレスポンス方式」と「ゼロ知識証明」
 リモートアクセス時に用いるCHAP(ChallengeHandshakeAuthenticationProtocol)等の
 認証プロトコルでは、認証される側が隠し持つパスワード文字列を平文で送信せずとも
