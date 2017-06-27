@@ -6,6 +6,8 @@
 
 - [ディジタル署名](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86#%E3%83%87%E3%82%A3%E3%82%B8%E3%82%BF%E3%83%AB%E7%BD%B2%E5%90%8D)
 
+- [バイオメトリクス認証](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86#%E3%83%90%E3%82%A4%E3%82%AA%E3%83%A1%E3%83%88%E3%83%AA%E3%82%AF%E3%82%B9%E8%AA%8D%E8%A8%BC)
+
 [other](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86#other)
 
 <!-- **************************************** -->
