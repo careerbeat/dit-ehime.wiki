@@ -227,6 +227,8 @@ PEMとDERが証明書であることを認識させるために、Apache の mim
 クライアントからfirefoxで"10.5.0.41/cacert.der"へアクセスすると、信頼するかどうかの確認画面が出る<br>
 認証後、https通信が行えるようになることが確認できる
 
+
+[一覧に戻る](https://github.com/careerbeat/dit-ehime/wiki/aso_saiki_Week3)
 -----
 ##### 参考
 [CentOS6.5 OpenSSLでオレオレ認証局](http://qiita.com/T_Tsan/items/632e83167bbc3a90ad4e)<br>
