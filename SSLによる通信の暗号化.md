@@ -97,7 +97,7 @@
 
 ### 5. サーバ証明書へのCAの署名
 
-サーバ証明書へのCAの署名をし、、SSL証明書を作成する
+サーバ証明書へのCAの署名をし、SSL証明書を作成する
 
 	[root@dojo ssl]# openssl ca -config /etc/pki/tls/openssl.cnf -in server.csr -keyfile /etc/pki/CA/private/cakey.pem -cert /etc/pki/CA/cacert.pem -out server.crt
 	Using configuration from /etc/pki/tls/openssl.cnf
