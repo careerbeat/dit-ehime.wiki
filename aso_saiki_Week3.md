@@ -31,7 +31,7 @@
 #### 2.2 [Webサーバのポート番号の変更](https://github.com/careerbeat/dit-ehime/wiki/Web%E3%82%B5%E3%83%BC%E3%83%90%E3%81%AE%E3%83%9D%E3%83%BC%E3%83%88%E7%95%AA%E5%8F%B7%E3%81%AE%E5%A4%89%E6%9B%B4)
 デフォルトのポート番号を変更することでセキュリティを高める。
 
-#### 2.3 SSLによる通信の暗号化
+#### 2.3 [SSLによる通信の暗号化](https://github.com/careerbeat/dit-ehime/wiki/SSL%E3%81%AB%E3%82%88%E3%82%8B%E9%80%9A%E4%BF%A1%E3%81%AE%E6%9A%97%E5%8F%B7%E5%8C%96)
 HTTP通信を暗号化する。
 
 #### 対策可能な脅威
