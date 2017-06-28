@@ -8,7 +8,7 @@
 
 - [バイオメトリクス認証](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86#%E3%83%90%E3%82%A4%E3%82%AA%E3%83%A1%E3%83%88%E3%83%AA%E3%82%AF%E3%82%B9%E8%AA%8D%E8%A8%BC)
 
-[other](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86#other)
+[other](https://github.com/careerbeat/dit-ehime/wiki/OKR%E3%81%9F%E3%82%8D%E3%81%86#other)<br>
 [前ページに戻る](https://github.com/careerbeat/dit-ehime/wiki/2017%E6%96%B0%E5%8D%92_SOC%E7%A0%94%E4%BF%AE)
 
 <!-- **************************************** -->
