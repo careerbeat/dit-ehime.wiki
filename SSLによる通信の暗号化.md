@@ -149,6 +149,8 @@ Organization Nameを統一させるため、Aso.alpha.jpとして作成する
 	Revoking Certificate A48A38AD79BA87F1.
 	Data Base Updated
 
+それでもエラーが出る場合は、/etc/pki/CA/index.txt の内容を削除する
+
 再々度、署名をする
 
 	[root@dojo ssl]# openssl ca -config /etc/pki/tls/openssl.cnf -in server.csr -keyfile /etc/pki/CA/private/cakey.pem -cert /etc/pki/CA/cacert.pem -out server.crt
