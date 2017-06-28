@@ -10,6 +10,10 @@
 
 [HACK#64 時刻同期の確保](https://github.com/careerbeat/dit-ehime/wiki/%E7%AC%AC%E5%85%AD%E7%AB%A0-%E3%83%8D%E3%83%83%E3%83%88%E3%83%AF%E3%83%BC%E3%82%AF%E3%82%BB%E3%82%AD%E3%83%A5%E3%83%AA%E3%83%86%E3%82%A3#hack64-%E6%99%82%E5%88%BB%E5%90%8C%E6%9C%9F%E3%81%AE%E7%A2%BA%E4%BF%9D)
 
+[HACK#65 認証局(CA)の構築]()
+
+[HACK#66 クライアントへのSSL証明書の配布]()
+
 [HACK#68 ネットワーク盗聴の検知]()
 
 [HACK#69 攻撃者を追跡する]()
