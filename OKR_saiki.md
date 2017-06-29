@@ -11,6 +11,8 @@
 
 ④[DMZ](https://github.com/careerbeat/dit-ehime/wiki/DMZ)について
 
+⑤[シングルサインオン](https://github.com/careerbeat/dit-ehime/wiki/%E3%82%B7%E3%83%B3%E3%82%B0%E3%83%AB%E3%82%B5%E3%82%A4%E3%83%B3%E3%82%AA%E3%83%B3)
+
 
 
 [戻る](https://github.com/careerbeat/dit-ehime/wiki/2017%E6%96%B0%E5%8D%92_SOC%E7%A0%94%E4%BF%AE)
