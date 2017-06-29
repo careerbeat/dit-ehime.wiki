@@ -13,7 +13,7 @@
 
 ⑤[シングルサインオン](https://github.com/careerbeat/dit-ehime/wiki/%E3%82%B7%E3%83%B3%E3%82%B0%E3%83%AB%E3%82%B5%E3%82%A4%E3%83%B3%E3%82%AA%E3%83%B3)
 
-⑥[ワンタイムパスワード]()
+⑥[ワンタイムパスワード](https://github.com/careerbeat/dit-ehime/wiki/%E3%83%AF%E3%83%B3%E3%82%BF%E3%82%A4%E3%83%A0%E3%83%91%E3%82%B9%E3%83%AF%E3%83%BC%E3%83%89)
 
 
 
