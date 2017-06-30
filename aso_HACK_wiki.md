@@ -1,7 +1,7 @@
 # HackList
 - [#6 管理者権限の分担化](https://github.com/careerbeat/dit-ehime/wiki/aso_HACK_wiki#-6-%E7%AE%A1%E7%90%86%E6%A8%A9%E9%99%90%E3%81%AE%E5%88%86%E6%8B%85%E5%8C%96)
 - [#51 NetfilterによるMACフィルタリング](https://github.com/careerbeat/dit-ehime/wiki/aso_HACK_wiki#hack51-netfilter%E3%81%AB%E3%82%88%E3%82%8Bmac%E3%83%95%E3%82%A3%E3%83%AB%E3%82%BF%E3%83%AA%E3%83%B3%E3%82%B0)
-- [#72Syslogサーバによるログの集中管理](https://github.com/careerbeat/dit-ehime/wiki/aso_HACK_wiki#72-syslog%E3%82%B5%E3%83%BC%E3%83%90%E3%81%AB%E3%82%88%E3%82%8B%E3%83%AD%E3%82%B0%E3%81%AE%E9%9B%86%E4%B8%AD%E7%AE%A1%E7%90%86)
+- [#72 Syslogサーバによるログの集中管理](https://github.com/careerbeat/dit-ehime/wiki/aso_HACK_wiki#72-syslog%E3%82%B5%E3%83%BC%E3%83%90%E3%81%AB%E3%82%88%E3%82%8B%E3%83%AD%E3%82%B0%E3%81%AE%E9%9B%86%E4%B8%AD%E7%AE%A1%E7%90%86)
 
 ---
 # \# 6 管理権限の分担化
